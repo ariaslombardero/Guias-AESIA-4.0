@@ -6,9 +6,53 @@ import { Clock, Shield, Lock, Unlock, AlertTriangle, Play, BrainCircuit, Termina
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { ESCAPE_ROOM_LEVELS, type EscapeRoomLevel, type EscapeRoomStage } from "@/lib/escapeRoomData";
+import { getEscapeRoomLevels, type EscapeRoomLevel, type EscapeRoomStage } from "@/lib/escapeRoomData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+const TEXT = {
+    es: {
+        back: "Volver a niveles",
+        title1: "Sala de escape",
+        title2: "digital",
+        menu: "Selecciona tu nivel de acreditación. Resuelve los incidentes críticos antes de que el tiempo expire.",
+        report: "Informe de misión:",
+        timeLimit: "Tiempo límite:",
+        penalty: "Penalización:",
+        start: "Iniciar misión",
+        progress: "Progreso de la misión",
+        granted: "¡Acceso concedido!",
+        error: "¡Error de sistema!",
+        won: "Misión cumplida",
+        lost: "Fallo crítico",
+        lostText: "El tiempo se ha agotado. El sistema ha colapsado y los daños son irreversibles.",
+        toMenu: "Volver al menú",
+        retry: "Reintentar misión",
+    },
+    gl: {
+        back: "Volver aos niveis",
+        title1: "Sala de escape",
+        title2: "dixital",
+        menu: "Selecciona o teu nivel de acreditación. Resolve os incidentes críticos antes de que expire o tempo.",
+        report: "Informe de misión:",
+        timeLimit: "Tempo límite:",
+        penalty: "Penalización:",
+        start: "Iniciar a misión",
+        progress: "Progreso da misión",
+        granted: "Acceso concedido!",
+        error: "Erro do sistema!",
+        won: "Misión cumprida",
+        lost: "Fallo crítico",
+        lostText: "Esgotouse o tempo. O sistema colapsou e os danos son irreversibles.",
+        toMenu: "Volver ao menú",
+        retry: "Repetir a misión",
+    },
+};
 
 export default function EscapeRoomGame() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const ESCAPE_ROOM_LEVELS = getEscapeRoomLevels(language);
     const [gameState, setGameState] = useState<"menu" | "intro" | "playing" | "won" | "lost">("menu");
     const [selectedLevelId, setSelectedLevelId] = useState<string | null>(null);
     const [currentStageIndex, setCurrentStageIndex] = useState(0);
@@ -133,7 +177,7 @@ export default function EscapeRoomGame() {
                         className="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 transition-colors bg-white/80 dark:bg-slate-800/80 px-5 py-2 rounded-full border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:shadow"
                     >
                         <ArrowLeft className="w-4 h-4 mr-2" />
-                        Volver a niveles
+                        {tx.back}
                     </button>
                 </div>
             )}
@@ -144,10 +188,10 @@ export default function EscapeRoomGame() {
                     <div className="text-center space-y-4">
                         <Terminal className="w-16 h-16 text-emerald-600 dark:text-emerald-500 mx-auto mb-4" />
                         <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tighter uppercase">
-                            Sala de escape <span className="text-emerald-600 dark:text-emerald-500">digital</span>
+                            {tx.title1} <span className="text-emerald-600 dark:text-emerald-500">{tx.title2}</span>
                         </h1>
                         <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">
-                            Selecciona tu nivel de acreditación. Resuelve los incidentes críticos antes de que el tiempo expire.
+                            {tx.menu}
                         </p>
                     </div>
 
@@ -208,7 +252,7 @@ export default function EscapeRoomGame() {
                     <div className={cn("absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent to-transparent opacity-50", colors.gradient)} />
 
                     <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-6 uppercase tracking-wide">
-                        Informe de misión: <span className={colors.text}>{currentLevel.title}</span>
+                        {tx.report} <span className={colors.text}>{currentLevel.title}</span>
                     </h2>
 
                     <div className="prose dark:prose-invert max-w-none mb-8">
@@ -220,16 +264,16 @@ export default function EscapeRoomGame() {
                     <div className="flex justify-between items-center text-sm font-mono text-slate-600 dark:text-slate-400 mb-8 bg-slate-100 dark:bg-slate-800/50 p-4 rounded-xl">
                         <div className="flex items-center gap-2">
                             <Clock className={cn("w-4 h-4", colors.icon)} />
-                            <span>Tiempo límite: {formatTime(currentLevel.timeLimit)}</span>
+                            <span>{tx.timeLimit} {formatTime(currentLevel.timeLimit)}</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-500" />
-                            <span>Penalización: -{currentLevel.penalty}s</span>
+                            <span>{tx.penalty} -{currentLevel.penalty}s</span>
                         </div>
                     </div>
 
                     <Button onClick={confirmStart} size="lg" className={cn("w-full font-bold h-14 text-lg rounded-xl transition-all", colors.button)}>
-                        Iniciar misión <Play className="w-5 h-5 ml-2 fill-current" />
+                        {tx.start} <Play className="w-5 h-5 ml-2 fill-current" />
                     </Button>
                 </motion.div>
             )}
@@ -244,7 +288,7 @@ export default function EscapeRoomGame() {
                                 "absolute inset-0 opacity-10 pointer-events-none transition-colors duration-500",
                                 timeLeft < 60 ? "bg-red-500 animate-pulse" : colors.progressBg
                             )} />
-                            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-widest">Tiempo restante</span>
+                            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-widest">{pick(language, { es: "Tiempo restante", gl: "Tempo restante" })}</span>
                             <div className={cn(
                                 "text-5xl font-mono font-black tabular-nums tracking-tighter",
                                 timeLeft < 60 ? "text-red-600 dark:text-red-500" : "text-slate-900 dark:text-white"
@@ -255,7 +299,7 @@ export default function EscapeRoomGame() {
 
                         <div className="bg-white/80 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none rounded-2xl">
                             <div className="flex justify-between items-center mb-4">
-                                <span className="text-xs font-bold text-slate-600 dark:text-slate-500 uppercase">Progreso de la misión</span>
+                                <span className="text-xs font-bold text-slate-600 dark:text-slate-500 uppercase">{tx.progress}</span>
                                 <span className={cn("text-xs font-mono", colors.text)}>{currentStageIndex + 1} / {currentLevel.stages.length}</span>
                             </div>
                             <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -295,12 +339,12 @@ export default function EscapeRoomGame() {
                                             {feedback === "correct" ? (
                                                 <>
                                                     <CheckCircle2 className="w-12 h-12" />
-                                                    <div className="text-2xl font-black uppercase">¡Acceso concedido!</div>
+                                                    <div className="text-2xl font-black uppercase">{tx.granted}</div>
                                                 </>
                                             ) : (
                                                 <>
                                                     <XCircle className="w-12 h-12" />
-                                                    <div className="text-2xl font-black uppercase">¡Error de sistema!</div>
+                                                    <div className="text-2xl font-black uppercase">{tx.error}</div>
                                                 </>
                                             )}
                                         </motion.div>
@@ -356,20 +400,20 @@ export default function EscapeRoomGame() {
 
                     <div>
                         <h2 className={cn("text-4xl font-black mb-4 uppercase", gameState === "won" ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400")}>
-                            {gameState === "won" ? "Misión cumplida" : "Fallo crítico"}
+                            {gameState === "won" ? tx.won : tx.lost}
                         </h2>
                         <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto">
-                            {gameState === "won" ? currentLevel.storyOutro : "El tiempo se ha agotado. El sistema ha colapsado y los daños son irreversibles."}
+                            {gameState === "won" ? currentLevel.storyOutro : tx.lostText}
                         </p>
                     </div>
 
                     <div className="flex gap-4 justify-center pt-4">
                         <Button variant="outline" onClick={() => setGameState("menu")} className="h-12 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-                            Volver al menú
+                            {tx.toMenu}
                         </Button>
                         {gameState === "lost" && (
                             <Button onClick={confirmStart} className="h-12 bg-indigo-600 hover:bg-indigo-700 dark:hover:bg-indigo-500 text-white font-bold px-8 shadow-sm">
-                                Reintentar misión
+                                {tx.retry}
                             </Button>
                         )}
                     </div>

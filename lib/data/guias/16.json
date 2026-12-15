@@ -1,0 +1,216 @@
+{
+  "id": "16",
+  "title": "Manual de checklist de guías de requisitos",
+  "summary": "Este manual explica el uso de la herramienta de autodiagnóstico (checklist en Excel) desarrollada para el sandbox español de IA. Permite a las entidades evaluar el nivel de madurez de sus sistemas respecto a los requisitos del Reglamento (transparencia, precisión, riesgos, etc.). La herramienta ayuda a identificar brechas de cumplimiento y a diseñar un Plan de Adaptación (PDA) asignando niveles de madurez codificados (de 'L1. No documentada ni implementada' a 'L8. Medida no necesaria'). Es una herramienta orientativa: sus pautas no son de obligado cumplimiento. Es un recurso clave para la fase de diagnóstico del sandbox. La versión 1.1 (30/06/2026) solo introduce cambios menores de forma.",
+  "contentIndex": [
+    {
+      "title": "1. Contexto",
+      "content": "El **Manual de uso de las checklist de guías de requisitos** (Guía 16) tiene como objetivo servir de apoyo detallado para el autodiagnóstico y adaptación de los sistemas de Inteligencia Artificial de alto riesgo a las normativas del Reglamento Europeo de IA (RIA), operando dentro del marco estratégico del sandbox regulatorio piloto español. Este entorno controlado de pruebas facilita enormemente la detección temprana de riesgos, la adaptación ágil a la regulación y la transferencia de conocimiento práctico.\n\nLa fase de diagnóstico del sandbox persigue dos grandes objetivos principales: en primer lugar, permitir a las entidades participantes realizar un autodiagnóstico exhaustivo de su sistema frente a las directrices del RIA para conocer la brecha teórica que le queda para el cumplimiento del RIA; en segundo lugar, diseñar un **Plan de Adaptación (PDA)**, el plan de trabajo que la entidad ejecutará para implementar las medidas que la lleven al cumplimiento del RIA.\n\n> **Versión 1.1 (30/06/2026):** Cambios menores de forma. La herramienta y sus medidas se califican expresamente de orientativas."
+    },
+    {
+      "title": "2. Introducción",
+      "content": "Para llevar a cabo la fase de diagnóstico se ha diseñado una herramienta **orientativa** de checklist en formato Excel por cada uno de los 12 requisitos normativos fundamentales (tales como Gestión de la calidad, Riesgos, Supervisión humana, Gobernanza de datos, Transparencia, Precisión, Solidez, Ciberseguridad, Registros, Documentación técnica, Vigilancia poscomercialización y Gestión de Incidentes graves)."
+    },
+    {
+      "title": "3. Estructura de la herramienta de checklist",
+      "content": "La estructura interna de la herramienta de checklist se divide meticulosamente en **9 pestañas** (5 informativas y 4 operativas).\n\nLas pestañas **informativas** incluyen:\n* **Portada**: Identifica la checklist del requisito (el manual la describe como recordatorio de confidencialidad; la versión publicada incluye la licencia CC BY 4.0).\n* **Intro**: Instrucciones de uso resumidas y didácticas.\n* **Artículo RIA**: Detalle de los apartados normativos aplicables a evaluar.\n* **Medidas Guías (MG)**: Catálogo de las medidas orientativas propuestas, extraídas de buenas prácticas de la industria, que indican el 'CÓMO' cumplir cada requisito. Estas pautas no son de obligado cumplimiento y no todas aplican a cualquier sistema. Incluye cuestiones orientativas.\n* **Relación MG-Apart**: Mapeo visual y matricial de cada medida recomendada con su apartado legal correspondiente.\n\nLas pestañas **operativas** (aquellas que requieren interacción de la entidad) son:\n* **Autoeval MG**: La entidad debe seleccionar el \"Nivel de dificultad percibido\" (Alto, Medio, Bajo) y el \"Nivel de madurez\" (una escala codificada de L1 a L8, que clasifica desde 'No documentada ni implementada' hasta 'Medida no necesaria'). En función de esta elección, el Excel actualiza automáticamente el Estado del Diagnóstico y arroja el hito correspondiente para el Plan de Adaptación.\n\n> ⚠️ **Nota:** El manual describe 8 niveles (L1 a L8), pero las hojas Excel publicadas usan 9: añaden «L3. No documentada e Implementación en curso», de modo que «Documentada e Implementada» es L6 y «Medida no necesaria en mi sistema» es L9. Su escala de dificultad termina en «03. Bajo».\n* **Medidas Adicionales (MA)**: Espacio habilitado para que las entidades propongan soluciones operativas propias no contempladas explícitamente en las guías técnicas. Estas medidas innovadoras deben documentarse y luego son evaluadas por la SEDIA (Estado: Pendiente, OK, o NO_OK).\n* **Relación MA-Apart**: Permite a los desarrolladores vincular las nuevas medidas adicionales propuestas con los apartados normativos específicos que mitigan, marcándolos con una 'X'.\n* **Autoeval MA**: Paso definitivo para evaluar la dificultad y madurez de estas medidas adicionales aportadas, operando con la misma lógica que la pestaña de Autoeval MG para completar íntegramente el autodiagnóstico.",
+      "componentId": "MaturityScale"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cuál es el doble objetivo de la fase de diagnóstico en el sandbox de IA?",
+      "back": "Realizar un autodiagnóstico del sistema frente al Reglamento y diseñar un Plan de Adaptación (PDA)."
+    },
+    {
+      "front": "¿Qué cambia en la versión 1.1 del manual (30/06/2026)?",
+      "back": "Solo cambios menores de forma: la herramienta y las medidas pasan a calificarse de orientativas («Estas pautas no son de obligado cumplimiento»). No se adapta aún al Ómnibus Digital."
+    },
+    {
+      "front": "¿Qué formato y estructura tiene la herramienta de checklist?",
+      "back": "Es un documento Excel estructurado en 9 pestañas: 5 de carácter informativo y 4 operativas."
+    },
+    {
+      "front": "¿Qué información se proporciona en la pestaña informativa 'Portada'?",
+      "back": "Contiene un recordatorio obligatorio de confidencialidad y el contexto de uso de la herramienta para la SEDIA."
+    },
+    {
+      "front": "¿Qué expone detalladamente la pestaña 'Medidas Guías (MG)'?",
+      "back": "Medidas orientativas, basadas en buenas prácticas de la industria, que explican cómo cumplir cada requisito del RIA, junto a cuestiones orientativas. No son de obligado cumplimiento."
+    },
+    {
+      "front": "¿Qué dos valores cualitativos principales debe rellenar la entidad en la pestaña 'Autoeval MG'?",
+      "back": "El 'Nivel de dificultad percibido' (Alto, Medio, Bajo) y el 'Nivel de madurez' (de L1 a L8)."
+    },
+    {
+      "front": "¿Qué genera automáticamente la herramienta cuando se elige un 'Nivel de madurez'?",
+      "back": "Actualiza el 'Estado Diagnóstico' a '01. Ya diagnosticada' y define el hito del 'Plan de adaptación'."
+    },
+    {
+      "front": "¿Qué indica el nivel de madurez 'L8'?",
+      "back": "Indica que la medida es 'No necesaria en mi sistema', por lo que el plan de adaptación marca '05. Ninguna adaptación requerida'."
+    },
+    {
+      "front": "¿Para qué sirve la pestaña operativa 'Medidas Adicionales (MA)'?",
+      "back": "Permite a las entidades proponer e incorporar medidas de cumplimiento alternativas basadas en su propia experiencia."
+    },
+    {
+      "front": "¿Quién es el organismo encargado de validar y aprobar las 'Medidas Adicionales' (MA)?",
+      "back": "La Secretaría de Estado de Digitalización e Inteligencia Artificial (SEDIA), consultando a expertos si es necesario."
+    },
+    {
+      "front": "¿Cómo se vincula una Medida Adicional a un apartado del reglamento en la pestaña 'Relación MA-Apart'?",
+      "back": "Marcando con una 'X' mayúscula la intersección entre el apartado normativo y la medida adicional."
+    },
+    {
+      "front": "¿Qué acción se realiza en la última pestaña operativa, 'Autoeval MA'?",
+      "back": "Se informa el nivel de dificultad y el nivel de madurez de las medidas adicionales aportadas, igual que se hace con las medidas guías."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Cuál de los siguientes NO es uno de los objetivos del entorno controlado de pruebas (sandbox)?",
+      "options": [
+        "Sancionar económicamente a los sistemas que no cumplan el RIA.",
+        "Aportar claridad sobre los requisitos establecidos en el Reglamento.",
+        "Validar la aplicabilidad de las guías técnicas puestas a disposición.",
+        "Transferir conocimiento sobre el cumplimiento a entidades de desarrollo."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Cuál es la distribución exacta de las pestañas en el documento Excel de la checklist?",
+      "options": [
+        "4 pestañas informativas y 5 operativas",
+        "5 pestañas informativas y 4 operativas",
+        "6 pestañas informativas y 3 operativas",
+        "3 pestañas informativas y 6 operativas"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué representa la columna 'Nivel de dificultad percibido' en la pestaña Autoeval MG?",
+      "options": [
+        "El estado legal del sistema de Inteligencia Artificial.",
+        "El grado de cumplimiento formal exigido por la Comisión Europea.",
+        "La dificultad que la entidad entiende que tendría aplicar la medida (Alto, Medio o Bajo).",
+        "El porcentaje de inversión económica requerido para el proyecto."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Si una empresa asigna un nivel de madurez 'L5. Documentada e Implementada', ¿qué valor tomará el Plan de adaptación?",
+      "options": [
+        "01. Documentar e implementar",
+        "02. Implementar",
+        "04. Documentar",
+        "03. Adaptación completa"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Si una empresa necesita informar sobre prácticas de su ecosistema que cumplen con el RIA pero no están en la guía, ¿qué pestaña utilizará?",
+      "options": [
+        "Artículo RIA",
+        "Relación MG-Apart",
+        "Medidas Adicionales (MA)",
+        "Autoeval MG"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Qué estados de evaluación emite la SEDIA frente a una Medida Adicional propuesta?",
+      "options": [
+        "Aprobada, Suspendida, Prorrogada",
+        "Pendiente, OK, NO_OK",
+        "L1, L2, L3",
+        "Alto, Medio, Bajo"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según la versión 1.1 del manual, ¿qué carácter tienen las medidas guía (MG) de la checklist?",
+      "options": [
+        "Son obligatorias para obtener el marcado CE",
+        "Son orientativas: sus pautas no son de obligado cumplimiento",
+        "Sustituyen a las normas armonizadas",
+        "Solo son válidas dentro del sandbox"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué ocurre automáticamente con la columna 'Estado Diagnóstico' cuando se selecciona un valor de Nivel de madurez?",
+      "options": [
+        "Se bloquea impidiendo la edición.",
+        "Se actualiza al valor '01. Ya diagnosticada'.",
+        "Borra las entradas de dificultad percibida.",
+        "Envía la información a la SEDIA por correo."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "De acuerdo con la herramienta checklist, ¿cuál es el prefijo fijo del identificador de una medida adicional propuesta por la empresa (formato MAXX)?",
+      "options": [
+        "MG (Medida Guía)",
+        "ID (Identificador)",
+        "RIA (Reglamento IA)",
+        "MA (Medida Adicional)"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué se busca conseguir finalmente mediante la cumplimentación de todas las pestañas operativas de la checklist?",
+      "options": [
+        "Reemplazar completamente el Reglamento Europeo de Inteligencia Artificial.",
+        "Configurar una red neuronal de caja negra.",
+        "Obtener los inputs para diseñar un Plan de Adaptación (PDA) personalizado.",
+        "Delegar la responsabilidad jurídica a la autoridad nacional."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Plan de Adaptación (PDA)",
+      "definition": "Plan de trabajo estructurado que la entidad ejecutará en una fase posterior para implementar las medidas necesarias que garanticen el cumplimiento del RIA."
+    },
+    {
+      "term": "Checklist",
+      "definition": "Herramienta orientativa en formato Excel compuesta por pestañas informativas y operativas, utilizada para realizar el autodiagnóstico del cumplimiento normativo."
+    },
+    {
+      "term": "Medidas Guías (MG)",
+      "definition": "Conjunto de medidas técnicas y organizativas propuestas por la herramienta, extraídas de buenas prácticas de la industria para cumplir los requisitos legales. Son orientativas y no de obligado cumplimiento."
+    },
+    {
+      "term": "Medidas Adicionales (MA)",
+      "definition": "Medidas de cumplimiento sugeridas directamente por las empresas participantes basadas en su experiencia, que no estaban contempladas originalmente en las guías."
+    },
+    {
+      "term": "Nivel de madurez",
+      "definition": "Métrica cualitativa (de L1 a L8 en el manual; de L1 a L9 en las hojas Excel publicadas) que indica en qué punto de documentación e implementación se encuentra actualmente una medida en el sistema de IA."
+    },
+    {
+      "term": "Nivel de dificultad percibido",
+      "definition": "Valoración subjetiva de la entidad (00. Alto, 01. Medio, 02. Bajo; en el Excel, 03. Bajo) referente al esfuerzo técnico u organizativo que supondría aplicar una medida."
+    },
+    {
+      "term": "Sandbox regulatorio",
+      "definition": "Entorno controlado y supervisado que permite experimentar, testear marcos normativos, detectar riesgos tempranamente e impulsar una innovación tecnológica responsable."
+    },
+    {
+      "term": "SEDIA",
+      "definition": "Secretaría de Estado de Digitalización e Inteligencia Artificial, institución pública española encargada, entre otras labores, de validar las medidas adicionales en el sandbox."
+    },
+    {
+      "term": "Autodiagnóstico",
+      "definition": "Fase inicial donde las entidades evalúan su sistema de IA contra la checklist para conocer la brecha teórica que les queda para cumplir el Reglamento."
+    },
+    {
+      "term": "RIA",
+      "definition": "Reglamento Europeo de Inteligencia Artificial (Reglamento UE 2024/1689), normativa comunitaria que establece obligaciones estrictas para los sistemas de IA de alto riesgo."
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/16-manual-de-checklist-de-guias-de-requisitos.pdf",
+  "glossaryType": "didactic"
+}

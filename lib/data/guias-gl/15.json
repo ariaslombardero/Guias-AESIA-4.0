@@ -1,0 +1,220 @@
+{
+  "id": "15",
+  "title": "Guía de documentación técnica",
+  "summary": "Esta guía detalla os requisitos do artigo 11 e do anexo IV para a elaboración da documentación técnica dos sistemas de IA de alto risco. Esta documentación debe demostrar a conformidade do sistema antes da súa posta no mercado e incluír unha descrición xeral, detalles de deseño, datos de adestramento, medidas de supervisión humana e xestión de riscos. Ademais, segundo o artigo 18, debe manterse á disposición das autoridades nacionais competentes durante dez anos. A versión 2.0 adáptase ao Ómnibus Dixital, que estende a documentación simplificada ás pequenas empresas de mediana capitalización.",
+  "contentIndex": [
+    {
+      "title": "1. Preámbulo",
+      "content": "A Guía 15 proporciona, **a título ilustrativo e non vinculante**, indicacións do contido da documentación técnica dos sistemas de IA de alto risco e dos criterios para conservala. Explica que lle esixe o Regulamento á documentación técnica, como reflectilo e como conservala.\n\n> ℹ️ **Versión 2.0 (17 de xullo de 2026):** adaptada ao Ómnibus Dixital, que estende a documentación simplificada ás pequenas empresas de mediana capitalización. Usa ademais a terminoloxía «supervisión humana» e presenta moitas indicacións como recomendacións."
+    },
+    {
+      "title": "3. Regulamento de intelixencia artificial",
+      "content": "A guía apóiase no **artigo 11** (documentación técnica), no **artigo 18** (conservación da documentación) e no **anexo IV**.\n\n### 📋 Obrigas do artigo 11\n\nA documentación técnica elaborarase **antes da introdución no mercado ou da posta en servizo** e manterase actualizada. Debe:\n\n*   Demostrar que o sistema cumpre os requisitos do capítulo III, sección 2.\n*   Proporcionar ás autoridades nacionais competentes e aos organismos notificados a información necesaria para avaliar a conformidade.\n*   Conter, como mínimo, os elementos do anexo IV.\n*   *Simplificación:* As pemes, incluídas as empresas emerxentes, e as pequenas empresas de mediana capitalización (novidade do Ómnibus Dixital) poden facilitar os elementos do anexo IV de maneira simplificada, co formulario que establecerá a Comisión. Os organismos notificados aceptarán o devandito formulario.\n\nSe o sistema está asociado a un produto cuberto polos actos lexislativos do anexo I, sección A, elaborarase un único conxunto de documentos técnicos (art. 11.2)."
+    },
+    {
+      "title": "4. Como abordar os requisitos?",
+      "content": "### ⏳ Conservación da documentación (artigo 18)\n\nDurante un período de **dez anos** contados desde a introdución no mercado ou a posta en servizo, o provedor manterá á disposición das autoridades nacionais competentes:\n\n*   A documentación técnica (art. 11).\n*   A documentación do sistema de xestión da calidade (art. 17).\n*   A documentación dos cambios aprobados polos organismos notificados, se procede.\n*   As decisións e outros documentos expedidos polos organismos notificados, se procede.\n*   A declaración UE de conformidade (art. 47).\n\nCada Estado membro determinará as condicións para que siga dispoñible se o provedor quebra ou cesa a súa actividade antes dese prazo (art. 18.2). As entidades financeiras consérvana como parte da documentación esixida polo Dereito da Unión en materia de servizos financeiros (art. 18.3).\n\n### 🏢 Pemes, empresas emerxentes e pequenas empresas de mediana capitalización\n\nA guía recomenda repartir o traballo de documentación, asignando cada tarefa ás persoas que levaron a cabo os aspectos descritos nas guías ou ao xefe de proxecto ou produto."
+    },
+    {
+      "title": "5. Documentación técnica",
+      "content": "A guía propón, **a título ilustrativo e non vinculante**, unha estrutura de documentación técnica baseada no anexo IV (apartados 5.1 a 5.12):\n\n1.  **Descrición xeral (5.1, anexo IV.1):** Finalidade prevista, nome do provedor (e do representante autorizado, se procede) e versión; interacción con hardware e software; formas de introdución no mercado (p. ex., on-premise, SaaS ou API); hardware; e instrucións de uso.\n2.  **Elementos e proceso de desenvolvemento (5.2, anexo IV.2):** Métodos e ferramentas de terceiros, especificacións de deseño (incluídas as concesións ou *trade-offs*), arquitectura, fichas de datos, supervisión humana, cambios predeterminados, validación e proba, e ciberseguridade.\n3.  **Funcionamento e control (5.3 a 5.6, anexo IV.3):** Capacidades e limitacións, resultados non desexados e fontes de risco, medidas de supervisión humana e especificacións dos datos de entrada.\n4.  **Rendemento e riscos (5.7 e 5.8, anexo IV.4 e IV.5):** Idoneidade dos parámetros de rendemento e sistema de xestión de riscos do artigo 9.\n5.  **Cambios, normas e conformidade (5.9 a 5.11, anexo IV.6 a IV.8):** Cambios realizados, normas harmonizadas aplicadas e copia da declaración UE de conformidade.\n6.  **Vixilancia poscomercialización (5.12, anexo IV.9):** Sistema e plan do artigo 72.\n\nA información dos apartados 4 e 5 da guía «debe ser tomada como un exemplo e non unha obriga».",
+      "componentId": "TechnicalFileDocs"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Artigo 11 do RIA",
+      "back": "Establece a obriga de elaborar a documentación técnica dun sistema de IA de alto risco antes da súa introdución no mercado e de mantela actualizada."
+    },
+    {
+      "front": "Artigo 18 do RIA",
+      "back": "Establece as obrigas referentes á conservación da documentación dos sistemas de IA de alto risco."
+    },
+    {
+      "front": "Prazo de conservación da documentación",
+      "back": "10 anos contados desde a introdución no mercado ou a posta en servizo do sistema de IA de alto risco."
+    },
+    {
+      "front": "Anexo IV do RIA",
+      "back": "Define o contido mínimo obrigatorio que deberá ter a documentación técnica do sistema de intelixencia artificial."
+    },
+    {
+      "front": "Documentación simplificada (art. 11.1)",
+      "back": "As pemes, incluídas as empresas emerxentes, e, tras o Ómnibus Dixital, as pequenas empresas de mediana capitalización poden facilitar os elementos do anexo IV de maneira simplificada, co formulario da Comisión. Os organismos notificados aceptarán o devandito formulario."
+    },
+    {
+      "front": "Descrición xeral do sistema (anexo IV.1)",
+      "back": "Bloque da documentación técnica que inclúe a finalidade prevista, o nome do provedor, a versión, a interacción con hardware/software e as instrucións de uso."
+    },
+    {
+      "front": "Fichas técnicas de datos (anexo IV.2.d)",
+      "back": "Documentación que describe as metodoloxías e técnicas de adestramento, a procedencia, o alcance, a selección, a etiquetaxe e a depuración dos conxuntos de datos."
+    },
+    {
+      "front": "Especificacións de deseño (anexo IV.2.b)",
+      "back": "Información sobre a lóxica dos algoritmos, as decisións clave, os parámetros que se van optimizar e as compensacións (trade-offs) adoptadas para cumprir os requisitos."
+    },
+    {
+      "front": "Declaración UE de conformidade",
+      "back": "Documento obrigatorio emitido baixo responsabilidade do provedor (art. 47), cuxa copia debe xuntarse á documentación técnica."
+    },
+    {
+      "front": "Plan de vixilancia poscomercialización",
+      "back": "Descrición detallada do sistema para avaliar o funcionamento da IA tras a súa comercialización (art. 72), que forma parte do anexo IV.9."
+    },
+    {
+      "front": "Actualización continua da documentación",
+      "back": "A documentación técnica non remata coa comercialización; debe manterse actualizada fronte a cambios predeterminados ou modificacións do sistema."
+    },
+    {
+      "front": "Regra para entidades financeiras",
+      "back": "Poden manter a documentación técnica como parte da documentación xa conservada en virtude do Dereito da Unión en materia de servizos financeiros."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Durante canto tempo debe o provedor manter a documentación técnica á disposición das autoridades nacionais?",
+      "options": [
+        "10 anos desde a introdución no mercado ou a posta en servizo",
+        "5 anos desde o final da fase de probas",
+        "Indefinidamente",
+        "3 anos ou ata a primeira actualización substancial"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que anexo do Regulamento europeo de IA detalla o contido mínimo da documentación técnica?",
+      "options": [
+        "Anexo I",
+        "Anexo III",
+        "Anexo VII",
+        "Anexo IV"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que mecanismo prevé o art. 11.1 do RIA para reducir a carga de documentación das pemes, das empresas emerxentes e das pequenas empresas de mediana capitalización?",
+      "options": [
+        "Exención completa de realizar documentación",
+        "Uso dun formulario simplificado de documentación técnica",
+        "Subcontratación obrigatoria a un auditor externo",
+        "Aprobación automática sen revisión"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Cal das seguintes informacións se require na 'Descrición xeral do sistema' (anexo IV.1)?",
+      "options": [
+        "O código fonte íntegro do algoritmo",
+        "A conta de resultados da empresa provedora",
+        "A súa finalidade prevista, o nome do provedor e a versión do sistema",
+        "Os nomes persoais dos suxeitos dos datos de adestramento"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Segundo a versión 2.0 da Guía 15, como debe tomarse a información dos seus apartados 4 e 5?",
+      "options": [
+        "Como a única estrutura válida ante un organismo notificado.",
+        "Como un formulario oficial da Comisión.",
+        "Como un requisito vinculante do artigo 11.",
+        "Como un exemplo e non unha obriga."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que debe facerse coa documentación técnica unha vez que o sistema se pon en servizo ao longo do seu ciclo de vida?",
+      "options": [
+        "Arquivala inmutable e selada ante notario",
+        "Mantela actualizada reflectindo os cambios e as versións do sistema",
+        "Destruíla por motivos de privacidade",
+        "Facela pública en internet"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Se o sistema de IA é un compoñente dun produto de hardware, que elemento esixe incluír o anexo IV.1.f?",
+      "options": [
+        "Fotografías ou ilustracións de características exteriores, marcado e configuración interna",
+        "O manual de vendas",
+        "A patente industrial do hardware",
+        "A listaxe de todos os compradores do hardware"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Como debe documentarse unha decisión de compensación técnica (trade-off) tomada durante o deseño (ex. ceder levemente precisión para reducir nesgos)?",
+      "options": [
+        "Omitíndoa para non alertar o usuario",
+        "Enviándoa como notificación de incidente grave",
+        "Indicando a motivación, a descrición funcional e técnica e as consecuencias en relación coa finalidade prevista",
+        "Exclusivamente nos arquivos de rexistro automático"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Tras o Ómnibus Dixital, quen pode facilitar a documentación técnica do anexo IV de maneira simplificada?",
+      "options": [
+        "Só as microempresas.",
+        "As pemes, incluídas as empresas emerxentes, e as pequenas empresas de mediana capitalización.",
+        "Calquera provedor que llo solicite á autoridade nacional.",
+        "Só os provedores de modelos de IA de uso xeral."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que inclúe o requirimento de documentación relativo á supervisión humana (anexo IV.2.e e IV.3)?",
+      "options": [
+        "Avaliación das medidas técnicas necesarias para facilitar a interpretación por parte dos responsables do despregamento",
+        "Nomes e contratos laborais dos operadores humanos",
+        "Copia dos exames médicos do persoal de vixilancia",
+        "Ningunha, non se documenta na fase técnica"
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/15-guia-documentacion-tecnica.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Documentación técnica",
+      "definition": "Conxunto de información estruturada e comprensible sobre o desenvolvemento, o funcionamento e as características dun sistema de IA de alto risco, elaborada antes da súa comercialización para demostrar a conformidade regulamentaria."
+    },
+    {
+      "term": "Conservación da documentación",
+      "definition": "Obriga do provedor de manter á disposición das autoridades nacionais competentes a documentación técnica, a do sistema de xestión da calidade, os cambios aprobados e as decisións dos organismos notificados e a declaración UE de conformidade durante un período de dez anos desde a introdución no mercado ou a posta en servizo (art. 18)."
+    },
+    {
+      "term": "Anexo IV",
+      "definition": "Sección específica do Regulamento europeo de IA que enumera os requisitos e o contido mínimo obrigatorio que debe incluír a documentación técnica dun sistema de IA de alto risco."
+    },
+    {
+      "term": "Pemes, empresas emerxentes e pequenas empresas de mediana capitalización",
+      "definition": "Empresas ás que o art. 11.1, na redacción dada polo Ómnibus Dixital, permite facilitar os elementos da documentación técnica do anexo IV de maneira simplificada, mediante un formulario que establecerá a Comisión e que os organismos notificados aceptarán."
+    },
+    {
+      "term": "Finalidade prevista",
+      "definition": "Descrición explícita e precisa sobre o uso proxectado, o contexto de utilización e as condicións nas que se deseñou para operar o sistema de intelixencia artificial."
+    },
+    {
+      "term": "Compensación (trade-off)",
+      "definition": "Decisión de deseño técnico documentada na que se asume o sacrificio parcial dun parámetro (p. ex., precisión) en favor de mellorar outro requisito clave (p. ex., explicabilidade ou redución de nesgo)."
+    },
+    {
+      "term": "Fichas técnicas de datos",
+      "definition": "Documentación específica dentro da técnica que describe a orixe, a metodoloxía, as técnicas de limpeza, a etiquetaxe e a avaliación dos conxuntos de datos empregados en adestramento, validación e proba."
+    },
+    {
+      "term": "Arquitectura do sistema",
+      "definition": "Explicación documentada sobre a maneira en que os distintos compoñentes de software e hardware se conectan, interactúan e se integran no procesamento xeral da intelixencia artificial."
+    },
+    {
+      "term": "Modelos preadestrados",
+      "definition": "Sistemas ou modelos de IA desenvolvidos previamente por terceiros que se integran nun sistema novo, cuxo uso e modificacións deben xustificarse detalladamente na documentación técnica."
+    },
+    {
+      "term": "Declaración UE de conformidade",
+      "definition": "Documento legal oficial, do que se debe gardar copia na documentación, que emite o provedor asumindo a responsabilidade formal de que o sistema cumpre todos os requisitos do Regulamento europeo de IA."
+    }
+  ]
+}

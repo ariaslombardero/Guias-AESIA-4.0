@@ -1,0 +1,312 @@
+{
+  "id": "09",
+  "title": "Guía de precisión",
+  "summary": "Esta guía aborda o artigo 15 no relativo á precisión dos sistemas de IA. Propón, a título orientativo e non vinculante, como seleccionar e documentar métricas de avaliación adecuadas (como exactitude, F1-score ou matriz de confusión) segundo a finalidade prevista. Trata a importancia de evitar o sobreaprendizaxe (overfitting), o uso de conxuntos de validación e proba disxuntos e o mantemento da precisión ao longo do ciclo de vida do sistema mediante monitorización continua e benchmarks. A versión 2.0 (17/07/2026) adaptouse ao Ómnibus dixital.",
+  "contentIndex": [
+    {
+      "title": "2.1 Que é a precisión para a IA?",
+      "content": "A precisión é un dos **piares fundamentais** establecidos polo Regulamento europeo de intelixencia artificial (AI Act) para os sistemas de IA de alto risco. Neste marco normativo, a precisión non é simplemente unha métrica matemática illada, senón un *requisito esencial* para mitigar riscos asociados á saúde, á seguridade e aos dereitos fundamentais.\n\n### ⚖️ Finalidade e precisión\n\nA través da avaliación da precisión obtense unha medida cuantitativa da relación entre a *finalidade prevista* do sistema e o seu *desempeño real*. O artigo 15.1 do Regulamento esixe:\n\n*   Alcanzar un nivel adecuado de precisión.\n*   Funcionar de maneira uniforme nese sentido durante todo o seu ciclo de vida.\n\nA guía engade que o sistema non debe presentar problemas de funcionamento nin de calidade na súa precisión conforme se usa no tempo (por exemplo, por incompatibilidade con bibliotecas antigas ou polos datos que procesa).\n\n> 📝 **Nota terminolóxica:** Na Guía 09 da AESIA, 'accuracy' traduciuse xeralmente como exactitude, 'precision' como precisión e 'performance' como rendemento (ou xenericamente precisión).\n\n### 🔗 Relación transversal\n\nA precisión non opera no baleiro; relaciónase transversalmente con outras esixencias:\n\n*   **Ciberseguridade:** Se un sistema sofre un ataque de *envelenamento de datos*, a súa precisión vese comprometida.\n*   **Supervisión humana:** O nivel de precisión debe documentarse e comunicárselle ao responsable do despregamento mediante instrucións claras, permitíndolle entender os limiares de fallo.\n\n> ℹ️ **Versión 2.0 (17/07/2026):** a guía actualizouse conforme ao Ómnibus dixital. As súas medidas propóñense a título orientativo e non vinculante: o obrigatorio é o que fixan o artigo 15 e o anexo IV do Regulamento, non cada recomendación da guía."
+    },
+    {
+      "title": "4.1 Precisión e ciclo de vida",
+      "content": "Establecer e medir a precisión dun sistema de IA é un proceso iterativo en todo o seu ciclo de vida, no que existen puntos críticos decisivos:\n\n### 🛠️ Preprocesamento dos datos\n\nAs decisións de deseño ao preparar os datos (filtrado, escalado de magnitudes, manexo de valores nulos) alteran a distribución do conxunto de adestramento e **impactan directamente na función obxectivo** que debe aprender o algoritmo. Recoméndase xustificar e documentar o preprocesamento aplicado.\n\n### 🧠 O perigo do sobreaprendizaxe (overfitting)\n\nOcorre cando o modelo se axusta de máis ás particularidades dos datos de adestramento (memorizando o *ruído*), perdendo capacidade de xeneralización e reducindo drasticamente a súa precisión ante datos novos. Para mitigalo:\n\n*   Informar de todos os hiperparámetros e non usar información do conxunto de proba ao axustalos (por exemplo, con validación cruzada aniñada).\n*   Separar rigorosamente os datos en conxuntos disxuntos de **adestramento, validación e proba**.\n\n### 📊 Modelos de referencia (baseline models)\n\nDurante o desenvolvemento é recomendable comparar as métricas con modelos de referencia base (*baselines*). A precisión dun sistema só ten verdadeiro significado cando se contextualiza fronte ao *estado da arte* ou a modelos base simples. Isto demostra obxectivamente que o modelo complexo implantado **achega un valor real**.\n\nFinalmente, recoméndase documentar a incerteza do modelo, entendida como confianza dos seus resultados, para garantir a precisión e facilitar a súa supervisión e transparencia."
+    },
+    {
+      "title": "4.2 Avaliando a precisión",
+      "content": "A correcta avaliación require seleccionar meticulosamente as métricas de precisión e a función obxectivo.\n\n### 📏 Indicadores clave de rendemento (KPI)\n\nO provedor debe elixir as métricas máis adecuadas segundo o tipo de algoritmo:\n\n*   **Modelos de regresión:** Empréganse métricas de erro como o MSE (*Mean Squared Error*), RMSE, MAE ou R².\n*   **Modelos de clasificación:** É fundamental apoiarse na **matriz de confusión** (que desagrega verdadeiros/falsos positivos e negativos), da que derivan métricas como a taxa de acertos (*accuracy*), a precisión, a exhaustividade (*recall*), a especificidade e o valor F1.\n\n### 🎯 Función obxectivo (loss function)\n\nÉ a fórmula matemática que o modelo buscará optimizar durante o adestramento. É vital que estea **perfectamente aliñada** coa métrica seleccionada e coa finalidade última do sistema para non aprender a resolver un problema incorrecto.\n\n### ⚖️ Imparcialidade (fairness) e nesgos\n\nUnha alta precisión global pode enmascarar un baixo rendemento para *minorías ou subgrupos específicos*.\n*   Recoméndase desagregar as métricas por subgrupos e verificar os nesgos con métricas de imparcialidade.\n*   Os nesgos pódense monitorizar desde a recollida dos datos ata o final do ciclo de vida do sistema.",
+      "componentId": "AccuracyMetrics"
+    },
+    {
+      "title": "4.3 Garantindo a precisión",
+      "content": "Para manter a precisión de forma consistente, o provedor pode implantar, a modo orientativo, medidas técnicas como:\n\n*   **Documentación de rangos:** Especificar rangos operativos, latencia e eficiencia.\n*   **Rexistro histórico (logs):** Mecanismos automáticos que rexistren as precisións calculadas en produción.\n*   **Panel de monitorización:** Interface gráfica para o responsable do despregamento que reflicta a evolución temporal e active alarmas se o rendemento cae.\n\n### 📐 Significación estatística\n\nNon abonda con observar unha métrica illada. As métricas pódense acompañar de **avaliacións de significación estatística** (por exemplo, proba dos rangos con signo de Wilcoxon, Paired Student T-Test ou ANOVA) para xustificar a validez das melloras. Isto demostra que a superioridade fronte aos modelos base non se debe simplemente ao azar ou á varianza.\n\n### 🏆 Benchmarks e comparativas\n\nPara poñer a precisión en contexto, pódese recorrer a probas estandarizadas (*benchmarks*):\n\n*   Comparan o modelo con **bases de datos recoñecidas** (como ImageNet ou CIFAR-10).\n*   Ao establecer comparativas co estado da arte (*State of the Art - SOTA*), proporciónaselle ao sistema un contexto de rendemento repetible e medible."
+    },
+    {
+      "title": "5. Documentación técnica",
+      "content": "O anexo IV do Regulamento establece requirimentos rigorosos sobre como documentar a precisión.\n\n### 📄 Esixencias de documentación (punto 2g)\n\nEsíxese detallar: procedementos de validación e proba, características dos conxuntos de datos, parámetros matemáticos e avaliación de efectos discriminatorios. Ademais, debe declararse o **nivel de precisión desagregado** para colectivos específicos.\n\n### 📇 Tarxeta do modelo (model card)\n\nA guía propóna a modo de exemplo, e sen que sexa vinculante: un documento que describe o sistema de IA (finalidade, funcionamento, datos de adestramento, rendemento, limitacións, riscos e condicións de uso). Pode incluír, no relativo á precisión:\n*   Métricas utilizadas e a súa xustificación.\n*   Limiares de decisión configurados.\n*   Cálculo da incerteza (intervalos de confianza, varianza).\n*   Limitacións de adaptabilidade a novos datos.\n*   Impacto previsto sobre colectivos vulnerables.\n\n### 🗄️ Tarxeta de base de datos (datasheets for datasets)\n\nDe forma análoga, esta tarxeta describe o conxunto de datos e documenta a **orixe, motivación, proceso de limpeza e posibles nesgos** dos datos de adestramento e avaliación. Esta transparencia fáctica favorece as auditorías técnicas e promove a supervisión humana efectiva."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Que é a precisión no contexto do Regulamento de IA e como se define na Guía 09?",
+      "back": "É unha medida cuantitativa que reflicte a relación entre a finalidade prevista do sistema de IA e o seu desempeño, desde a súa fase de deseño ata o seu funcionamento en produción."
+    },
+    {
+      "front": "Que é o 'sobreaprendizaxe' (overfitting) e por que representa un risco crítico?",
+      "back": "Ocorre cando o modelo se axusta excesivamente aos datos de adestramento, memorizando o ruído e perdendo a súa capacidade de xeneralizar para realizar predicións precisas sobre datos novos."
+    },
+    {
+      "front": "Para que serve establecer un 'modelo base' (baseline model) durante o desenvolvemento?",
+      "back": "Serve como referencia simple inicial, a miúdo sen complexidade profunda, para establecer comparacións sistemáticas e demostrar que o modelo avanzado achega melloras reais á precisión."
+    },
+    {
+      "front": "Que é a función obxectivo (loss function) nun modelo de IA?",
+      "back": "É a función matemática que o algoritmo busca optimizar (minimizar ou maximizar) durante a fase de adestramento para axustar os seus parámetros internos e lograr a precisión desexada."
+    },
+    {
+      "front": "Menciona tres métricas de precisión suxeridas habitualmente para modelos de regresión.",
+      "back": "Erro cadrático medio (MSE), raíz do erro cadrático medio (RMSE), erro absoluto medio (MAE) e R² (coeficiente de determinación)."
+    },
+    {
+      "front": "Que dous termos novos incorpora o glosario da versión 2.0 da Guía 09?",
+      "back": "Tarxeta do modelo (documento que describe un sistema de IA: finalidade, funcionamento, datos de adestramento, rendemento, limitacións, riscos e condicións de uso) e tarxeta de base de datos (documento que describe un conxunto de datos: orixe, contido, método de recompilación, calidade, nesgos, limitacións e condicións de uso)."
+    },
+    {
+      "front": "Por que é fundamental realizar probas de 'significación estatística' na precisión?",
+      "back": "Para demostrar matematicamente que as melloras de precisión observadas fronte a un modelo base non son produto do azar ou de variacións aleatorias nos datos."
+    },
+    {
+      "front": "Que é un 'benchmark' na avaliación da precisión dun sistema de IA?",
+      "back": "É unha proba de rendemento estandarizada que utiliza bases de datos públicas (ex. ImageNet) para comparar o modelo co estado da arte de forma repetible e medible."
+    },
+    {
+      "front": "Que pode incluír unha 'tarxeta do modelo' (model card) respecto á precisión?",
+      "back": "A modo de exemplo non vinculante: as métricas de precisión elixidas e por que, limiares de decisión, enfoques cara á incerteza, métodos de cálculo dos valores, interpretabilidade e adaptabilidade do modelo."
+    },
+    {
+      "front": "Que require o punto 3 do anexo IV sobre os niveis de precisión fronte a distintos usuarios?",
+      "back": "Esixe documentar non só a precisión global esperada, senón tamén desagregar os niveis de precisión específicos para distintos grupos demográficos ou colectivos vulnerables."
+    },
+    {
+      "front": "Como impacta o preprocesamento de datos na precisión final do modelo?",
+      "back": "Operacións como o escalado ou o manexo de nulos alteran a distribución dos datos, o que modifica directamente a función que o algoritmo aprenderá e, polo tanto, afecta ao resultado da precisión."
+    },
+    {
+      "front": "Que se propón se durante o seu uso en produción non poden garantirse as métricas mínimas de precisión?",
+      "back": "Que o provedor lle facilite ao responsable do despregamento mecanismos para notificar á persoa que se require a súa supervisión (por exemplo, conforme á guía de supervisión humana)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Cal das seguintes métricas NON é apropiada para avaliar un problema de regresión segundo a Guía 09?",
+      "options": [
+        "Mean Squared Error (MSE)",
+        "Mean Absolute Error (MAE)",
+        "Área baixo a curva ROC (AUROC)",
+        "Root Mean Squared Error (RMSE)"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Que documento propón a Guía 09, a modo de exemplo non vinculante, para informar das características, a precisión e as limitacións dun modelo de IA?",
+      "options": [
+        "Tarxeta do modelo (model card)",
+        "Certificado de conformidade cifrado",
+        "Manual de envelenamento de datos",
+        "Contrato de confidencialidade de adestramento"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que fenómeno negativo se produce cando un modelo memoriza en exceso os datos de adestramento e perde a capacidade de xeneralizar sobre datos non vistos?",
+      "options": [
+        "Desprazamento do dominio (domain shift)",
+        "Sobreaprendizaxe (overfitting)",
+        "Nesgo cognitivo algorítmico",
+        "Subaxuste (underfitting)"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que medida técnica ou organizativa recolle a Guía 09 para garantir que non existan mostras solapadas entre os conxuntos de adestramento, validación e proba?",
+      "options": [
+        "Duplicar deliberadamente mostras para aumentar o volume",
+        "Procesar os tres conxuntos no mesmo cartafol físico",
+        "Avalialos manualmente mediante supervisión visual",
+        "O uso de identificadores únicos (hashes) e partición aleatoria estrita"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que proba de significación estatística non paramétrica se menciona para comparar avaliacións de modelos cando os datos son dependentes?",
+      "options": [
+        "Proba dos rangos con signo de Wilcoxon",
+        "Test de chi cadrado",
+        "Análise de varianzas (ANOVA)",
+        "Distribución normal T-Student independente"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Segundo a versión 2.0 da Guía 09 (17/07/2026), que carácter teñen as medidas que propón?",
+      "options": [
+        "Obrigatorio para todos os provedores desde a súa publicación",
+        "Orientativo e non vinculante",
+        "Obrigatorio só para os participantes do sandbox",
+        "Vinculante ata a adopción do prEN 18229-2"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Na avaliación de modelos de clasificación binaria, que ferramenta visual tabular desagrega os verdadeiros/falsos positivos e negativos?",
+      "options": [
+        "Histograma de distribución de nesgos",
+        "Árbore de decisión gráfica",
+        "Diagrama de Pareto",
+        "Matriz de confusión"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "De acordo cos requisitos do anexo IV, que información fundamental debe declararse sobre a precisión operativa do modelo?",
+      "options": [
+        "Só a precisión lograda durante a fase inicial de prototipo",
+        "O código fonte completo do cálculo matemático",
+        "O nivel xeral de precisión, desagregado ademais para colectivos ou grupos de persoas específicos",
+        "A lista de identificadores persoais usados no cálculo"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Que métrica é especificamente adecuada para avaliar a precisión en sistemas de ordenación (ranking), penalizando as posicións baixas?",
+      "options": [
+        "Frechet Inception Distance (FID)",
+        "Discounted Cumulative Gain (DCG)",
+        "Mean Absolute Percentage Error (MAPE)",
+        "Inception Score (IS)"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Por que é importante documentar e vixiar os nesgos ou a imparcialidade ao falar de precisión global?",
+      "options": [
+        "Porque unha métrica global alta pode ocultar impactos discriminatorios ou baixa precisión sobre minorías",
+        "Para aumentar a velocidade de inferencia da máquina",
+        "Para reducir o custo de procesamento na nube",
+        "Porque o Regulamento prohibe o uso de métricas exactas na Unión Europea"
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/09-guia-de-precision.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Absolute Between-ROC Area, ABROCA",
+      "definition": "ABROCA mide o valor absoluto da área entre a curva ROC do grupo de referencia e as curvas ROC dun ou máis grupos de comparación. Desta forma, ABROCA cuantifica a diverxencia entre as curvas ROC de distintos grupos a través de todos os limiares posibles, agregando esta diverxencia sen importar que subgrupo ten mellor rendemento nalgún limiar específico. Isto permite avaliar a imparcialidade no rendemento do modelo para diferentes subgrupos. Ver o desenvolvemento da técnica en https://homes.cs.washington.edu/~jpgard/papers/lak19_slicing.pdf"
+    },
+    {
+      "term": "Accuracy",
+      "definition": "A accuracy, ou exactitude, no contexto de modelos de clasificación é a proporción de predicións correctas sobre o total de predicións realizadas. É unha medida de rendemento que indica en que medida o modelo clasifica correctamente as instancias no conxunto de datos."
+    },
+    {
+      "term": "Accuracy equity",
+      "definition": "Un sistema de IA mostra equidade na precisión (accuracy equity) se pode discriminar de igual maneira entre a clasificación posible do seu espazo de saída para grupos diferentes."
+    },
+    {
+      "term": "Accuracy macromedia, micromedia e media ponderada",
+      "definition": "Unha macromedia calculará a métrica de forma independente para cada clase e, a continuación, sacará a media (polo tanto, tratará todas as clases por igual), mentres que unha micromedia agregará as contribucións de todas as clases para calcular a métrica media. Nunha clasificación multiclase, é preferible a micromedia se se sospeita que pode haber desequilibrio entre as clases (é dicir, se ten moitos máis exemplos dunha clase que doutras). Por outra banda, para calcular unha media ponderada, cada número do conxunto de datos multiplícase por un peso predeterminado antes de realizar o cálculo final."
+    },
+    {
+      "term": "Base Line model",
+      "definition": "Son modelos sinxelos que funcionan como referencia para o sistema de IA. A súa principal función é contextualizar o resultado dos adestramentos do modelo de IA. Xeralmente estes modelos carecen de complexidade e teñen pouco poder preditivo. Serven de referencia e para establecer comparacións co sistema de IA, e permiten coñecer mellor os datos de traballo."
+    },
+    {
+      "term": "BIASeD",
+      "definition": "Trátase dunha categorización ou taxonomía de nesgos cognitivos coñecidos, desde a perspectiva dos sistemas de IA. Este catálogo e o traballo de investigación realizado pretenden aliñar os nesgos en IA cos propios nesgos do xénero humano. O estudo completo pódese atopar en https://arxiv.org/abs/2210.01122"
+    },
+    {
+      "term": "BLEU",
+      "definition": "BLEU é unha métrica utilizada en tradución automática para avaliar a calidade dunha tradución xerada en comparación cunha tradución de referencia. O seu cálculo baséase na coincidencia de n-gramas entre o texto traducido e o texto de referencia, proporcionando unha puntuación que reflicte a semellanza e a precisión da tradución xerada."
+    },
+    {
+      "term": "Central Limit Theorem",
+      "definition": "O teorema do límite central (CLT) afirma que a distribución dunha variable mostral se aproxima a unha distribución normal (é dicir, a unha \"curva de campá\") a medida que aumenta o tamaño da mostra, supoñendo que todas as mostras son idénticas en tamaño e independentemente da forma real da distribución da poboación. Dito doutro modo, o CLT é unha premisa estatística segundo a cal, dado un tamaño de mostra suficientemente grande dunha poboación cun nivel finito de varianza, a media de todas as variables mostradas da mesma poboación será aproximadamente igual á media de toda a poboación."
+    },
+    {
+      "term": "Entropía cruzada binaria",
+      "definition": "Trátase dunha función obxectivo que mide o rendemento dun modelo de clasificación cuxa saída é un valor de probabilidade entre 0 e 1. A perda de entropía cruzada aumenta a medida que a probabilidade predita diverxe da etiqueta real. Así, predicir unha probabilidade de 0,012 cando a etiqueta de observación real é 1 sería malo e daría lugar a un valor de perda alto. Un modelo perfecto tería unha perda logarítmica de 0."
+    },
+    {
+      "term": "Curva de elevación (lift curve)",
+      "definition": "Mide o rendemento dun clasificador elixido fronte a un clasificador aleatorio. A curva mostra a relación entre o número de casos que se prediciron positivos e os que son efectivamente positivos e, polo tanto, mide o rendemento dun clasificador elixido fronte a un clasificador aleatorio. O gráfico constrúese co número acumulado de casos (en orde descendente de probabilidade) no eixe de abscisas e o número acumulado de verdadeiros positivos no eixe de ordenadas."
+    },
+    {
+      "term": "DCG (Discounted Cumulative Gain)",
+      "definition": "Utilízase para sistemas de IA nos que se establece un ranking ou ordenación, é dicir, cando a puntuación verdadeira dunha mostra d é un valor discreto nunha escala que mide a relevancia con respecto a unha consulta q. Para unha consulta q dada e as mostras D = {d₁, ..., dₙ}, considérase a k-ésima mostra. A ganancia Gₖ mide a utilidade desta mostra, mentres que o desconto Dₖ = 1/log(k+1) penaliza os documentos recuperados cun rango inferior. A suma dos termos de ganancia descontados GₖDₖ para k = 1...n é a ganancia acumulada descontada (DCG)."
+    },
+    {
+      "term": "F-beta",
+      "definition": "A puntuación F-beta é unha métrica utilizada no campo da intelixencia artificial para avaliar o rendemento dun modelo de aprendizaxe automática nun problema de clasificación, tendo en conta tanto a precisión como o recall (tamén coñecido como sensibilidade ou true positive rate). Esta métrica é unha medida combinada que proporciona un equilibrio entre precisión e recall."
+    },
+    {
+      "term": "F1 con media ponderada",
+      "definition": "O promedio ponderado da puntuación F1 (Weighted Averages of F1 Score) é unha métrica que se utiliza cando as clases están desequilibradas e se desexa ter en conta a importancia relativa de cada clase na avaliación global do modelo. A puntuación F1 é unha métrica que combina tanto a precisión como o recall. Representa o equilibrio entre a capacidade do modelo para identificar correctamente os casos positivos (recall) e a capacidade de clasificar correctamente os casos positivos entre todas as predicións positivas (precisión)."
+    },
+    {
+      "term": "Proba exacta de Fisher",
+      "definition": "A proba exacta de Fisher é unha proba estatística utilizada para determinar se existe unha asociación significativa entre dúas variables categóricas nunha táboa de continxencia 2x2. É especialmente útil cando as contas das celas son baixas, xa que non require os supostos da proba de chi cadrado."
+    },
+    {
+      "term": "Focal loss",
+      "definition": "Unha función de perda focal aborda o desequilibrio de clases durante o adestramento en tarefas como a detección de obxectos. A perda focal aplica un termo modulador á perda de entropía cruzada para enfocar a aprendizaxe en exemplos mal clasificados. É unha perda de entropía cruzada escalada dinamicamente, na que o factor de escala decae a cero a medida que aumenta a confianza na clase correcta. Intuitivamente, este factor de escala pode reducir automaticamente a contribución de exemplos fáciles durante o adestramento e enfocar rapidamente o modelo en exemplos difíciles."
+    },
+    {
+      "term": "Hamming Loss",
+      "definition": "É unha métrica que mide a precisión dun modelo de clasificación multietiqueta ao calcular a taxa media de etiquetas clasificadas incorrectamente. Proporciona unha medida xeral do rendemento do modelo na clasificación multietiqueta, independentemente do desequilibrio das etiquetas."
+    },
+    {
+      "term": "Hinge embedding loss",
+      "definition": "É unha función de perda utilizada en algoritmos de clasificación binaria, como as máquinas de vectores de soporte (SVM). O seu obxectivo é maximizar a marxe entre as clases e penalizar as clasificacións incorrectas e as mostras próximas á marxe."
+    },
+    {
+      "term": "Índice de Rand",
+      "definition": "É unha métrica utilizada para avaliar a semellanza entre dúas agrupacións. Calcula a proporción de pares de datos que están asignados da mesma maneira en ambas as agrupacións. Un índice de Rand máis alto indica unha maior semellanza entre as agrupacións, mentres que un índice de Rand máis baixo indica unha menor semellanza ou unha asignación aleatoria dos clústeres."
+    },
+    {
+      "term": "Información mutua axustada",
+      "definition": "A información mutua axustada é unha métrica utilizada na análise de agrupamentos para medir a semellanza entre dous conxuntos de etiquetas. Esta métrica axusta a información mutua para corrixir polo azar, proporcionando unha estimación da dependencia entre as etiquetas sen inflarse cando o número de agrupamentos é alto."
+    },
+    {
+      "term": "Matriz de confusión",
+      "definition": "A matriz de confusión é unha táboa que mostra as predicións dun modelo de clasificación en comparación cos valores reais. Ten catro celas: verdadeiros positivos, falsos positivos, falsos negativos e verdadeiros negativos. Esta matriz permite avaliar o rendemento do modelo e calcular métricas como precisión, exhaustividade e puntuación F1. É unha ferramenta útil para entender como o modelo clasifica diferentes clases e mellorar a súa precisión."
+    },
+    {
+      "term": "METEOR",
+      "definition": "Metric for Evaluation of Translation with Explicit ORdering, é unha métrica de avaliación de tradución que ten en conta tanto a fluidez do texto como a correspondencia semántica entre a tradución e a referencia."
+    },
+    {
+      "term": "Métrica de completitude",
+      "definition": "Tamén coñecida como recall, mide a capacidade dun modelo para identificar todos os elementos positivos nun conxunto de datos. Calcúlase como a proporción de verdadeiros positivos sobre a suma de verdadeiros positivos e falsos negativos. Unha completitude alta indica unha boa capacidade para identificar elementos positivos, pero debe considerarse en conxunto con outras métricas para avaliar o rendemento xeral do modelo."
+    },
+    {
+      "term": "NIST LRE",
+      "definition": "NIST Language Recognition Evaluation: o obxectivo desta métrica é establecer unha medida de base para o rendemento e a capacidade de recoñecemento da linguaxe falada a través do teléfono."
+    },
+    {
+      "term": "Non saturating GAN loss",
+      "definition": "Utilízase en GAN para adestrar o xerador de imaxes e superar problemas de saturación e esvaecemento do gradiente. Proporciona unha alternativa efectiva á perda clásica de GAN e demostrou ser útil no adestramento de xeradores máis estables e de alta calidade."
+    },
+    {
+      "term": "Precisión-Recall (curva) PRC e área baixo a PRC (AUPRC)",
+      "definition": "A precisión-recall (PRC) é unha métrica que avalía o rendemento dun modelo de clasificación en termos de precisión e recall a medida que se varía o limiar de clasificación. A curva PRC traza estes valores, e a área baixo a curva (AUPRC) resume o rendemento xeral do modelo."
+    },
+    {
+      "term": "Predictive parity",
+      "definition": "Métrica de equidade que comproba se, para un clasificador determinado, os índices de precisión son equivalentes para os subgrupos considerados. Por exemplo, un modelo que predí a aceptación na universidade satisfaría a paridade preditiva para a nacionalidade se o seu índice de precisión é o mesmo independentemente da nacionalidade de orixe. Ás veces, a paridade preditiva tamén se denomina paridade de taxa preditiva."
+    },
+    {
+      "term": "Reweighting",
+      "definition": "É unha técnica que minimiza o nesgo: axusta os pesos ou as probabilidades das observacións nun conxunto de datos para abordar desequilibrios ou mellorar a representatividade de certas clases ou instancias."
+    },
+    {
+      "term": "RMSE",
+      "definition": "É unha métrica que cuantifica o erro medio entre as predicións dun modelo de regresión e os valores reais do conxunto de datos. Utilízase para avaliar e comparar a precisión de diferentes modelos, e é desexable un valor de RMSE o máis baixo posible."
+    },
+    {
+      "term": "Tarxeta do modelo",
+      "definition": "Documento que describe un sistema de IA, incluíndo a súa finalidade, funcionamento, datos de adestramento, rendemento, limitacións, riscos e condicións de uso."
+    },
+    {
+      "term": "Tarxeta de base de datos",
+      "definition": "Documento que describe un conxunto de datos utilizado en IA, incluíndo a súa orixe, contido, método de recompilación, calidade, nesgos, limitacións e condicións de uso."
+    },
+    {
+      "term": "Word Accuracy",
+      "definition": "Word Accuracy mide a fracción de palabras que un sistema de recoñecemento ou procesamento de texto clasifica ou identifica correctamente, en comparación cunha referencia. É unha métrica que avalía o rendemento xeral na identificación precisa de palabras sen considerar a precisión nin o recall."
+    },
+    {
+      "term": "Word Error Rate",
+      "definition": "É unha medida que cuantifica a precisión do recoñecemento automático de voz ao comparar a transcrición xerada polo sistema cunha transcrición de referencia, ofrecendo unha forma de avaliar e comparar a calidade de diferentes sistemas de recoñecemento de voz."
+    }
+  ]
+}

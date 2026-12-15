@@ -82,7 +82,7 @@ export function Navbar() {
                         <ThemeToggle />
                     </div>
 
-                    {/* Language — always visible */}
+                    {/* Language — hidden while only one language is enabled */}
                     <div className="pointer-events-auto">
                         <LanguageSwitcher />
                     </div>

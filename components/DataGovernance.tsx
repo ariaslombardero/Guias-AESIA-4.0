@@ -1,36 +1,91 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Database, Filter, Sliders, CheckSquare, Layers } from "lucide-react";
+import { Database, Filter, Layers, ClipboardList, Share2, Trash2 } from "lucide-react";
 
-const steps = [
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+// Fases del modelo orientativo de gobierno del dato de la Guía 07 (v2.0, apartado 4)
+const steps_ES = [
+    {
+        id: "requirements",
+        icon: ClipboardList,
+        title: "Requisitos de información",
+        desc: "Identificar qué información necesita el sistema para cumplir su finalidad."
+    },
     {
         id: "collection",
         icon: Database,
         title: "Recopilación",
-        desc: "Identificación de fuentes y requisitos de datos. Debe haber un propósito claro."
+        desc: "Obtener datos representativos y suficientes de las fuentes adecuadas."
     },
     {
         id: "prep",
         icon: Filter,
         title: "Preparación",
-        desc: "Etiquetado, limpieza, agregación y anonimización de datos."
+        desc: "Calidad, transformación, agregación, muestreo, características, enriquecimiento, etiquetado y análisis de sesgos."
     },
     {
-        id: "training",
-        icon: Sliders,
-        title: "Entrenamiento",
-        desc: "Ajuste de parámetros del modelo usando datos de entrenamiento limpios."
+        id: "disposal",
+        icon: Share2,
+        title: "Disposición",
+        desc: "Proporcionar los datos ya preparados para su uso en el sistema de IA."
     },
     {
-        id: "validation",
-        icon: CheckSquare,
-        title: "Validación y Prueba",
-        desc: "Uso de conjuntos de datos *disjuntos* para evaluar y evitar el sobreajuste."
+        id: "deletion",
+        icon: Trash2,
+        title: "Eliminación",
+        desc: "Retirar los datos mediante su eliminación o su transferencia con garantías adecuadas."
     }
 ];
 
+const steps_GL = [
+    {
+        id: "requirements",
+        icon: ClipboardList,
+        title: "Requisitos de información",
+        desc: "Identificar que información necesita o sistema para cumprir a súa finalidade."
+    },
+    {
+        id: "collection",
+        icon: Database,
+        title: "Recompilación",
+        desc: "Obter datos representativos e suficientes das fontes adecuadas."
+    },
+    {
+        id: "prep",
+        icon: Filter,
+        title: "Preparación",
+        desc: "Calidade, transformación, agregación, mostraxe, características, enriquecemento, etiquetaxe e análise de nesgos."
+    },
+    {
+        id: "disposal",
+        icon: Share2,
+        title: "Disposición",
+        desc: "Proporcionar os datos xa preparados para o seu uso no sistema de IA."
+    },
+    {
+        id: "deletion",
+        icon: Trash2,
+        title: "Eliminación",
+        desc: "Retirar os datos mediante a súa eliminación ou a súa transferencia con garantías adecuadas."
+    }
+];
+
+const TEXT = {
+    "es": {
+        "note": "Modelo orientativo de la Guía 07: la representatividad y suficiencia de los datos condicionan la precisión del sistema."
+    },
+    "gl": {
+        "note": "Modelo orientativo da Guía 07: a representatividade e a suficiencia dos datos condicionan a precisión do sistema."
+    }
+};
+
 export function DataGovernance() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const steps = pick(language, { es: steps_ES, gl: steps_GL });
     return (
         <div className="w-full py-10 relative">
             <div className="absolute left-[39px] top-10 bottom-10 w-0.5 bg-slate-700 md:left-1/2 md:-translate-x-1/2" />
@@ -75,7 +130,7 @@ export function DataGovernance() {
                 className="mt-12 text-center p-4 bg-indigo-500/10 rounded-lg border border-indigo-500/20 text-indigo-200 text-sm italic"
             >
                 <Layers className="w-4 h-4 inline-block mr-2" />
-                La calidad de los datos determina la calidad de la IA. "Basura entra, basura sale."
+                {tx.note}
             </motion.div>
         </div>
     );

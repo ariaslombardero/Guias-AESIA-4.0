@@ -4,15 +4,17 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Globe, Check } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { Language } from "@/lib/i18n/types";
+import { Language, ENABLED_LANGUAGES } from "@/lib/i18n/types";
 import { cn } from "@/lib/utils";
 
-const languages: { code: Language; label: string }[] = [
+const allLanguages: { code: Language; label: string }[] = [
     { code: "es", label: "Español" },
     { code: "gl", label: "Galego" },
     { code: "ca", label: "Català" },
     { code: "eu", label: "Euskera" },
 ];
+
+const languages = allLanguages.filter((lang) => ENABLED_LANGUAGES.includes(lang.code));
 
 export function LanguageSwitcher() {
     const { language, setLanguage } = useLanguage();
@@ -29,6 +31,9 @@ export function LanguageSwitcher() {
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    // Con un único idioma disponible no tiene sentido mostrar el selector.
+    if (languages.length < 2) return null;
 
     return (
         <div className="relative z-50" ref={containerRef}>

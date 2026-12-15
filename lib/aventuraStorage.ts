@@ -1,3 +1,4 @@
+import type { Language } from "@/lib/i18n/types";
 import { worlds } from "./aventuraData";
 
 // Tipos
@@ -52,7 +53,7 @@ export const ACHIEVEMENTS: Achievement[] = [
         title: "Supremacía AESIA",
         description: "Conquista todos los mundos del sistema.",
         icon: "👑",
-        condition: (progress) => Object.values(progress).filter((p) => p.isCompleted).length === worlds.length,
+        condition: (progress) => worlds.every((w) => progress[w.id]?.isCompleted),
     },
     {
         id: "risk-manager",
@@ -114,6 +115,13 @@ export function getStoredAchievements(): string[] {
     }
 }
 
+// Recalcula los logros a partir del progreso guardado. Así, quien completó mundos
+// antes de corregir las condiciones de los logros recibe los que le correspondan.
+export function syncAchievements() {
+    if (typeof window === "undefined") return;
+    checkAchievements(getStoredProgress());
+}
+
 function checkAchievements(progress: Record<string, MissionProgress>) {
     const currentAchievements = getStoredAchievements();
     const newAchievements = [...currentAchievements];
@@ -133,4 +141,20 @@ function checkAchievements(progress: Record<string, MissionProgress>) {
         // Disparar evento personalizado para que la UI se actualice
         window.dispatchEvent(new Event("achievement-unlocked"));
     }
+}
+
+const ACHIEVEMENTS_GL: Record<string, Pick<Achievement, "title" | "description">> = {
+    initiate: { title: "Iniciado", description: "Completa a túa primeira misión." },
+    explorer: { title: "Explorador", description: "Completa polo menos unha misión en 3 mundos diferentes." },
+    "first-step": { title: "Conquistador", description: "Completa o teu primeiro mundo ao 100 %." },
+    "half-way": { title: "Estratega regulatorio", description: "Completa 5 mundos." },
+    master: { title: "Supremacía AESIA", description: "Conquista todos os mundos do sistema." },
+    "risk-manager": { title: "Xestor de riscos", description: "Completa 'As terras do risco' e 'A fortaleza inquebrantable'." },
+    "compliance-officer": { title: "Oficial de cumprimento", description: "Completa 'O tribunal de conformidade' e 'O labirinto de checklists'." },
+};
+
+/** Logro no idioma activo (o galego é unha tradución non oficial). */
+export function localizeAchievement(achievement: Achievement, language: Language): Achievement {
+    if (language !== "gl") return achievement;
+    return { ...achievement, ...ACHIEVEMENTS_GL[achievement.id] };
 }

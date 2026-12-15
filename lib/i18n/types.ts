@@ -1,5 +1,12 @@
 export type Language = 'es' | 'gl' | 'ca' | 'eu';
 
+/**
+ * Idiomas disponibles en el selector. El gallego está traducido a partir de la
+ * versión 2.0 de las guías. Las traducciones de ca y eu corresponden a la
+ * versión 1.0 y están incompletas: para reactivarlas, añádelas aquí.
+ */
+export const ENABLED_LANGUAGES: Language[] = ['es', 'gl'];
+
 export interface Dictionary {
     common: {
         guide: string;
@@ -42,6 +49,9 @@ export interface Dictionary {
         pasapalabraDesc: string;
         escapeRoomTitle: string;
         escapeRoomDesc: string;
+        calendarTitle: string;
+        calendarDesc: string;
+        calendarStats: string;
     };
     guides: {
         title: string;

@@ -7,10 +7,71 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { getRoscoGame, normalizeAnswer, type RoscoQuestion } from "@/lib/pasapalabraData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+const TEXT = {
+    es: {
+        letters: (n: number) => `Tiene ${n} letra${n !== 1 ? "s" : ""}.`,
+        startsEnds: (a: string, b: string) => `Empieza por "${a}" y termina en "${b}".`,
+        firstTwo: (a: string) => `Las dos primeras letras son "${a}".`,
+        first: (a: string) => `La primera letra es "${a}".`,
+        exit: "Salir del rosco",
+        intro1: "Demuestra tu dominio del Reglamento de IA.",
+        intro2: "Responde a las definiciones de la A a la Z.",
+        start: "Comenzar reto",
+        time: "Tiempo",
+        hits: "Aciertos",
+        correct: "¡Correcto!",
+        incorrect: "¡Incorrecto!",
+        was: "Era:",
+        startsWith: "Empieza por",
+        contains: "Contiene la",
+        hints: "Pistas",
+        hintsAvailable: "Pistas disponibles:",
+        placeholder: "Escribe tu respuesta...",
+        pass: "Pasapalabra",
+        send: "Enviar",
+        over: "Juego terminado",
+        completed: "Has completado el rosco.",
+        missed: "Omitidas/Fallos",
+        list: "Ver listado de respuestas correctas",
+        again: "Jugar de nuevo",
+    },
+    gl: {
+        letters: (n: number) => `Ten ${n} letra${n !== 1 ? "s" : ""}.`,
+        startsEnds: (a: string, b: string) => `Comeza por "${a}" e remata en "${b}".`,
+        firstTwo: (a: string) => `As dúas primeiras letras son "${a}".`,
+        first: (a: string) => `A primeira letra é "${a}".`,
+        exit: "Saír do rosco",
+        intro1: "Demostra o teu dominio do Regulamento de IA.",
+        intro2: "Responde ás definicións da A á Z.",
+        start: "Comezar o reto",
+        time: "Tempo",
+        hits: "Acertos",
+        correct: "Correcto!",
+        incorrect: "Incorrecto!",
+        was: "Era:",
+        startsWith: "Comeza por",
+        contains: "Contén a",
+        hints: "Pistas",
+        hintsAvailable: "Pistas dispoñibles:",
+        placeholder: "Escribe a túa resposta...",
+        pass: "Pasapalabra",
+        send: "Enviar",
+        over: "Xogo rematado",
+        completed: "Completaches o rosco.",
+        missed: "Omitidas/fallos",
+        list: "Ver a listaxe de respostas correctas",
+        again: "Xogar de novo",
+    },
+};
 
 type LetterStatus = "base" | "current" | "correct" | "incorrect" | "pasapalabra";
 
 export default function PasapalabraGame() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
     const [gameState, setGameState] = useState<"intro" | "playing" | "finished">("intro");
     const [questions, setQuestions] = useState<RoscoQuestion[]>([]);
     const [currentIdx, setCurrentIdx] = useState(0);
@@ -32,7 +93,7 @@ export default function PasapalabraGame() {
 
     // Initialize Game
     const startGame = () => {
-        const newQuestions = getRoscoGame();
+        const newQuestions = getRoscoGame(language);
         setQuestions(newQuestions);
         setAnswers({});
         setScore(0);
@@ -81,10 +142,10 @@ export default function PasapalabraGame() {
         if (!activeQuestion) return [];
         const ans = activeQuestion.answer.trim();
         const hints = [];
-        hints.push(`Tiene ${ans.length} letra${ans.length !== 1 ? 's' : ''}.`);
-        hints.push(`Empieza por "${ans.charAt(0).toUpperCase()}" y termina en "${ans.charAt(ans.length - 1).toUpperCase()}".`);
+        hints.push(tx.letters(ans.length));
+        hints.push(tx.startsEnds(ans.charAt(0).toUpperCase(), ans.charAt(ans.length - 1).toUpperCase()));
         // A subtle 3rd hint: first two letters
-        hints.push(ans.length > 2 ? `Las dos primeras letras son "${ans.substring(0, 2).toUpperCase()}".` : `La primera letra es "${ans.charAt(0).toUpperCase()}".`);
+        hints.push(ans.length > 2 ? tx.firstTwo(ans.substring(0, 2).toUpperCase()) : tx.first(ans.charAt(0).toUpperCase()));
         return hints;
     };
 
@@ -191,7 +252,7 @@ export default function PasapalabraGame() {
                         className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4 mr-1.5" />
-                        Salir del Rosco
+                        {tx.exit}
                     </button>
                 </div>
             )}
@@ -206,12 +267,12 @@ export default function PasapalabraGame() {
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Rosco</span> RIA
                         </h1>
                         <p className="text-xl text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
-                            Demuestra tu dominio del Reglamento de IA. <br />
-                            Responde a las definiciones de la A a la Z.
+                            {tx.intro1} <br />
+                            {tx.intro2}
                         </p>
                     </div>
                     <Button onClick={startGame} size="lg" className="text-lg px-10 py-6 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:hover:bg-indigo-500 text-white shadow-[0_4px_14px_0_rgb(67,56,202,0.39)] dark:shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-transform hover:scale-105">
-                        Comenzar Reto
+                        {tx.start}
                     </Button>
                 </div>
             )}
@@ -224,13 +285,13 @@ export default function PasapalabraGame() {
                         <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-8 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-2xl relative">
                             <div className="flex items-center gap-4 mb-6 w-full justify-between">
                                 <div className="flex flex-col items-center">
-                                    <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Tiempo</span>
+                                    <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{tx.time}</span>
                                     <div className={cn("text-2xl font-mono font-bold flex items-center gap-2", timeLeft < 30 ? "text-red-500 animate-pulse" : "text-slate-800 dark:text-white")}>
                                         <Clock className="w-5 h-5" /> {timeLeft}s
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-center">
-                                    <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Aciertos</span>
+                                    <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{tx.hits}</span>
                                     <div className="text-2xl font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
                                         <Trophy className="w-5 h-5" /> {score}
                                     </div>
@@ -244,15 +305,15 @@ export default function PasapalabraGame() {
                                         feedback.type === "correct" ? "bg-emerald-500 shadow-[0_0_20px_#10b981]" : "bg-red-500 shadow-[0_0_20px_#ef4444]"
                                     )}>
                                         {feedback.type === "correct" ? (
-                                            <><CheckCircle2 className="w-12 h-12 mb-2" /><span className="text-xl uppercase tracking-widest">¡Correcto!</span></>
+                                            <><CheckCircle2 className="w-12 h-12 mb-2" /><span className="text-xl uppercase tracking-widest">{tx.correct}</span></>
                                         ) : (
-                                            <><XCircle className="w-12 h-12 mb-2" /><span className="text-xl uppercase tracking-widest mb-1">¡Incorrecto!</span><span className="text-sm font-medium opacity-90">Era: {feedback.answer}</span></>
+                                            <><XCircle className="w-12 h-12 mb-2" /><span className="text-xl uppercase tracking-widest mb-1">{tx.incorrect}</span><span className="text-sm font-medium opacity-90">{tx.was} {feedback.answer}</span></>
                                         )}
                                     </div>
                                 )}
 
                                 <div className={cn("inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider transition-opacity", feedback && "opacity-0")}>
-                                    {activeQuestion.type === "Empieza por" ? "Empieza por" : "Contiene la"}
+                                    {activeQuestion.type === "Empieza por" ? tx.startsWith : tx.contains}
                                     <span className="text-blue-600 dark:text-blue-400 font-black text-sm">{activeQuestion.letter}</span>
                                 </div>
                                 <div className={cn("min-h-[120px] flex items-center justify-center transition-opacity", feedback && "opacity-0")}>
@@ -271,7 +332,7 @@ export default function PasapalabraGame() {
                                             exit={{ opacity: 0, height: 0 }}
                                             className="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-500/30 p-3 rounded-xl text-left text-sm text-indigo-800 dark:text-indigo-200"
                                         >
-                                            <p className="font-bold mb-1 flex items-center gap-1 text-indigo-600 dark:text-indigo-400"><Lightbulb className="w-4 h-4"/> Pistas disponibles:</p>
+                                            <p className="font-bold mb-1 flex items-center gap-1 text-indigo-600 dark:text-indigo-400"><Lightbulb className="w-4 h-4"/> {tx.hintsAvailable}</p>
                                             <ul className="list-disc pl-5 space-y-1">
                                                 {getHints().map((hint, idx) => (
                                                     <li key={idx}>{hint}</li>
@@ -287,7 +348,7 @@ export default function PasapalabraGame() {
                                         variant="outline"
                                         onClick={() => setShowHints(!showHints)}
                                         className="px-3 rounded-full border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700"
-                                        title="Pistas"
+                                        title={tx.hints}
                                     >
                                         <Lightbulb className={cn("w-5 h-5", showHints ? "text-amber-500 fill-amber-500" : "text-slate-400")} />
                                     </Button>
@@ -295,7 +356,7 @@ export default function PasapalabraGame() {
                                         autoFocus={true}
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
-                                        placeholder="Escribe tu respuesta..."
+                                        placeholder={tx.placeholder}
                                         disabled={!!feedback}
                                         className="flex-1 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white text-center text-lg h-12 rounded-full focus:ring-blue-500 focus:border-blue-500"
                                     />
@@ -307,14 +368,14 @@ export default function PasapalabraGame() {
                                         disabled={!!feedback}
                                         className="flex-1 bg-amber-600 hover:bg-amber-500 text-white rounded-full font-bold uppercase tracking-tight text-xs md:text-sm"
                                     >
-                                        Pasapalabra
+                                        {tx.pass}
                                     </Button>
                                     <Button
                                         type="submit"
                                         disabled={!input.trim() || !!feedback}
                                         className="flex-1 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold uppercase tracking-tight text-xs md:text-sm"
                                     >
-                                        Enviar <ArrowRight className="w-4 h-4 ml-2" />
+                                        {tx.send} <ArrowRight className="w-4 h-4 ml-2" />
                                     </Button>
                                 </div>
                             </form>
@@ -361,20 +422,20 @@ export default function PasapalabraGame() {
                     <Trophy className="w-24 h-24 text-yellow-500 dark:text-yellow-400 mx-auto drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]" />
 
                     <div>
-                        <h2 className="text-4xl font-black text-slate-900 dark:text-white mb-2 uppercase">Juego Terminado</h2>
-                        <p className="text-slate-600 dark:text-slate-400">Has completado el rosco.</p>
+                        <h2 className="text-4xl font-black text-slate-900 dark:text-white mb-2 uppercase">{tx.over}</h2>
+                        <p className="text-slate-600 dark:text-slate-400">{tx.completed}</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-8 max-w-xs mx-auto mb-6">
                         <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-4 rounded-2xl flex flex-col items-center">
                             <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400">{score}</span>
-                            <span className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-600">Aciertos</span>
+                            <span className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-600">{tx.hits}</span>
                         </div>
                         <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 p-4 rounded-2xl flex flex-col items-center">
                             <span className="text-3xl font-black text-red-600 dark:text-red-400">
                                 {Object.values(answers).filter(s => s === "incorrect" || s === "pasapalabra").length}
                             </span>
-                            <span className="text-xs uppercase font-bold text-red-700 dark:text-red-600">Omitidas/Fallos</span>
+                            <span className="text-xs uppercase font-bold text-red-700 dark:text-red-600">{tx.missed}</span>
                         </div>
                     </div>
 
@@ -384,7 +445,7 @@ export default function PasapalabraGame() {
                             onClick={() => setShowAllAnswers(!showAllAnswers)}
                             className="w-full flex justify-between items-center text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
                         >
-                            Ver listado de respuestas correctas {showAllAnswers ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                            {tx.list} {showAllAnswers ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                         </Button>
                         <AnimatePresence>
                             {showAllAnswers && (
@@ -420,7 +481,7 @@ export default function PasapalabraGame() {
                     </div>
 
                     <Button onClick={startGame} size="lg" className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 font-bold rounded-full h-14 text-lg shadow-md transition-transform hover:scale-105">
-                        <RotateCcw className="w-5 h-5 mr-2" /> Jugar de nuevo
+                        <RotateCcw className="w-5 h-5 mr-2" /> {tx.again}
                     </Button>
                 </div>
             )}

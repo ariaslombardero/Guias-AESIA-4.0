@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { Language, Dictionary } from "@/lib/i18n/types";
+import { Language, Dictionary, ENABLED_LANGUAGES } from "@/lib/i18n/types";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 
 interface LanguageContextProps {
@@ -17,8 +17,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         const storedLanguage = localStorage.getItem("language") as Language;
-        if (storedLanguage && ["es", "gl", "ca", "eu"].includes(storedLanguage)) {
+        if (storedLanguage && ENABLED_LANGUAGES.includes(storedLanguage)) {
             setLanguageState(storedLanguage);
+        } else if (storedLanguage) {
+            // Idioma guardado que ya no está disponible: volver al español.
+            localStorage.removeItem("language");
         }
     }, []);
 
@@ -26,6 +29,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         setLanguageState(lang);
         localStorage.setItem("language", lang);
     };
+
+    useEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
 
     const t = dictionaries[language];
 

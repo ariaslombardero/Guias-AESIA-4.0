@@ -6,6 +6,7 @@ import { QuizModule } from "@/components/QuizModule";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { pick } from "@/lib/i18n/pick";
 
 export function GuideQuiz({ id }: { id: string }) {
     const { t, language } = useLanguage();
@@ -19,10 +20,10 @@ export function GuideQuiz({ id }: { id: string }) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
                 <div className="text-center">
-                    <h1 className="text-2xl font-bold mb-4">Cuestionario no disponible</h1>
-                    <p className="mb-6 text-slate-600 dark:text-slate-400">Esta guía aún no tiene preguntas definidas.</p>
+                    <h1 className="text-2xl font-bold mb-4">{pick(language, { es: "Cuestionario no disponible", gl: "Cuestionario non dispoñible" })}</h1>
+                    <p className="mb-6 text-slate-600 dark:text-slate-400">{pick(language, { es: "Esta guía aún no tiene preguntas definidas.", gl: "Esta guía aínda non ten preguntas definidas." })}</p>
                     <Link href={`/guides/${id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                        Volver a la Guía
+                        {pick(language, { es: "Volver a la guía", gl: "Volver á guía" })}
                     </Link>
                 </div>
             </div>

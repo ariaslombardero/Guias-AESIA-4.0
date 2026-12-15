@@ -1,0 +1,208 @@
+{
+  "id": "08",
+  "title": "Guía transparencia",
+  "summary": "Centrada en el artículo 13 del Reglamento, esta guía explica cómo diseñar sistemas de IA que sean interpretables y comprensibles. Detalla la necesidad de proporcionar instrucciones de uso claras, información sobre la identidad del proveedor, y descripciones de las capacidades y limitaciones del sistema. Promueve el uso de técnicas de explicabilidad (como la contrafactualidad) y la adaptación del lenguaje al perfil del usuario (desplegador) para asegurar que se entienda el funcionamiento del sistema y sus resultados. La versión 2.0 presenta estas medidas como orientativas y no vinculantes.",
+  "contentIndex": [
+    {
+      "title": "2. Introducción",
+      "content": "La presente **Guía 08** se centra en la Transparencia de los sistemas de Inteligencia Artificial de alto riesgo. Su objetivo es proporcionar medidas de implementación y recomendaciones prácticas para entidades proveedoras y responsables del despliegue, facilitando el cumplimiento del Reglamento Europeo de IA.\n\n### 👁️ El Concepto de Transparencia\n\nLa transparencia implica diseñar sistemas que informen sobre su funcionamiento de manera **clara y comprensible**, permitiendo a los usuarios entender la lógica subyacente y utilizar adecuadamente el sistema.\n\n*   **El desafío de la 'Caja Negra':** Algoritmos complejos (como *deep learning* o redes neuronales) requieren garantizar que las decisiones automatizadas puedan ser interpretadas por un ser humano, evitando riesgos inaceptables.\n*   **Enfoque centrado en el ser humano:** Pretende construir un entorno de confianza. Los operadores deben poder identificar *por qué* el sistema toma una decisión, *qué datos* utiliza y cuáles son sus *limitaciones*.\n\n### 🛡️ Transparencia y Supervisión\n\nLa transparencia funcional y técnica es indispensable para una correcta **supervisión humana** (exigida en el Artículo 14). Un operador no puede vigilar, corregir ni interrumpir eficazmente un sistema cuyas decisiones no comprende.\n\nPor tanto, la transparencia del artículo 13 es un requisito legal para los sistemas de alto riesgo. Las medidas que propone la guía (versión 2.0, adaptada al Ómnibus Digital) son **orientativas y no vinculantes**: ayudan a cumplir, pero su aplicación no garantiza por sí sola el cumplimiento del Reglamento."
+    },
+    {
+      "title": "4. Requisitos sobre transparencia en el Reglamento",
+      "content": "El **artículo 13** del Reglamento establece las obligaciones de transparencia y comunicación de información a los responsables del despliegue. Se divide en tres apartados:\n\n1.  **Diseño transparente (ap. 1):** Los sistemas se diseñarán y desarrollarán con un nivel de transparencia suficiente para que los responsables del despliegue interpreten y usen correctamente sus resultados de salida.\n2.  **Instrucciones de uso (ap. 2):** El sistema irá acompañado de instrucciones, en formato digital o de otro tipo adecuado, con información *concisa, completa, correcta y clara que sea pertinente, accesible y comprensible*.\n3.  **Información específica (ap. 3):** Concreta la información que las instrucciones contendrán al menos.\n\n### 📝 Contenido mínimo de las instrucciones (art. 13.3)\n\n*   **Identidad:** Identidad y datos de contacto del proveedor y, en su caso, de su representante autorizado.\n*   **Características, capacidades y limitaciones:** Finalidad prevista; nivel de precisión, solidez y ciberseguridad con el que se ha probado y validado; circunstancias que puedan generar riesgos; y, en su caso, capacidades para explicar los resultados de salida.\n*   **Impacto en personas:** Cuando proceda, su funcionamiento respecto a determinadas personas o colectivos de personas con los que esté previsto utilizar el sistema.\n*   **Datos:** Cuando proceda, especificaciones de los datos de entrada e información sobre los conjuntos de datos de entrenamiento, validación y prueba.\n*   **Cambios:** Los cambios en el sistema y su funcionamiento predeterminados por el proveedor en la evaluación de la conformidad inicial.\n*   **Supervisión humana:** Las medidas del artículo 14, incluidas las medidas técnicas para facilitar la interpretación de los resultados de salida.\n*   **Recursos y mantenimiento:** Recursos informáticos y de hardware, vida útil prevista y medidas de mantenimiento, incluidas las actualizaciones de software.\n*   **Archivos de registro:** Cuando proceda, los mecanismos para recabar, almacenar e interpretar los registros conforme al artículo 12.\n\nPara cada apartado, la guía indica **posibles medidas para contribuir a su cumplimiento**, a modo orientativo.",
+      "componentId": "TransparencyInfo"
+    },
+    {
+      "title": "5. Medidas aplicables para conseguir Transparencia",
+      "content": "La guía propone, **con carácter orientativo y no vinculante**, un catálogo de posibles medidas que pueden contribuir al cumplimiento del principio de transparencia:\n\n### 🛠️ Medidas clave\n\n*   **Proporcionar contacto con el proveedor:** Un punto de contacto claro para supervisar el cumplimiento y atender las peticiones del responsable del despliegue.\n*   **Atender al dominio de la funcionalidad:** Cubrir los requisitos del caso de uso y especificar los posibles riesgos por usos no previstos.\n*   **Transparencia sobre los datos:** Realizar un *análisis exploratorio de datos (EDA)* para conocer las fuentes y comprobar que la muestra es justa y representativa.\n*   **De lo global a lo particular:** Explicar desde el mecanismo de razonamiento global hasta cada predicción o decisión individual.\n*   **Adaptar el lenguaje:** Como medida orientativa, puede resultar conveniente que el sistema proporcione la información de forma comprensible para cada perfil (técnicos, gestores de negocio o personas afectadas).\n\n### 🧠 Abordando la complejidad algorítmica\n\n*   **Gestionar la complejidad:** Valorar si la complejidad técnica puede bloquear las necesidades de transparencia y, en su caso, contar con herramientas de interpretabilidad o con alternativas menos complejas.\n*   **Métricas integradas en el ciclo de vida:** Definir y monitorizar métricas para detectar la degradación del sistema (*model drift*).\n*   **Aplicar prudencia:** Evitar que las explicaciones revelen información sensible.\n*   **Usar causalidad, minimizar correlaciones:** Identificar las correlaciones válidas y las explícitamente no deseadas.\n*   **Utilizar contrafactualidad:** Puede resultar útil explicar, además del porqué de una decisión, por qué fue esa y no otra.\n*   **Canal de información:** Puede resultar conveniente habilitar un medio externo al propio sistema (web, wiki o página de documentación) que recopile información sobre su funcionamiento."
+    },
+    {
+      "title": "6. Documentación técnica",
+      "content": "El **artículo 11** exige documentar el sistema de modo que demuestre que cumple los requisitos y aporte a las autoridades nacionales competentes y a los organismos notificados la información necesaria para evaluar su conformidad. La documentación contendrá, como mínimo, los elementos del **anexo IV**. La guía expone **posibles medidas** cuyo resultado se puede documentar para ayudar a generar esa documentación mínima.\n\n### 📑 Elementos documentales de transparencia\n\n*   **Contacto con el proveedor:** Manual de usuario del canal de peticiones e incidencias y forma de acceso a él.\n*   **Dominio funcional:** Requisitos de transparencia del responsable del despliegue, alcance funcional del sistema y circunstancias previsibles de usos distintos a su finalidad, con su plan de riesgos y el procedimiento para supervisarlos.\n*   **Datos utilizados:** Fuentes de datos, su utilidad en el caso de uso y herramientas de análisis exploratorio (EDA).\n\n### 🧠 Complejidad del modelo\n\nComo resultado de las medidas, se **pueden** documentar, entre otros:\n\n*   Un análisis del responsable del despliegue sobre si la complejidad técnica puede ser bloqueante para la transparencia, y las posibles alternativas menos complejas, con la posible pérdida de capacidades (p. ej., precisión).\n*   Si se usan modelos de caja negra, los manuales técnicos y de usuario de las herramientas que aportan transparencia.\n*   Las métricas a lo largo del ciclo de vida, con los valores mínimos aceptables a partir de los cuales conviene reentrenar o detener el sistema.\n*   **Prudencia y contrafactualidad:** La información sensible que no debe proporcionarse y las contrafactualidades necesarias.\n\n> 📌 **Novedad del Ómnibus Digital:** las pymes, incluidas las empresas emergentes, y las **pequeñas empresas de mediana capitalización** pueden facilitar la documentación del anexo IV de manera simplificada, con el formulario de la Comisión."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿A qué artículo del Reglamento de IA hace referencia principal la Guía 08 sobre Transparencia?",
+      "back": "Al Artículo 13 'Transparencia y comunicación de información a los responsables del despliegue'."
+    },
+    {
+      "front": "¿Cuál es el objetivo primordial del diseño transparente en un sistema de IA de alto riesgo?",
+      "back": "Garantizar que los responsables del despliegue puedan interpretar y usar correctamente los resultados de salida generados."
+    },
+    {
+      "front": "¿Qué características deben cumplir las instrucciones de uso según el Artículo 13.2?",
+      "back": "Deben incluir información concisa, completa, correcta y clara que sea pertinente, accesible y comprensible para los responsables del despliegue."
+    },
+    {
+      "front": "¿Qué es la 'contrafactualidad' aplicada a la transparencia de la IA?",
+      "back": "Es la capacidad de explicar qué tendría que haber sido diferente en los datos de entrada para que el sistema tomara una decisión o resultado distinto."
+    },
+    {
+      "front": "¿Por qué la guía recomienda 'adaptar el lenguaje' en la interfaz humano-máquina?",
+      "back": "Para asegurar que las predicciones y decisiones se expliquen utilizando un vocabulario comprensible tanto para perfiles técnicos como para usuarios de negocio o personas afectadas."
+    },
+    {
+      "front": "¿A quién corresponde, según la guía, dotar al sistema de mecanismos de información de lo global a lo particular?",
+      "back": "Al proveedor del sistema de IA, que podrá dotarlo de los mecanismos técnicos para que el responsable del despliegue comprenda el razonamiento global, el de subconjuntos de casos similares y el de cada decisión individual."
+    },
+    {
+      "front": "¿Qué información específica sobre el proveedor deben incluir las instrucciones de uso (Art. 13.3.a)?",
+      "back": "La identidad y los datos de contacto del proveedor y, en su caso, de su representante autorizado."
+    },
+    {
+      "front": "¿Qué significa 'aplicar prudencia' como medida técnica de transparencia?",
+      "back": "Implementar mecanismos para que el sistema no revele información sensible, personal o confidencial al momento de explicar los argumentos de sus decisiones."
+    },
+    {
+      "front": "¿Qué métricas se deben especificar obligatoriamente en la información sobre el sistema (Art. 13.3.b.ii)?",
+      "back": "El nivel esperado de precisión (incluyendo sus parámetros de medición), solidez y ciberseguridad probados y validados."
+    },
+    {
+      "front": "¿Qué empresas pueden presentar la documentación técnica del anexo IV de forma simplificada tras el Ómnibus Digital?",
+      "back": "Las pymes, incluidas las empresas emergentes, y las pequeñas empresas de mediana capitalización, mediante el formulario simplificado que establecerá la Comisión (nota 1 del apartado 6 de la Guía 08)."
+    },
+    {
+      "front": "¿Para qué sirve el Análisis Exploratorio de Datos (EDA) en el contexto de la transparencia?",
+      "back": "Sirve para conocer la esencia, significado y metainformación de las fuentes de datos, detectar valores atípicos y asegurar que la muestra es justa y representativa."
+    },
+    {
+      "front": "¿Qué relación tiene la transparencia (Art. 13) con la supervisión humana (Art. 14)?",
+      "back": "La transparencia es un pre-requisito; proporciona las medidas técnicas para facilitar la interpretación de resultados de salida, posibilitando así que los humanos supervisen el sistema adecuadamente."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Según la versión 2.0 de la Guía 08, ¿qué carácter tienen las medidas del apartado 5 para conseguir la transparencia?",
+      "options": [
+        "Son orientativas e ilustrativas, no tienen carácter vinculante y su aplicación no garantiza por sí sola el cumplimiento.",
+        "Son obligatorias y su aplicación garantiza el cumplimiento del Reglamento de IA.",
+        "Solo son obligatorias para los responsables del despliegue del sector público.",
+        "Sustituyen a las instrucciones de uso del artículo 13."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Cuál es el propósito central de la medida técnica 'Utilizar contrafactualidad'?",
+      "options": [
+        "Proteger la información sensible del modelo evitando que sea revelada al público.",
+        "Explicar al usuario bajo qué valores diferentes se habría tomado una decisión distinta.",
+        "Automatizar completamente el proceso de reentrenamiento del modelo de IA.",
+        "Traducir automáticamente el código fuente a lenguaje natural comprensible."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué información NO se menciona como obligatoria en las instrucciones de uso según el Artículo 13.3?",
+      "options": [
+        "Datos de contacto y la identidad del proveedor.",
+        "Características, capacidades y limitaciones del sistema.",
+        "El código fuente íntegro del algoritmo utilizado.",
+        "Recursos de hardware y software necesarios para el mantenimiento."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Según la Guía 08, ¿qué propone, con carácter orientativo, la medida «Adaptar el lenguaje»?",
+      "options": [
+        "Usar únicamente lenguaje de programación para maximizar la exactitud técnica.",
+        "Traducir la interfaz del sistema a todos los idiomas oficiales de la Unión Europea.",
+        "Emplear exclusivamente un lenguaje estadístico para científicos de datos.",
+        "Adecuar el nivel de interlocución a diferentes perfiles (técnicos, gestores de negocio y personas afectadas)."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué aconseja la guía sobre cómo 'Gestionar la complejidad' para favorecer la transparencia?",
+      "options": [
+        "Añadir más capas ocultas de redes neuronales para aumentar la precisión.",
+        "Ocultar el funcionamiento del sistema para evitar confusiones al usuario inexperto.",
+        "Utilizar herramientas que expliquen modelos de caja negra o emplear modelos directamente interpretables.",
+        "Desactivar las funcionalidades más avanzadas del sistema en entornos de producción."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "La medida de transparencia 'Aplicar prudencia' busca principalmente:",
+      "options": [
+        "Aumentar el número de parámetros medibles para optimizar el rendimiento y la precisión del modelo.",
+        "Evitar revelar información sensible, confidencial o que vulnere la privacidad al explicar las decisiones.",
+        "Reducir el consumo energético (Green AI) y el coste computacional del entrenamiento del sistema.",
+        "Restringir el uso del sistema a entornos de prueba cerrados (sandboxes)."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿En qué etapa del ciclo de vida debe aplicarse principalmente el nivel de transparencia según el Art. 13.1?",
+      "options": [
+        "Solamente en la fase de auditoría poscomercialización.",
+        "Exclusivamente durante la etapa de recopilación y limpieza de los datos iniciales.",
+        "Desde el diseño y desarrollo inicial del sistema para garantizar que su funcionamiento general sea interpretable.",
+        "Únicamente al redactar las instrucciones de uso justo antes de poner el sistema en el mercado."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Para aplicar 'Transparencia sobre los datos utilizados', la Guía 08 recomienda específicamente realizar:",
+      "options": [
+        "Un Análisis Exploratorio de Datos (EDA).",
+        "Una eliminación inmediata de los datos originales por motivos de GDPR.",
+        "Una ofuscación criptográfica total del conjunto de datos.",
+        "Un cambio aleatorio de hiperparámetros de entrenamiento."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "La transparencia de un sistema de IA de alto riesgo está directamente vinculada con la Supervisión Humana (Art. 14) porque:",
+      "options": [
+        "Obliga a que todas las decisiones sean tomadas exclusivamente por humanos, sustituyendo a la IA.",
+        "Facilita las medidas técnicas que permiten a los responsables del despliegue interpretar las salidas del sistema.",
+        "Disminuye deliberadamente el nivel de precisión del modelo para dar más control al usuario.",
+        "Requiere la generación de un registro de auditoría encriptado inalterable."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "En la documentación técnica vinculada a la transparencia, ¿qué propone documentar la guía sobre las correlaciones?",
+      "options": [
+        "No es necesario documentarlas, ya que son procesos internos de la red neuronal.",
+        "Se deben listar únicamente las correlaciones que tengan un efecto positivo sobre la equidad.",
+        "Debe justificarse económicamente el coste de calcular dichas correlaciones.",
+        "Las correlaciones válidas y también las explícitamente no deseadas que pudieran dificultar la transparencia del sistema."
+      ],
+      "correctAnswer": 3
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/08-guia-transparencia.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Ciclo de vida",
+      "definition": "El ciclo de vida de un sistema de IA son las fases por las que pasa dicho sistema desde su concepción hasta que es retirado. Los estándares [ISO/IEC 22989] e [ISO/IEC 5338] definen en profundidad cuales son desde el punto de vista normativo, las fases del ciclo de vida de un sistema basado en IA. Por ejemplo, en el [ISO/IEC 22989:2022, cláusula 6.1] se definen fundamentalmente los siguientes estados en la vida de un sistema basado en IA: Concepción. Diseño y desarrollo. Verificación y validación del producto o servicio. Despliegue. Funcionamiento y supervisión. Reevaluación. Retirada o desmantelamiento. Fuente: ISO.org"
+    },
+    {
+      "term": "Árbol de decisión",
+      "definition": "Modelo para el que la inferencia se codifica como caminos desde la raíz hasta un nodo hoja en una estructura de árbol. Fuente: ISO.org"
+    },
+    {
+      "term": "Red neuronal",
+      "definition": "Red de dos o más capas de neuronas conectadas por enlaces ponderados con pesos ajustables, que toma datos de entrada y produce una salida. Nota: Mientras que algunas redes neuronales pretenden simular el funcionamiento de las neuronas biológicas del sistema nervioso, la mayoría de las redes neuronales se utilizan en inteligencia artificial como implementaciones del modelo conexionista. Fuente: ISO.org"
+    },
+    {
+      "term": "Sesgo",
+      "definition": "El sesgo es una desviación sistemática de un estado verdadero. Desde un punto de vista estadístico, un estimador está sesgado cuando existe un error sistemático que hace que no converja al valor real que intenta estimar. En los humanos, el sesgo puede manifestarse en desviaciones de la percepción, el pensamiento, la memoria o el juicio, que pueden llevar a decisiones y resultados personales en función de su pertenencia a un grupo protegido. Hay diferentes formas de sesgo, como el sesgo subjetivo de los individuos, el sesgo de los datos y los algoritmos, el sesgo del desarrollador y los sesgos institucionalizados arraigados en el contexto social subyacente de la decisión. Fuente: JRC. Glossary of human-centric artificial intelligence"
+    },
+    {
+      "term": "Equidad",
+      "definition": "La imparcialidad se refiere a una variedad de ideas conocidas como equidad, imparcialidad, igualitarismo, no discriminación y justicia. La Equidad encarna un ideal de igualdad de trato entre individuos o entre grupos de individuos. Esto es lo que generalmente se busca desde una perspectiva procesal, es decir, la capacidad de buscar y obtener reparación cuando se violan los derechos y libertades individuales. Fuente: JRC. Glossary of human-centric artificial intelligence"
+    },
+    {
+      "term": "GDPR",
+      "definition": "Reglamento general de protección de datos (RGPD), es la Directiva europea sobre protección de datos en el ámbito penal y otras normas relativas a la protección de datos personales. Fuente: Comisión Europea"
+    },
+    {
+      "term": "MLOps",
+      "definition": "Soportan la tarea de desplegar modelos de IA en producción desde los entornos previos (desarrollo, integración, preproducción, etc.) mediante procesos y flujos de trabajo automatizados. Fuente: Arxiv.org (Cornell University)"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "07",
+  "title": "Guía de datos y gobernanza de datos",
+  "summary": "Esta guía establece las prácticas de gobernanza y gestión de datos requeridas por el artículo 10 del Reglamento para sistemas de IA de alto riesgo. Cubre todo el ciclo de vida de los datos: desde la identificación de requisitos y recopilación, hasta su preparación (etiquetado, limpieza, agregación) y análisis de sesgos. Se enfoca en asegurar que los conjuntos de datos de entrenamiento, validación y prueba sean pertinentes, representativos, completos y libres de errores, garantizando así la calidad del sistema y evitando discriminaciones prohibidas. La versión 2.0 la adapta al Ómnibus Digital, que suprime el apartado 5 del artículo 10 y traslada al nuevo artículo 4 bis el tratamiento de categorías especiales de datos para detectar y corregir sesgos.",
+  "contentIndex": [
+    {
+      "title": "1. Preámbulo",
+      "content": "La Guía 07 aborda el **gobierno y gestión de los datos** tal como exige el **Artículo 10** del Reglamento Europeo de IA para los sistemas de alto riesgo.\n\n### 🎯 Objetivo\n\nEstablecer las bases para que los datos de entrenamiento, validación y prueba cumplan con rigurosos **criterios de calidad**, sean pertinentes, representativos, libres de errores y completos.\n\n### 📋 Estructura del documento\n\nLa guía se organiza en 9 capítulos principales:\n1. **Preámbulo:** Objetivo, audiencia y casos de uso.\n2. **Introducción:** Concepto de gobierno del dato y elementos de implantación.\n3. **Reglamento de IA:** Análisis de los artículos aplicables y su correspondencia.\n4. **Gestión de los datos:** Todo el ciclo de vida (recopilación, preparación, disposición, eliminación).\n5. **Otros elementos:** Tratamiento de categorías especiales de datos personales.\n6. **Documentación técnica.**\n7. **Cuestionario de autoevaluación.**\n8. **Anexos:** Métodos de recopilación, calidad del dato y sesgos.\n9. **Referencias, estándares y normas.**\n\n> ℹ️ **Versión 2.0 (17 de julio de 2026):** adaptada a los cambios introducidos por el Ómnibus Digital. El antiguo apartado 5 del artículo 10 queda suprimido y su contenido pasa al nuevo art. 4 bis, y muchas indicaciones de la guía que antes eran imperativas («deberá») pasan a ser recomendaciones («se recomienda», «conviene»)."
+    },
+    {
+      "title": "2. Introducción",
+      "content": "En el contexto de la IA, el **gobierno del dato** se define como el conjunto de políticas, procedimientos, procesos y normas que se implementan para garantizar que los datos utilizados en el entrenamiento, validación y prueba de los sistemas son **adecuados, pertinentes, suficientemente representativos y cumplen los requisitos de calidad**.\n\n### ⚠️ Impacto de una mala gobernanza\n\nLa falta de gobernanza adecuada puede conducir a **resultados sesgados o inexactos**, materializándose en riesgos para la salud, seguridad o **derechos fundamentales** de las personas.\n\n### 🧭 Modelo propuesto\n\nLa guía presenta, **a modo de orientación**, las fases de un modelo para implantar un adecuado gobierno del dato. Pretende cubrir todos los elementos del artículo 10 e incorpora alguno adicional, como la transformación o el muestreo de los datos."
+    },
+    {
+      "title": "3. Reglamento de Inteligencia Artificial",
+      "content": "La guía analiza el **artículo 10 «Datos y gobernanza de datos»** (3.1 Análisis previo, 3.2 Contenido de los artículos y 3.3 Correspondencia con los apartados de la guía).\n\n### 📌 Artículo 10 tras el Ómnibus Digital\n\n*   **Art. 10.1:** los conjuntos de datos de entrenamiento, validación y prueba deben cumplir los criterios de calidad de «los apartados 2, 3 y 4 del presente artículo y el artículo 4 bis, apartado 1».\n*   **Art. 10.2:** prácticas de gobernanza: decisiones de diseño, recogida y origen de los datos, operaciones de preparación (anotación, etiquetado, depuración, actualización, enriquecimiento y agregación), supuestos, disponibilidad y adecuación, examen y mitigación de sesgos y detección de lagunas.\n*   **Art. 10.3:** datos pertinentes, suficientemente representativos y, en la mayor medida posible, sin errores y completos, con las propiedades estadísticas adecuadas.\n*   **Art. 10.4:** tener en cuenta el entorno geográfico, contextual, conductual o funcional de uso.\n*   **Apartado 5:** *(suprimido por el Ómnibus Digital)*. Su contenido pasa al **art. 4 bis**.\n*   **Art. 10.6:** si no se entrenan modelos, los apartados 2, 3 y 4 y el art. 4 bis.1 se aplican solo a los datos de prueba."
+    },
+    {
+      "title": "4. Gestión de los datos",
+      "content": "La guía propone, **a modo de orientación**, un modelo de gobierno del dato que recorre el **ciclo de vida de los datos**:\n\n### 🎯 4.1 Requisitos de información\n\nIdentificar qué información necesita el sistema para cumplir su finalidad.\n\n### 📥 4.2 Recopilación de los datos\n\nObtener los datos de las fuentes adecuadas (ver Anexo A). Su representatividad y suficiencia condicionan la precisión del sistema. En el caso de datos personales, conviene tener en cuenta la finalidad original de su recogida y la normativa de protección de datos.\n\n### 🛠️ 4.3 Preparación de los datos (4.3.1 a 4.3.8)\n\n*   **Medición y mejora de la calidad** (dimensiones del Anexo B.1: completitud, consistencia, precisión, equilibrio, diversidad, etc.).\n*   **Transformación, agregación y muestreo.**\n*   **Creación y selección de características.**\n*   **Enriquecimiento** de los datos.\n*   **Etiquetado:** en el etiquetado automático, la vigilancia humana se realiza sobre una muestra aleatoria y representativa de los registros etiquetados.\n*   **Análisis de sesgos**, en tres fases orientativas: fuentes de sesgo (inherentes a los datos y cognitivos humanos, Anexo C.1), evaluación (Anexo C.2) y tratamiento (Anexo C.3).\n\n### 📤 4.4 Disposición y 4.5 Eliminación\n\nUna vez preparados, los datos se ponen a disposición del sistema. Al final del ciclo de vida se retiran mediante su eliminación o su transferencia a un destinatario con garantías adecuadas.",
+      "componentId": "DataGovernance"
+    },
+    {
+      "title": "5. Otros elementos a considerar",
+      "content": "Tras el Ómnibus Digital, el **apartado 5 del artículo 10 queda suprimido** y la excepción para tratar categorías especiales de datos personales con el fin de detectar y corregir sesgos pasa al nuevo **artículo 4 bis** «Tratamiento de categorías especiales de datos personales para la detección y corrección de sesgos». El artículo 10.1 remite ahora a «los apartados 2, 3 y 4 del presente artículo y el artículo 4 bis, apartado 1».\n\n### 🔒 Art. 4 bis.1: proveedores de sistemas de alto riesgo\n\nEn la medida en que sea **estrictamente necesario** para detectar y corregir los sesgos a que se refiere el artículo 10, apartado 2, letras f) y g), los proveedores podrán tratar excepcionalmente categorías especiales de datos, con garantías adecuadas y cumpliendo todas estas condiciones:\n\n1.  Que el tratamiento de otros datos, como los sintéticos o los anonimizados, **no permita** detectar y corregir el sesgo de forma efectiva.\n2.  Limitaciones técnicas a la reutilización y medidas punteras de seguridad y protección de la intimidad, **incluida la seudonimización**.\n3.  Controles estrictos y documentación del acceso, solo para personas autorizadas con obligaciones de confidencialidad.\n4.  Los datos **no se transmiten ni transfieren a terceros**, y estos no pueden acceder a ellos de ningún otro modo.\n5.  Los datos se eliminan **una vez corregido el sesgo o al final de su período de conservación**, si esta fecha es anterior.\n6.  Los registros de actividades de tratamiento recogen por qué el tratamiento era estrictamente necesario y por qué no bastaban otros datos.\n\n### 👥 Art. 4 bis.2: nuevos sujetos\n\nLos **proveedores y responsables del despliegue de otros sistemas y modelos de IA** y los **responsables del despliegue de sistemas de alto riesgo** también podrán tratar excepcionalmente estos datos si es estrictamente necesario para detectar y corregir sesgos y se aplican todas las garantías del apartado 1. Este apartado **no crea obligación alguna** de llevar a cabo esa detección y corrección.\n\n> ⚠️ La guía parte de que, siempre que no se vea afectada significativamente la detección de sesgos, se anonimicen los datos; si no se anonimizan, el proveedor deberá documentar y justificar por qué.\n\n> ℹ️ La propia guía pide atender estas indicaciones «con cautela» y revisar las interpretaciones de las autoridades de protección de datos."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué artículo del Reglamento de IA regula los datos y la gobernanza de datos?",
+      "back": "El Artículo 10, que establece los criterios de calidad y las prácticas de gobernanza para los datos de entrenamiento, validación y prueba de los sistemas de IA de alto riesgo."
+    },
+    {
+      "front": "¿Cómo define la Guía 07 el 'gobierno del dato' en el contexto de la IA?",
+      "back": "Conjunto de políticas, procedimientos, procesos y normas para garantizar que los datos usados en IA son adecuados, pertinentes, suficientemente representativos y cumplen los requisitos de calidad establecidos."
+    },
+    {
+      "front": "¿Qué tres tipos de conjuntos de datos deben cumplir con los criterios de calidad del Art. 10?",
+      "back": "Los conjuntos de datos de entrenamiento, de validación y de prueba."
+    },
+    {
+      "front": "¿Qué es el etiquetado de datos o anotación en el contexto de la gobernanza de datos?",
+      "back": "El proceso de asignar etiquetas identificativas a los datos. En el etiquetado automático, la guía recomienda una vigilancia humana sobre una muestra aleatoria y representativa de los registros, con suficiente validación y supervisión para mitigar el riesgo de sesgo y deriva."
+    },
+    {
+      "front": "¿Qué dimensiones de calidad del dato se analizan según el Anexo B.1 de la Guía 07?",
+      "back": "Completitud, consistencia, accesibilidad, auditabilidad, identificabilidad, portabilidad, precisión, cumplimiento normativo, credibilidad, equilibrio, imparcialidad, semántica y diversidad, entre otras."
+    },
+    {
+      "front": "¿Bajo qué condición excepcional permite el art. 4 bis.1 tratar categorías especiales de datos personales?",
+      "back": "Cuando sea estrictamente necesario para detectar y corregir sesgos en sistemas de IA de alto riesgo, siempre que el tratamiento de otros datos, como los sintéticos o los anonimizados, no permita hacerlo de forma efectiva, y se cumplan todas las garantías del artículo."
+    },
+    {
+      "front": "¿Qué obligación existe sobre los datos de categorías especiales una vez corregido el sesgo?",
+      "back": "Deben eliminarse una vez que se haya corregido el sesgo o los datos hayan llegado al final de su período de conservación, si esta fecha es anterior (art. 4 bis.1.e)."
+    },
+    {
+      "front": "¿Obliga el art. 4 bis.2 a detectar y corregir sesgos?",
+      "back": "No. Permite a los proveedores y responsables del despliegue de otros sistemas y modelos de IA, y a los responsables del despliegue de alto riesgo, tratar categorías especiales cuando sea estrictamente necesario, pero «no crea obligación alguna de llevar a cabo dicha detección y corrección de sesgos»."
+    },
+    {
+      "front": "¿Qué es el análisis de sesgos según la Guía 07?",
+      "back": "El examen de los datos para identificar posibles sesgos que puedan dar lugar a discriminación prohibida o afectar negativamente los derechos fundamentales, usando métricas estadísticas y aplicando medidas de mitigación."
+    },
+    {
+      "front": "¿Qué es la seudonimización aplicada a categorías especiales de datos?",
+      "back": "Una medida de seguridad que sustituye los datos identificativos directos por pseudónimos, de modo que los datos no puedan atribuirse a una persona específica sin información adicional."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué artículo del Reglamento de IA (AI Act) establece los requisitos de datos y gobernanza para sistemas de alto riesgo?",
+      "options": [
+        "Artículo 9",
+        "Artículo 10",
+        "Artículo 13",
+        "Artículo 72"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según el art. 10.3, los conjuntos de datos de entrenamiento, validación y prueba deben ser pertinentes y, además:",
+      "options": [
+        "Masivos y completos, sin importar los sesgos.",
+        "Provenir exclusivamente de fuentes gubernamentales europeas.",
+        "Ser de código abierto y verificados por organismos independientes.",
+        "Suficientemente representativos y, en la mayor medida posible, sin errores y completos."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Cuál de las siguientes NO es una operación de preparación de datos incluida en el Art. 10 del Reglamento de IA?",
+      "options": [
+        "Anotación y etiquetado.",
+        "Depuración y actualización.",
+        "Monetización y licenciamiento.",
+        "Enriquecimiento y agregación."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cuando se utiliza el etiquetado automático de datos, la Guía 07 indica que:",
+      "options": [
+        "La vigilancia humana se realiza sobre una muestra aleatoria y representativa de los registros etiquetados.",
+        "Los datos automáticos se asumen como correctos si el modelo tiene más de un 90% de precisión.",
+        "No se necesita validación posterior si el proveedor ha documentado el proceso.",
+        "El etiquetado automático está prohibido por el Reglamento de IA."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "El artículo 4 bis del Reglamento de IA, introducido por el Ómnibus Digital, permite tratar categorías especiales de datos personales. ¿Para qué finalidad específica?",
+      "options": [
+        "Para entrenar modelos de lenguaje de propósito general (GPAI).",
+        "Para la detección y corrección de sesgos en sistemas de IA de alto riesgo.",
+        "Para la vigilancia poscomercialización del sistema.",
+        "Para la evaluación de conformidad ante organismos notificados."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Respecto a las categorías especiales de datos tratadas al amparo del art. 4 bis, ¿cuál de estas afirmaciones es correcta?",
+      "options": [
+        "Pueden transmitirse a terceros si hay un contrato de encargo de tratamiento.",
+        "Solo deben eliminarse si el responsable de tratamiento lo solicita expresamente.",
+        "Deben eliminarse una vez corregido el sesgo o al final de su período de conservación, si esta fecha es anterior.",
+        "Pueden conservarse indefinidamente para futuros proyectos de investigación."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Tras el Ómnibus Digital, ¿dónde se regula la excepción que permite tratar categorías especiales de datos personales para detectar y corregir sesgos?",
+      "options": [
+        "En el nuevo artículo 4 bis; el apartado 5 del artículo 10 queda suprimido.",
+        "En el artículo 10, apartado 5, sin cambios.",
+        "En el artículo 13, sobre transparencia.",
+        "En el artículo 9 del RGPD, sin remisión al Reglamento de IA."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué persigue el examen de sesgos que exige el art. 10.2, letras f) y g)?",
+      "options": [
+        "Que el modelo alcance un F1 Score superior al 95%.",
+        "Que los datos no excedan el tamaño máximo de almacenamiento permitido.",
+        "Que todos los datos sean verificados por un organismo notificado externo.",
+        "Que se identifiquen y mitiguen posibles sesgos que puedan dar lugar a discriminación o afectar a los derechos fundamentales."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué condición debe darse, en primer lugar, para que sea lícito tratar categorías especiales de datos bajo el art. 4 bis.1?",
+      "options": [
+        "Que el sistema de IA haya sido certificado por un organismo notificado.",
+        "Que los datos sintéticos o anonimizados no permitan detectar o corregir el sesgo de forma efectiva.",
+        "Que la empresa proveedora tenga más de 250 empleados.",
+        "Que el sistema sea de aplicación en el sector público."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según el art. 4 bis.2, ¿quién más puede tratar excepcionalmente categorías especiales de datos para detectar y corregir sesgos?",
+      "options": [
+        "Únicamente los organismos notificados.",
+        "Cualquier empresa, sin necesidad de aplicar garantías.",
+        "Los proveedores y responsables del despliegue de otros sistemas y modelos de IA y los responsables del despliegue de sistemas de alto riesgo.",
+        "Solo las autoridades de protección de datos."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Gobierno del dato",
+      "definition": "Conjunto de políticas, procedimientos, procesos y normas implementados para garantizar que los datos utilizados en IA son adecuados, pertinentes, representativos y cumplen los requisitos de calidad y completitud exigidos por el Reglamento."
+    },
+    {
+      "term": "Conjuntos de datos de entrenamiento",
+      "definition": "Datos utilizados para ajustar los parámetros del modelo de IA. Según el art. 10.3, deben ser pertinentes, suficientemente representativos y, en la mayor medida posible, carecer de errores y estar completos en vista de la finalidad prevista."
+    },
+    {
+      "term": "Etiquetado de datos (Anotación)",
+      "definition": "Proceso por el que se asignan etiquetas identificativas a los datos. En el etiquetado automático, la vigilancia humana se realiza sobre una muestra aleatoria y representativa de los registros etiquetados."
+    },
+    {
+      "term": "Sesgo algorítmico",
+      "definition": "Error sistemático en los datos o el modelo que produce resultados injustos o discriminatorios. El Art. 10 obliga a identificar y mitigar los sesgos que puedan afectar a la salud, seguridad o derechos fundamentales."
+    },
+    {
+      "term": "Categorías especiales de datos personales",
+      "definition": "Datos especialmente sensibles como los relativos al origen étnico, creencias, salud o biometría. Tras el Ómnibus Digital, el art. 4 bis (que sustituye al antiguo apartado 5 del artículo 10, suprimido) permite tratarlos de forma excepcional y solo cuando sea estrictamente necesario para detectar y corregir sesgos, con garantías estrictas."
+    },
+    {
+      "term": "Seudonimización",
+      "definition": "Medida de seguridad que sustituye los identificadores directos de los datos por pseudónimos, de modo que los datos no pueden atribuirse directamente a una persona sin información adicional."
+    },
+    {
+      "term": "Calidad del dato",
+      "definition": "Conjunto de dimensiones que determinan la idoneidad de un dato: completitud, consistencia, accesibilidad, precisión, equilibrio, diversidad, imparcialidad, entre otras. Deben analizarse de forma individual para cada dato."
+    },
+    {
+      "term": "Riesgo de sesgo",
+      "definition": "Posibilidad de que los datos de entrenamiento o el modelo produzcan resultados que discriminen a grupos de personas o vulneren sus derechos fundamentales. Debe identificarse y mitigarse activamente según el Art. 10."
+    },
+    {
+      "term": "Disposición de los datos",
+      "definition": "Fase del ciclo de vida del dato consistente en proporcionar los datos, una vez preparados, para su uso en el sistema de IA. Le sigue la eliminación, última fase del ciclo."
+    },
+    {
+      "term": "Anonimización",
+      "definition": "Proceso por el que se eliminan o modifican los datos de forma que la persona a la que se refieren no pueda ser identificada directa ni indirectamente. Cuando se usan categorías especiales para detectar sesgos, la guía parte de anonimizar siempre que no se vea afectada significativamente la finalidad; si no se anonimiza, debe documentarse y justificarse."
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/07-guia-de-datos-y-gobernanza-de-datos.pdf",
+  "glossaryType": "didactic"
+}

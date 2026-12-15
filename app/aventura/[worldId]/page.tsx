@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { worlds, getMissionsForWorld, type Mission } from "@/lib/aventuraData";
+import { getWorlds, getLocalizedMissions, difficultyLabel, type Mission } from "@/lib/aventuraData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
 import { notFound, useRouter } from "next/navigation";
 import { ArrowLeft, Target, Shield, Zap, Skull, Brain } from "lucide-react";
 import { motion } from "framer-motion";
@@ -10,7 +13,8 @@ import { use } from "react";
 
 export default function WorldPage({ params }: { params: Promise<{ worldId: string }> }) {
     const { worldId } = use(params);
-    const world = worlds.find((w) => w.id === worldId);
+    const { language } = useLanguage();
+    const world = getWorlds(language).find((w) => w.id === worldId);
 
     // useRouter is client-only hook, we are client component so it's fine.
     const router = useRouter();
@@ -19,7 +23,7 @@ export default function WorldPage({ params }: { params: Promise<{ worldId: strin
         notFound();
     }
 
-    const missions = getMissionsForWorld(world.id);
+    const missions = getLocalizedMissions(world.id, language);
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white pt-24 pb-20 overflow-x-hidden transition-colors">
@@ -34,7 +38,7 @@ export default function WorldPage({ params }: { params: Promise<{ worldId: strin
                         className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4 mr-1" />
-                        Volver al mapa
+                        {pick(language, { es: "Volver al mapa", gl: "Volver ao mapa" })}
                     </Link>
                 </div>
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
@@ -46,7 +50,7 @@ export default function WorldPage({ params }: { params: Promise<{ worldId: strin
                     {world.description}
                     <br />
                     <span className="text-sm uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mt-2 block">
-                        Sector {world.guideId} - Estado: Activo
+                        Sector {world.guideId} - {pick(language, { es: "Estado: activo", gl: "Estado: activo" })}
                     </span>
                 </p>
 
@@ -62,6 +66,7 @@ export default function WorldPage({ params }: { params: Promise<{ worldId: strin
 }
 
 function MissionCard({ mission, index, worldId, guideId }: { mission: Mission, index: number, worldId: string, guideId: string }) {
+    const { language } = useLanguage();
     const Icon = getMissionIcon(mission.type);
     const delay = index * 0.1;
 
@@ -101,7 +106,7 @@ function MissionCard({ mission, index, worldId, guideId }: { mission: Mission, i
                                     mission.difficulty === "Difícil" ? "bg-orange-500/20 text-orange-400" :
                                         "bg-red-600/20 text-red-500"
                         )}>
-                            {mission.difficulty}
+                            {difficultyLabel(mission.difficulty, language)}
                         </span>
                     </div>
                     <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl">

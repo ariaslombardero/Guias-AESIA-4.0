@@ -1,0 +1,216 @@
+{
+  "id": "07",
+  "title": "Guía de datos e gobernanza de datos",
+  "summary": "Esta guía establece as prácticas de gobernanza e xestión de datos requiridas polo artigo 10 do Regulamento para os sistemas de IA de alto risco. Cobre todo o ciclo de vida dos datos: desde a identificación de requisitos e a recompilación ata a súa preparación (etiquetaxe, limpeza, agregación) e a análise de nesgos. Céntrase en asegurar que os conxuntos de datos de adestramento, validación e proba sexan pertinentes, representativos, completos e libres de erros, garantindo así a calidade do sistema e evitando discriminacións prohibidas. A versión 2.0 adáptaa ao Ómnibus Dixital, que suprime o apartado 5 do artigo 10 e traslada ao novo artigo 4 bis o tratamento de categorías especiais de datos para detectar e corrixir nesgos.",
+  "contentIndex": [
+    {
+      "title": "1. Preámbulo",
+      "content": "A Guía 07 aborda o **goberno e a xestión dos datos** tal como esixe o **artigo 10** do Regulamento europeo de IA para os sistemas de alto risco.\n\n### 🎯 Obxectivo\n\nEstablecer as bases para que os datos de adestramento, validación e proba cumpran rigorosos **criterios de calidade**, sexan pertinentes, representativos, libres de erros e completos.\n\n### 📋 Estrutura do documento\n\nA guía organízase en 9 capítulos principais:\n1. **Preámbulo:** Obxectivo, audiencia e casos de uso.\n2. **Introdución:** Concepto de goberno do dato e elementos de implantación.\n3. **Regulamento de IA:** Análise dos artigos aplicables e a súa correspondencia.\n4. **Xestión dos datos:** Todo o ciclo de vida (recompilación, preparación, disposición, eliminación).\n5. **Outros elementos:** Tratamento de categorías especiais de datos persoais.\n6. **Documentación técnica.**\n7. **Cuestionario de autoavaliación.**\n8. **Anexos:** Métodos de recompilación, calidade do dato e nesgos.\n9. **Referencias, estándares e normas.**\n\n> ℹ️ **Versión 2.0 (17 de xullo de 2026):** adaptada aos cambios introducidos polo Ómnibus Dixital. O antigo apartado 5 do artigo 10 queda suprimido e o seu contido pasa ao novo art. 4 bis, e moitas indicacións da guía que antes eran imperativas («deberá») pasan a ser recomendacións («recoméndase», «convén»)."
+    },
+    {
+      "title": "2. Introdución",
+      "content": "No contexto da IA, o **goberno do dato** defínese como o conxunto de políticas, procedementos, procesos e normas que se implantan para garantir que os datos utilizados no adestramento, validación e proba dos sistemas son **adecuados, pertinentes, suficientemente representativos e cumpren os requisitos de calidade**.\n\n### ⚠️ Impacto dunha mala gobernanza\n\nA falta dunha gobernanza adecuada pode conducir a **resultados nesgados ou inexactos**, que se materializan en riscos para a saúde, a seguridade ou os **dereitos fundamentais** das persoas.\n\n### 🧭 Modelo proposto\n\nA guía presenta, **a modo de orientación**, as fases dun modelo para implantar un goberno do dato adecuado. Pretende cubrir todos os elementos do artigo 10 e incorpora algún adicional, como a transformación ou a mostraxe dos datos."
+    },
+    {
+      "title": "3. Regulamento de intelixencia artificial",
+      "content": "A guía analiza o **artigo 10 «Datos e gobernanza de datos»** (3.1 Análise previa, 3.2 Contido dos artigos e 3.3 Correspondencia cos apartados da guía).\n\n### 📌 Artigo 10 tras o Ómnibus Dixital\n\n*   **Art. 10.1:** os conxuntos de datos de adestramento, validación e proba deben cumprir os criterios de calidade dos «apartados 2, 3 e 4 do presente artigo e o artigo 4 bis, apartado 1».\n*   **Art. 10.2:** prácticas de gobernanza: decisións de deseño, recollida e orixe dos datos, operacións de preparación (anotación, etiquetaxe, depuración, actualización, enriquecemento e agregación), supostos, dispoñibilidade e adecuación, exame e mitigación de nesgos e detección de lagoas.\n*   **Art. 10.3:** datos pertinentes, suficientemente representativos e, na maior medida posible, sen erros e completos, coas propiedades estatísticas adecuadas.\n*   **Art. 10.4:** ter en conta o contorno xeográfico, contextual, condutual ou funcional de uso.\n*   **Apartado 5:** *(suprimido polo Ómnibus Dixital)*. O seu contido pasa ao **art. 4 bis**.\n*   **Art. 10.6:** se non se adestran modelos, os apartados 2, 3 e 4 e o art. 4 bis.1 aplícanse só aos datos de proba."
+    },
+    {
+      "title": "4. Xestión dos datos",
+      "content": "A guía propón, **a modo de orientación**, un modelo de goberno do dato que percorre o **ciclo de vida dos datos**:\n\n### 🎯 4.1 Requisitos de información\n\nIdentificar que información necesita o sistema para cumprir a súa finalidade.\n\n### 📥 4.2 Recompilación dos datos\n\nObter os datos das fontes adecuadas (ver Anexo A). A súa representatividade e suficiencia condicionan a precisión do sistema. No caso de datos persoais, convén ter en conta a finalidade orixinal da súa recollida e a normativa de protección de datos.\n\n### 🛠️ 4.3 Preparación dos datos (4.3.1 a 4.3.8)\n\n*   **Medición e mellora da calidade** (dimensións do Anexo B.1: completitude, consistencia, precisión, equilibrio, diversidade etc.).\n*   **Transformación, agregación e mostraxe.**\n*   **Creación e selección de características.**\n*   **Enriquecemento** dos datos.\n*   **Etiquetaxe:** na etiquetaxe automática, a vixilancia humana realízase sobre unha mostra aleatoria e representativa dos rexistros etiquetados.\n*   **Análise de nesgos**, en tres fases orientativas: fontes de nesgo (inherentes aos datos e cognitivas humanas, Anexo C.1), avaliación (Anexo C.2) e tratamento (Anexo C.3).\n\n### 📤 4.4 Disposición e 4.5 Eliminación\n\nUnha vez preparados, os datos póñense á disposición do sistema. Ao final do ciclo de vida retíranse mediante a súa eliminación ou a súa transferencia a un destinatario con garantías adecuadas.",
+      "componentId": "DataGovernance"
+    },
+    {
+      "title": "5. Outros elementos que cómpre considerar",
+      "content": "Tras o Ómnibus Dixital, o **apartado 5 do artigo 10 queda suprimido** e a excepción para tratar categorías especiais de datos persoais co fin de detectar e corrixir nesgos pasa ao novo **artigo 4 bis** «Tratamento de categorías especiais de datos persoais para a detección e corrección de nesgos». O artigo 10.1 remite agora aos «apartados 2, 3 e 4 do presente artigo e ao artigo 4 bis, apartado 1».\n\n### 🔒 Art. 4 bis.1: provedores de sistemas de alto risco\n\nNa medida en que sexa **estritamente necesario** para detectar e corrixir os nesgos a que se refire o artigo 10, apartado 2, letras f) e g), os provedores poderán tratar excepcionalmente categorías especiais de datos, con garantías adecuadas e cumprindo todas estas condicións:\n\n1.  Que o tratamento doutros datos, como os sintéticos ou os anonimizados, **non permita** detectar e corrixir o nesgo de forma efectiva.\n2.  Limitacións técnicas á reutilización e medidas punteiras de seguridade e protección da intimidade, **incluída a seudonimización**.\n3.  Controis estritos e documentación do acceso, só para persoas autorizadas con obrigas de confidencialidade.\n4.  Os datos **non se transmiten nin se transfiren a terceiros**, e estes non poden acceder a eles de ningún outro modo.\n5.  Os datos elimínanse **unha vez corrixido o nesgo ou ao final do seu período de conservación**, se esta data é anterior.\n6.  Os rexistros de actividades de tratamento recollen por que o tratamento era estritamente necesario e por que non abondaban outros datos.\n\n### 👥 Art. 4 bis.2: novos suxeitos\n\nOs **provedores e responsables do despregamento doutros sistemas e modelos de IA** e os **responsables do despregamento de sistemas de alto risco** tamén poderán tratar excepcionalmente estes datos se é estritamente necesario para detectar e corrixir nesgos e se aplican todas as garantías do apartado 1. Este apartado **non crea ningunha obriga** de levar a cabo esa detección e corrección.\n\n> ⚠️ A guía parte de que, sempre que non se vexa afectada significativamente a detección de nesgos, se anonimicen os datos; se non se anonimizan, o provedor deberá documentar e xustificar por que.\n\n> ℹ️ A propia guía pide atender estas indicacións «con cautela» e revisar as interpretacións das autoridades de protección de datos."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Que artigo do Regulamento de IA regula os datos e a gobernanza de datos?",
+      "back": "O artigo 10, que establece os criterios de calidade e as prácticas de gobernanza para os datos de adestramento, validación e proba dos sistemas de IA de alto risco."
+    },
+    {
+      "front": "Como define a Guía 07 o 'goberno do dato' no contexto da IA?",
+      "back": "Conxunto de políticas, procedementos, procesos e normas para garantir que os datos usados en IA son adecuados, pertinentes, suficientemente representativos e cumpren os requisitos de calidade establecidos."
+    },
+    {
+      "front": "Que tres tipos de conxuntos de datos deben cumprir os criterios de calidade do art. 10?",
+      "back": "Os conxuntos de datos de adestramento, de validación e de proba."
+    },
+    {
+      "front": "Que é a etiquetaxe de datos ou anotación no contexto da gobernanza de datos?",
+      "back": "O proceso de asignar etiquetas identificativas aos datos. Na etiquetaxe automática, a guía recomenda unha vixilancia humana sobre unha mostra aleatoria e representativa dos rexistros, con suficiente validación e supervisión para mitigar o risco de nesgo e deriva."
+    },
+    {
+      "front": "Que dimensións de calidade do dato se analizan segundo o Anexo B.1 da Guía 07?",
+      "back": "Completitude, consistencia, accesibilidade, auditabilidade, identificabilidade, portabilidade, precisión, cumprimento normativo, credibilidade, equilibrio, imparcialidade, semántica e diversidade, entre outras."
+    },
+    {
+      "front": "Baixo que condición excepcional permite o art. 4 bis.1 tratar categorías especiais de datos persoais?",
+      "back": "Cando sexa estritamente necesario para detectar e corrixir nesgos en sistemas de IA de alto risco, sempre que o tratamento doutros datos, como os sintéticos ou os anonimizados, non permita facelo de forma efectiva, e se cumpran todas as garantías do artigo."
+    },
+    {
+      "front": "Que obriga existe sobre os datos de categorías especiais unha vez corrixido o nesgo?",
+      "back": "Deben eliminarse unha vez que se corrixise o nesgo ou que os datos chegasen ao final do seu período de conservación, se esta data é anterior (art. 4 bis.1.e)."
+    },
+    {
+      "front": "Obriga o art. 4 bis.2 a detectar e corrixir nesgos?",
+      "back": "Non. Permítelles aos provedores e responsables do despregamento doutros sistemas e modelos de IA, e aos responsables do despregamento de alto risco, tratar categorías especiais cando sexa estritamente necesario, pero «non crea ningunha obriga de levar a cabo a devandita detección e corrección de nesgos»."
+    },
+    {
+      "front": "Que é a análise de nesgos segundo a Guía 07?",
+      "back": "O exame dos datos para identificar posibles nesgos que poidan dar lugar a discriminación prohibida ou afectar negativamente aos dereitos fundamentais, usando métricas estatísticas e aplicando medidas de mitigación."
+    },
+    {
+      "front": "Que é a seudonimización aplicada a categorías especiais de datos?",
+      "back": "Unha medida de seguridade que substitúe os datos identificativos directos por pseudónimos, de modo que os datos non poidan atribuírse a unha persoa específica sen información adicional."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que artigo do Regulamento de IA (AI Act) establece os requisitos de datos e gobernanza para sistemas de alto risco?",
+      "options": [
+        "Artigo 9",
+        "Artigo 10",
+        "Artigo 13",
+        "Artigo 72"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo o art. 10.3, os conxuntos de datos de adestramento, validación e proba deben ser pertinentes e, ademais:",
+      "options": [
+        "Masivos e completos, sen importar os nesgos.",
+        "Proceder exclusivamente de fontes gobernamentais europeas.",
+        "Ser de código aberto e verificados por organismos independentes.",
+        "Suficientemente representativos e, na maior medida posible, sen erros e completos."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Cal das seguintes NON é unha operación de preparación de datos incluída no art. 10 do Regulamento de IA?",
+      "options": [
+        "Anotación e etiquetaxe.",
+        "Depuración e actualización.",
+        "Monetización e licenzas.",
+        "Enriquecemento e agregación."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cando se utiliza a etiquetaxe automática de datos, a Guía 07 indica que:",
+      "options": [
+        "A vixilancia humana realízase sobre unha mostra aleatoria e representativa dos rexistros etiquetados.",
+        "Os datos automáticos asúmense como correctos se o modelo ten máis dun 90 % de precisión.",
+        "Non se necesita validación posterior se o provedor documentou o proceso.",
+        "A etiquetaxe automática está prohibida polo Regulamento de IA."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "O artigo 4 bis do Regulamento de IA, introducido polo Ómnibus Dixital, permite tratar categorías especiais de datos persoais. Para que finalidade específica?",
+      "options": [
+        "Para adestrar modelos de linguaxe de propósito xeral (GPAI).",
+        "Para a detección e corrección de nesgos en sistemas de IA de alto risco.",
+        "Para a vixilancia poscomercialización do sistema.",
+        "Para a avaliación da conformidade ante organismos notificados."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Respecto ás categorías especiais de datos tratadas ao abeiro do art. 4 bis, cal destas afirmacións é correcta?",
+      "options": [
+        "Poden transmitirse a terceiros se hai un contrato de encargo de tratamento.",
+        "Só deben eliminarse se o responsable do tratamento o solicita expresamente.",
+        "Deben eliminarse unha vez corrixido o nesgo ou ao final do seu período de conservación, se esta data é anterior.",
+        "Poden conservarse indefinidamente para futuros proxectos de investigación."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Tras o Ómnibus Dixital, onde se regula a excepción que permite tratar categorías especiais de datos persoais para detectar e corrixir nesgos?",
+      "options": [
+        "No novo artigo 4 bis; o apartado 5 do artigo 10 queda suprimido.",
+        "No artigo 10, apartado 5, sen cambios.",
+        "No artigo 13, sobre transparencia.",
+        "No artigo 9 do RXPD, sen remisión ao Regulamento de IA."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que persegue o exame de nesgos que esixe o art. 10.2, letras f) e g)?",
+      "options": [
+        "Que o modelo alcance un F1 Score superior ao 95 %.",
+        "Que os datos non excedan o tamaño máximo de almacenamento permitido.",
+        "Que todos os datos sexan verificados por un organismo notificado externo.",
+        "Que se identifiquen e mitiguen posibles nesgos que poidan dar lugar a discriminación ou afectar aos dereitos fundamentais."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que condición debe darse, en primeiro lugar, para que sexa lícito tratar categorías especiais de datos baixo o art. 4 bis.1?",
+      "options": [
+        "Que o sistema de IA fose certificado por un organismo notificado.",
+        "Que os datos sintéticos ou anonimizados non permitan detectar ou corrixir o nesgo de forma efectiva.",
+        "Que a empresa provedora teña máis de 250 empregados.",
+        "Que o sistema sexa de aplicación no sector público."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo o art. 4 bis.2, quen máis pode tratar excepcionalmente categorías especiais de datos para detectar e corrixir nesgos?",
+      "options": [
+        "Unicamente os organismos notificados.",
+        "Calquera empresa, sen necesidade de aplicar garantías.",
+        "Os provedores e responsables do despregamento doutros sistemas e modelos de IA e os responsables do despregamento de sistemas de alto risco.",
+        "Só as autoridades de protección de datos."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Goberno do dato",
+      "definition": "Conxunto de políticas, procedementos, procesos e normas implantados para garantir que os datos utilizados en IA son adecuados, pertinentes, representativos e cumpren os requisitos de calidade e completitude esixidos polo Regulamento."
+    },
+    {
+      "term": "Conxuntos de datos de adestramento",
+      "definition": "Datos utilizados para axustar os parámetros do modelo de IA. Segundo o art. 10.3, deben ser pertinentes, suficientemente representativos e, na maior medida posible, carecer de erros e estar completos en vista da finalidade prevista."
+    },
+    {
+      "term": "Etiquetaxe de datos (anotación)",
+      "definition": "Proceso polo que se asignan etiquetas identificativas aos datos. Na etiquetaxe automática, a vixilancia humana realízase sobre unha mostra aleatoria e representativa dos rexistros etiquetados."
+    },
+    {
+      "term": "Nesgo algorítmico",
+      "definition": "Erro sistemático nos datos ou no modelo que produce resultados inxustos ou discriminatorios. O art. 10 obriga a identificar e mitigar os nesgos que poidan afectar á saúde, á seguridade ou aos dereitos fundamentais."
+    },
+    {
+      "term": "Categorías especiais de datos persoais",
+      "definition": "Datos especialmente sensibles como os relativos á orixe étnica, crenzas, saúde ou biometría. Tras o Ómnibus Dixital, o art. 4 bis (que substitúe o antigo apartado 5 do artigo 10, suprimido) permite tratalos de forma excepcional e só cando sexa estritamente necesario para detectar e corrixir nesgos, con garantías estritas."
+    },
+    {
+      "term": "Seudonimización",
+      "definition": "Medida de seguridade que substitúe os identificadores directos dos datos por pseudónimos, de modo que os datos non poden atribuírse directamente a unha persoa sen información adicional."
+    },
+    {
+      "term": "Calidade do dato",
+      "definition": "Conxunto de dimensións que determinan a idoneidade dun dato: completitude, consistencia, accesibilidade, precisión, equilibrio, diversidade, imparcialidade, entre outras. Deben analizarse de forma individual para cada dato."
+    },
+    {
+      "term": "Risco de nesgo",
+      "definition": "Posibilidade de que os datos de adestramento ou o modelo produzan resultados que discriminen grupos de persoas ou vulneren os seus dereitos fundamentais. Debe identificarse e mitigarse activamente segundo o art. 10."
+    },
+    {
+      "term": "Disposición dos datos",
+      "definition": "Fase do ciclo de vida do dato que consiste en proporcionar os datos, unha vez preparados, para o seu uso no sistema de IA. Ségueo a eliminación, última fase do ciclo."
+    },
+    {
+      "term": "Anonimización",
+      "definition": "Proceso polo que se eliminan ou modifican os datos de forma que a persoa á que se refiren non poida ser identificada directa nin indirectamente. Cando se usan categorías especiais para detectar nesgos, a guía parte de anonimizar sempre que non se vexa afectada significativamente a finalidade; se non se anonimiza, debe documentarse e xustificarse."
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/07-guia-de-datos-y-gobernanza-de-datos.pdf",
+  "glossaryType": "didactic"
+}

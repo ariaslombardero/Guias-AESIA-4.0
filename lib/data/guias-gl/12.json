@@ -1,0 +1,244 @@
+{
+  "id": "12",
+  "title": "Guía de rexistros",
+  "summary": "Esta guía propón, a título ilustrativo e non vinculante, como cumprir o artigo 12 do Regulamento de IA sobre a capacidade dos sistemas de alto risco para xerar rexistros (logs) automáticos, xunto coa conservación esixida polos artigos 19 e 26.6. Explica como estes rexistros garanten a trazabilidade do funcionamento do sistema durante o seu ciclo de vida, permiten detectar situacións de risco e facilitan a vixilancia poscomercialización e a supervisión humana. Para os sistemas de identificación biométrica remota (anexo III, punto 1, letra a) concreta os elementos mínimos: período de cada uso, base de datos de referencia, datos de entrada con correspondencia e persoas que verifican os resultados. Os provedores e os responsables do despregamento deben conservar os rexistros baixo o seu control polo menos seis meses.",
+  "contentIndex": [
+    {
+      "title": "Introdución á conservación de rexistros en sistemas de IA",
+      "content": "A xestión de rexistros (*logging*) é un piar fundamental para garantir a trazabilidade, a transparencia e a rendición de contas dos sistemas HRAIS. Un rexistro é un arquivo que almacena información sobre o comportamento e o desempeño do sistema durante o seu adestramento ou uso en produción (por exemplo, datos de entrada, predicións e erros ou anomalías). O sistema de xestión de rexistros é o conxunto de procesos que se definen para **recompilar, almacenar, analizar e xestionar** estes rexistros.\n\n### 🛡️ Principios que convén garantir\n\n1.  **Confidencialidade:** protexer a privacidade e evitar a divulgación ou o acceso non autorizado.\n2.  **Integridade:** rexistros precisos e completos, sen cambios non autorizados.\n3.  **Dispoñibilidade:** accesibles cando se necesiten para analizar, auditar ou revisar.\n4.  **Autenticidade:** xerados de forma lexítima polo sistema e non manipulados por usuarios non autorizados.\n5.  **Accesibilidade e trazabilidade:** revisables e acompañados de información sobre a súa fonte e orixe.\n6.  **Responsabilidade:** a cargo do propietario do sistema de IA e tratados de forma adecuada e segura.\n7.  **Retención e eliminación:** conservados durante un período adecuado e eliminados de forma segura.\n\nAdemais de axudar a cumprir o Regulamento, unha adecuada xestión de rexistros achega transparencia e rendición de contas, apoio á toma de decisións, continuidade de negocio, protección e soporte en litixios e protección da propiedade intelectual.\n\n> 📌 **Versión 2.0 (17 de xullo de 2026):** a guía presenta as súas medidas *a título ilustrativo e non vinculante* e foi actualizada conforme ao Ómnibus dixital que modifica o Regulamento de IA."
+    },
+    {
+      "title": "Marco regulatorio dos rexistros (artigos 12, 19 e 26.6)",
+      "content": "O marco normativo aséntase nos artigos 12 e 19 do Regulamento de intelixencia artificial e no artigo 26.6 para os responsables do despregamento.\n\n### ⚖️ Artigo 12: obriga técnica\n\n*   Os sistemas de IA de alto risco permitirán tecnicamente o **rexistro automático de acontecementos** (arquivos de rexistro) ao longo de todo o seu ciclo de vida.\n*   Os rexistros deben permitir detectar situacións que poidan supoñer un risco (artigo 79.1) ou unha modificación substancial, facilitar a vixilancia poscomercialización (artigo 72) e vixiar o funcionamento por parte do responsable do despregamento (artigo 26.5).\n\n### 👁️ Sistemas de identificación biométrica remota (anexo III, punto 1, letra a)\n\nPara estes sistemas, e só para eles, o artigo 12.3 esixe que as capacidades de rexistro inclúan como mínimo:\n*   O período de cada uso (data e hora de inicio e de finalización).\n*   A base de datos de referencia coa que se cotexaron os datos de entrada.\n*   Os datos de entrada cos que a busca deu unha correspondencia.\n*   A identificación das persoas físicas que verifican os resultados (artigo 14.5).\n\n> A versión 2.0 precisa na súa táboa de correspondencia que estes mínimos se refiren ao «Anexo III.1.a» e renomea o seu caso de uso como «sistema de IA de identificación biométrica remota na asistencia ao traballo». Os demais exemplos de contido dun rexistro deben verse «como un exemplo e non como unha obriga».\n\n### 💾 Artigos 19 e 26.6: conservación\n\nO artigo 19 obriga os provedores, e o artigo 26.6 os responsables do despregamento, a conservar os arquivos xerados automaticamente que estean baixo o seu control durante un período adecuado á finalidade prevista e de **polo menos seis meses**, salvo que o Dereito da Unión ou nacional (en particular, o de protección de datos persoais) dispoña outra cousa. As entidades financeiras mantéñenos como parte da documentación esixida pola normativa de servizos financeiros."
+    },
+    {
+      "title": "Avaliación, captura, almacenamento e control de acceso",
+      "content": "O adecuado sistema de xestión de rexistros comeza no deseño. A guía propón estas fases de forma orientativa.\n\n### 📝 Fase de avaliación e deseño\n\n*   Analízanse as situacións de risco (guía de xestión de riscos), a vixilancia poscomercialización e a supervisión humana para determinar que rexistros convén crear e capturar.\n*   Recoméndase que cada organización determine as súas propias necesidades de xeración de rexistros e revise este proceso de forma recorrente (por exemplo, cando cambia o contexto do sistema).\n\n### 📥 Captura e almacenamento\n\nO obxectivo é gardar os rexistros protexéndoos fronte a accesos non autorizados, modificacións non desexadas, perdas ou destrución. Recoméndase:\n*   Recadar a información segundo os criterios establecidos na fase de deseño.\n*   Seleccionar medios de almacenamento adecuados (por exemplo, servidores redundantes en lugar dun único).\n*   Implantar medidas de ciberseguridade e control de acceso (ver a guía de ciberseguridade), definir roles e responsabilidades e formar o persoal.\n*   Considerar outras normas aplicables, como o RXPD, e revisar periodicamente os medios de almacenamento e as medidas implantadas.\n\n### 🔒 Control de acceso\n\nConvén que os propios rexistros recollan quen accedeu, con que nivel de permiso, desde que localización e en que data e hora. Ademais, recoméndase deseñar o sistema para que os rexistros sexan accesibles e utilizables mentres se conservan (por exemplo, con copias nunha localización alternativa) sen pór en risco a súa integridade.",
+      "componentId": "LogChain"
+    },
+    {
+      "title": "Retención, disposición, documentación e mellora continua",
+      "content": "A fase final comprende a retención e eliminación dos rexistros, o seu seguimento e a documentación asociada.\n\n### ⏳ Retención e eliminación\n\n*   O Regulamento fixa un período adecuado á finalidade prevista e de **polo menos seis meses**, salvo que o Dereito da Unión ou nacional dispoña outra cousa.\n*   A guía aconsella considerar dous factores: as necesidades de conservación identificadas na avaliación e os requisitos normativos aplicables (por exemplo, o RXPD se os rexistros inclúen datos persoais).\n*   A destrución dos rexistros debe estar sempre autorizada e documentada, e os rexistros implicados nun proceso legal non poden destruírse ata que se autorice a súa eliminación.\n\n### 🔄 Seguimento e mellora continua\n\nÉ imprescindible establecer períodos de revisión e actualización do sistema de xestión de rexistros. A guía propón, a modo de exemplo, estas fases: monitorización e identificación de posibles erros, análise dos datos rexistrados, implantación de melloras, avaliación das melloras e ciclo de mellora continua.\n\n### 👥 Responsabilidades\n\nDébense establecer e documentar as responsabilidades e autorizacións de todos os procesos de xestión de rexistros (deseño, captura, almacenamento, control de acceso, retención e eliminación).\n\n### 📄 Documentación técnica\n\nOs puntos do anexo IV relacionados de forma explícita cos rexistros son o **2(g)** (procedementos de validación e proba, incluídos os arquivos de rexistro das probas) e o **9** (sistema de avaliación do funcionamento na fase posterior á comercialización). Como boa práctica, a guía suxire documentar ademais o proceso de avaliación e deseño, a captura, os medios de almacenamento, as medidas de seguridade e control de acceso, os roles e responsabilidades, os períodos de revisión e as necesidades de conservación e retención."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Rexistro (nun sistema de IA)",
+      "back": "Arquivo que almacena información sobre o comportamento e o desempeño do sistema durante o seu adestramento ou uso en produción."
+    },
+    {
+      "front": "Sistema de xestión de rexistros",
+      "back": "Conxunto de procesos definidos para recompilar, almacenar, analizar e xestionar os rexistros xerados por un sistema de IA."
+    },
+    {
+      "front": "Artigo 12 do Regulamento de IA",
+      "back": "Establece que os sistemas de IA de alto risco deberán incorporar as capacidades técnicas necesarias para a xeración automática de rexistros (logs)."
+    },
+    {
+      "front": "Artigo 19 do Regulamento de IA",
+      "back": "Obriga os provedores de sistemas de IA de alto risco a conservar, polo menos seis meses, os arquivos de rexistro xerados automaticamente que estean baixo o seu control (o artigo 26.6 esíxello aos responsables do despregamento)."
+    },
+    {
+      "front": "Responsabilidade sobre a conservación de rexistros",
+      "back": "Recae tanto sobre o provedor como sobre o responsable do despregamento do sistema de IA de alto risco, sempre que estean baixo o seu control."
+    },
+    {
+      "front": "Rexistros en sistemas de identificación biométrica remota",
+      "back": "Nos sistemas do anexo III, punto 1, letra a), os rexistros incluirán como mínimo o período de cada uso, a base de datos de referencia cotexada, os datos de entrada que dean correspondencia e a identificación das persoas físicas verificadoras."
+    },
+    {
+      "front": "Que carácter teñen, segundo a versión 2.0 da guía 12, os exemplos de contido dun rexistro?",
+      "back": "Son orientativos: deben contemplarse «como un exemplo e non como unha obriga». Só o artigo 12.3 fixa mínimos, e unicamente para os sistemas do anexo III, punto 1, letra a)."
+    },
+    {
+      "front": "Captura, almacenamento e control de acceso",
+      "back": "Proceso técnico e organizativo para gardar os rexistros asegurando a súa protección fronte a accesos non autorizados, modificacións, perdas ou destrución."
+    },
+    {
+      "front": "Retención mínima obrigatoria de rexistros",
+      "back": "O período de conservación de rexistros automáticos será de polo menos seis meses, suxeito a excepcións ditadas por leis específicas ou sectoriais."
+    },
+    {
+      "front": "Vixilancia poscomercialización e rexistros",
+      "back": "Os rexistros actúan como fonte principal de datos e indicadores para detectar funcionamentos anómalos ou incidentes unha vez que o sistema se atopa no mercado."
+    },
+    {
+      "front": "Principio de integridade nos rexistros",
+      "back": "Os rexistros deberían ser precisos e completos, sen cambios non autorizados, para asegurar a fiabilidade dos datos rexistrados."
+    },
+    {
+      "front": "Rexistro de entidades financeiras",
+      "back": "Manterán os arquivos de rexistro como parte da documentación conservada en virtude das normativas da Unión en materia de servizos financeiros."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que é un rexistro no contexto dun sistema de intelixencia artificial?",
+      "options": [
+        "Un contrato vinculante entre o provedor e o responsable do despregamento.",
+        "Un arquivo que almacena información sobre o comportamento e o desempeño do sistema.",
+        "Un código de ética de programación interno para o desenvolvedor.",
+        "Un glosario público de termos matemáticos de IA."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que artigo do Regulamento europeo de IA estipula a obriga de dispoñer de capacidades técnicas para xerar rexistros automaticamente?",
+      "options": [
+        "Artigo 9",
+        "Artigo 12",
+        "Artigo 15",
+        "Artigo 72"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo o artigo 19, cal é o prazo mínimo de conservación para os arquivos de rexistro xerados por sistemas de IA de alto risco?",
+      "options": [
+        "Un mes.",
+        "Seis meses.",
+        "Tres anos.",
+        "Dez anos."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Quen ten a responsabilidade de conservar os rexistros, sempre e cando estean baixo o seu control?",
+      "options": [
+        "Unicamente as autoridades de vixilancia do mercado.",
+        "Só os provedores de sistemas de IA.",
+        "Os provedores e os responsables do despregamento de sistemas de alto risco.",
+        "Só os usuarios finais que sofren as predicións do sistema."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Nun sistema de identificación biométrica remota (anexo III, punto 1, letra a), o artigo 12.3 esixe que os rexistros inclúan como mínimo:",
+      "options": [
+        "A base de datos de referencia e a identificación das persoas implicadas na verificación.",
+        "O código fonte completo da rede neuronal empregada no adestramento.",
+        "A sinatura dixital do director da empresa desenvolvedora.",
+        "Un resumo do custo financeiro de cada operación xerada."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "A que sistemas se aplican os contidos mínimos de rexistro do artigo 12.3, segundo a táboa de correspondencia da versión 2.0 da guía?",
+      "options": [
+        "A todos os sistemas de IA de alto risco do anexo III.",
+        "Aos modelos de IA de uso xeral.",
+        "Só aos sistemas do anexo III, punto 1, letra a) (identificación biométrica remota).",
+        "A calquera sistema que trate datos persoais."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "En que documento deben reflectirse os procedementos de rexistro, as regras de almacenamento e o seu plan de avaliación?",
+      "options": [
+        "Na documentación técnica descrita no anexo IV do Regulamento.",
+        "No libro de actas da organización.",
+        "Nos metadatos das imaxes de adestramento.",
+        "No folleto de publicidade comercial do sistema."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que paso é esencial durante a fase de 'Captura, almacenamento e control de acceso' de rexistros?",
+      "options": [
+        "Eliminar todos os datos persoais cada 24 horas por motivos de espazo.",
+        "Facer os rexistros accesibles a todos os empregados da organización para fomentar a transparencia.",
+        "Deshabilitar as copias de seguridade redundantes.",
+        "Garantir a protección dos rexistros fronte a modificacións non desexadas ou accesos non autorizados mediante ciberseguridade."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "As entidades financeiras suxeitas a normativas de servizos financeiros, como deben manter os rexistros xerados?",
+      "options": [
+        "Deben envialos obrigatoriamente ao Banco Central Europeo cada mes.",
+        "Como parte da documentación conservada en virtude do Dereito da Unión en materia de servizos financeiros.",
+        "Non están obrigadas a mantelos grazas á súa exención sectorial.",
+        "Nun repositorio físico situado exclusivamente en territorio nacional."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que significa o concepto de 'Disposición' dentro dun sistema de xestión de rexistros?",
+      "options": [
+        "A forma en que se mostran as iconas na interface gráfica do usuario.",
+        "A vontade dos empregados para cumprir coas normativas legais da IA.",
+        "Gama de procesos asociados coa retención, destrución ou transferencia dos rexistros.",
+        "A creación dunha política de márketing baseada nos datos almacenados."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/12-guia-de-registros.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Acceso ao rexistro",
+      "definition": "Dereito, oportunidade, medios para atopar, utilizar ou recuperar información."
+    },
+    {
+      "term": "Axente",
+      "definition": "Individuo, grupo de traballo ou organización responsable ou implicado nos procesos de creación, captura e/ou xestión de rexistros."
+    },
+    {
+      "term": "Sistema de clasificación de empresas",
+      "definition": "Ferramenta para vincular rexistros ao contexto da súa creación."
+    },
+    {
+      "term": "Clasificación",
+      "definition": "Identificación sistemática e/ou disposición de actividades e/ou rexistros comerciais en categorías de acordo con convencións, métodos e regras de procedemento loxicamente estruturados."
+    },
+    {
+      "term": "Conversión",
+      "definition": "Proceso de cambio de rexistros dun formato a outro."
+    },
+    {
+      "term": "Destrución",
+      "definition": "Proceso de eliminación ou supresión dun rexistro, máis alá de calquera posible reconstrución."
+    },
+    {
+      "term": "Disposición",
+      "definition": "Gama de procesos asociados coa implantación da retención de rexistros, a destrución ou as decisións de transferencia documentadas en autoridades de disposición ou noutros instrumentos."
+    },
+    {
+      "term": "Autoridade de disposición",
+      "definition": "Instrumento que define as accións de disposición autorizadas para rexistros especificados."
+    },
+    {
+      "term": "Evidencia",
+      "definition": "Documentación dunha transacción."
+    },
+    {
+      "term": "Función",
+      "definition": "Grupo de actividades que cumpren coas principais responsabilidades para lograr os obxectivos estratéxicos dunha entidade comercial."
+    },
+    {
+      "term": "Migración",
+      "definition": "Proceso de mover rexistros dunha configuración de hardware ou software a outra sen cambiar o formato."
+    },
+    {
+      "term": "Rexistro(s)",
+      "definition": "Información creada, recibida e mantida como evidencia e como un activo por unha organización ou persoa, en cumprimento de obrigas legais ou na transacción de negocios."
+    },
+    {
+      "term": "Xestión de rexistros",
+      "definition": "Campo de xestión responsable do control eficiente e sistemático da creación, recepción, mantemento, uso e disposición de rexistros, incluídos os procesos de captura e mantemento da evidencia das actividades empresariais e da información sobre elas e as transaccións en forma de rexistros."
+    },
+    {
+      "term": "Sistema de rexistros",
+      "definition": "Sistema de información que captura, xestiona e proporciona acceso a rexistros ao longo do tempo."
+    },
+    {
+      "term": "Transacción",
+      "definition": "Unidade máis pequena dun proceso de traballo consistente nun intercambio entre dous ou máis participantes ou sistemas."
+    },
+    {
+      "term": "Proceso de traballo",
+      "definition": "Unha ou máis secuencias de accións necesarias para producir un resultado que cumpra coas regras de goberno."
+    }
+  ]
+}

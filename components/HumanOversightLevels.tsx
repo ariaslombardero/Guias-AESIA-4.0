@@ -5,37 +5,85 @@ import { motion, AnimatePresence } from "framer-motion";
 import { UserCheck, Users, Eye, AlertTriangle, PlayCircle, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const levels = [
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+// Niveles de autonomía según la Guía 06 v2.0, apartado 4.2.5 «Gobernanza. Human in/on the loop».
+const levels_ES = [
+    {
+        id: "command",
+        title: "Human-in-command",
+        subtitle: "Responsabilidad última",
+        icon: Lock,
+        color: "text-purple-400",
+        description: "El nivel más global, que ha de tenerse siempre en cuenta: un ser humano es el responsable último y toma las decisiones críticas en el funcionamiento del sistema de IA.",
+        details: "La guía lo vincula a la posición de responsabilidad última de las personas para garantizar decisiones finales y el logro de los objetivos deseados de manera segura y confiable."
+    },
     {
         id: "loop",
         title: "Human-in-the-loop",
-        subtitle: "Intervención Directa",
+        subtitle: "Supervisión ex ante",
         icon: UserCheck,
         color: "text-blue-400",
-        description: "El humano interviene en cada ciclo de decisión del sistema.",
-        details: "Ejemplo: Un sistema de IA sugiere un diagnóstico médico, pero el médico debe validar y firmar cada diagnóstico antes de que se envíe al paciente. La IA no puede actuar sin la confirmación humana previa."
+        description: "Una persona interviene en cada acción del sistema, que queda parcialmente automatizada. Es el nivel que suele recomendarse en los casos de alto riesgo.",
+        details: "Ejemplo de la guía (bomba de insulina): cuando el sistema propone la siguiente dosis, el médico responsable la valida o la ajusta según los parámetros en sangre del paciente antes de que este se la administre."
     },
     {
         id: "on-loop",
         title: "Human-on-the-loop",
-        subtitle: "Supervisión Activa",
+        subtitle: "Supervisión ex post",
         icon: Eye,
         color: "text-emerald-400",
-        description: "El humano supervisa el funcionamiento y puede intervenir si detecta anomalías.",
-        details: "Ejemplo: Un sistema de control de tráfico aéreo automatizado. El controlador humano observa las pantallas y solo toma el control manual si detecta una situación de riesgo o un error del sistema. El sistema actúa autónomamente por defecto."
-    },
-    {
-        id: "command",
-        title: "Human-in-command",
-        subtitle: "Mando General",
-        icon: Lock,
-        color: "text-purple-400",
-        description: "El humano define los parámetros generales y tiene el poder de veto final.",
-        details: "Ejemplo: Un sistema de armas autónomo donde el humano establece las reglas de enfrentamiento y zonas de operación, pero el sistema elige los objetivos. El humano tiene un 'botón de pánico' para desactivar todo el sistema instantáneamente."
+        description: "La acción está totalmente automatizada y la intervención humana se produce a posteriori, con la posibilidad de revertirla.",
+        details: "La guía no lo considera especialmente recomendable en los casos de alto riesgo, por el riesgo de un impacto difícilmente reversible sobre los derechos fundamentales de las personas."
     }
 ];
 
+const levels_GL = [
+    {
+        id: "command",
+        title: "Human-in-command",
+        subtitle: "Responsabilidade última",
+        icon: Lock,
+        color: "text-purple-400",
+        description: "O nivel máis global, que ha de terse sempre en conta: un ser humano é o responsable último e toma as decisións críticas no funcionamento do sistema de IA.",
+        details: "A guía vincúlao á posición de responsabilidade última das persoas para garantir decisións finais e o logro dos obxectivos desexados de maneira segura e fiable."
+    },
+    {
+        id: "loop",
+        title: "Human-in-the-loop",
+        subtitle: "Supervisión ex ante",
+        icon: UserCheck,
+        color: "text-blue-400",
+        description: "Unha persoa intervén en cada acción do sistema, que queda parcialmente automatizada. É o nivel que adoita recomendarse nos casos de alto risco.",
+        details: "Exemplo da guía (bomba de insulina): cando o sistema propón a seguinte dose, o médico responsable valídaa ou axústaa segundo os parámetros en sangue do paciente antes de que este a administre."
+    },
+    {
+        id: "on-loop",
+        title: "Human-on-the-loop",
+        subtitle: "Supervisión ex post",
+        icon: Eye,
+        color: "text-emerald-400",
+        description: "A acción está totalmente automatizada e a intervención humana prodúcese a posteriori, coa posibilidade de revertela.",
+        details: "A guía non o considera especialmente recomendable nos casos de alto risco, polo risco dun impacto dificilmente reversible sobre os dereitos fundamentais das persoas."
+    }
+];
+
+const TEXT = {
+    "es": {
+        "says": "Según la guía:",
+        "hint": "Selecciona un nivel de supervisión para ver qué dice la guía. Con independencia del nivel, el sistema puede disponer de un mecanismo de desactivación inmediata."
+    },
+    "gl": {
+        "says": "Segundo a guía:",
+        "hint": "Selecciona un nivel de supervisión para ver que di a guía. Con independencia do nivel, o sistema pode dispoñer dun mecanismo de desactivación inmediata."
+    }
+};
+
 export function HumanOversightLevels() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const levels = pick(language, { es: levels_ES, gl: levels_GL });
     const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
 
     return (
@@ -79,7 +127,7 @@ export function HumanOversightLevels() {
                                             {level.description}
                                         </p>
                                         <div className="bg-slate-950/50 p-4 rounded-lg border border-slate-800 text-xs text-slate-400 italic">
-                                            <span className="text-indigo-400 font-bold not-italic block mb-1">Caso Práctico:</span>
+                                            <span className="text-indigo-400 font-bold not-italic block mb-1">{tx.says}</span>
                                             {level.details}
                                         </div>
                                     </motion.div>
@@ -90,7 +138,7 @@ export function HumanOversightLevels() {
                 })}
             </div>
             <p className="text-center text-xs text-slate-500 italic mt-6">
-                Selecciona un nivel de supervisión para ver ejemplos prácticos.
+                {tx.hint}
             </p>
         </div>
     );

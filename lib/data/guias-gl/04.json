@@ -1,0 +1,220 @@
+{
+  "id": "04",
+  "title": "Guía do sistema de xestión da calidade",
+  "summary": "Ofrece, a título ilustrativo e non vinculante, pautas para implantar o sistema de xestión da calidade (SXC) que o artigo 17 lles esixe aos provedores de sistemas de IA de alto risco. O SXC documenta políticas, procedementos e instrucións sobre cumprimento normativo e xestión das modificacións, deseño e desenvolvemento, probas, datos, riscos, vixilancia poscomercialización e incidentes graves, comunicación, documentación, recursos e rendición de contas. A súa aplicación é proporcional ao tamaño do provedor, en particular se é unha peme, incluídas as empresas emerxentes e as pequenas empresas de mediana capitalización, e pode integrarse nos sistemas que xa esixe a lexislación sectorial.",
+  "contentIndex": [
+    {
+      "title": "Introdución e obrigas xerais do sistema de xestión da calidade (SXC)",
+      "content": "Un sistema de xestión da calidade, en termos xerais e segundo o estándar de referencia ISO 9001, é un conxunto de procesos deseñados para que unha organización mellore continuamente o seu desempeño global e dispoña dunha base para un desenvolvemento sustentable.\n\nNo contexto do Regulamento europeo de IA, cuxo propósito é garantir a saúde, a seguridade e os dereitos fundamentais das persoas, o SXC é o que contén os elementos que enumera o artigo 17.\n\n### 📝 Que esixe o artigo 17\n\nOs provedores de sistemas de IA de alto risco **establecerán** un SXC que garanta o cumprimento do Regulamento.\n\n*   Consígnase de maneira sistemática e ordenada en **documentación** con políticas, procedementos e instrucións.\n*   Inclúe, polo menos, os aspectos das letras a) a m) do apartado 1: estratexia de cumprimento, deseño, desenvolvemento, probas, especificacións técnicas, datos, riscos, vixilancia poscomercialización, incidentes graves, comunicación, documentación, recursos e rendición de contas.\n*   A guía non prescribe un formato concreto, e as medidas que propón para cumprir o artigo son **ilustrativas e non vinculantes**.\n\n### 🔄 Xestión das modificacións\n\nA estratexia de cumprimento do art. 17.1.a) inclúe os procedementos de avaliación da conformidade e de xestión das modificacións. A modo de orientación, a guía propón:\n\n*   Indicar no SXC o procedemento de avaliación da conformidade aplicable ao sistema.\n*   Manter un rexistro actualizado de versións de software e firmware (bibliotecas, compoñentes e elementos de terceiros) e un histórico completo de cambios.\n*   Contemplar no SXC os cambios predeterminados do ciclo de vida.\n*   Distinguir entre cambios substanciais, non substanciais e predefinidos: os substanciais poden requirir repetir toda ou parte da avaliación da conformidade.\n*   Someter cada cambio aos mesmos controis de calidade que o conxunto e conservar os rexistros de verificación e validación, para garantir que se manteñen a precisión, a solidez e a ciberseguridade definidas.",
+      "componentId": "QualityCycle"
+    },
+    {
+      "title": "Deseño, desenvolvemento e control de calidade do sistema de IA",
+      "content": "O SXC inclúe as técnicas, procedementos e actuacións sistemáticas do deseño e a súa verificación, do desenvolvemento e o seu aseguramento da calidade, e de exame, proba e validación (art. 17.1, letras b, c e d). Recoméndase que o deseño se base nos requisitos técnicos e funcionais e nas medidas de mitigación do plan de xestión de riscos.\n\nA modo de orientación, a guía propón articular o control de calidade arredor de **tres piares**:\n\n### 🔒 1. Ciberseguridade\n\nRecoméndase aplicar a seguridade desde o deseño.\n*   Implicar o delegado de protección de datos (DPD) desde o deseño.\n*   Establecer controis de seguridade sobre o inventario de activos e ameazas.\n*   Durante o desenvolvemento: análises SAST e DAST continuas, análise de vulnerabilidades coñecidas e probas como as dos equipos *red/blue team*.\n\n### 🎯 2. Precisión\n\nEstablecer durante o deseño as métricas pertinentes acordes coa finalidade prevista.\n*   Validar con probas automatizadas ou manuais o preprocesamento de datos e as métricas.\n*   Recoméndase evitar o sobreaprendizaxe (*overfitting*) e contrastar os resultados con modelos de contraste (*baseline models*).\n*   Nas probas, test de significación estatística e *benchmarks* actualizados.\n\n### 🏗️ 3. Solidez\n\nRecoméndase identificar no deseño características como fiabilidade, estabilidade, sensibilidade, relevancia e alcanzabilidade.\n\nO seu control de calidade é un **procedemento de dous pasos** durante todo o desenvolvemento:\n1.  **Verificación:** confirmar, con evidencias, que se cumpren os requisitos especificados no deseño.\n2.  **Validación:** confirmar os requisitos establecidos sobre a finalidade prevista e os criterios de solidez fixados no deseño.\n\nEstas accións poderían integrarse nos procesos de *ML-Ops* para manter a trazabilidade de versións de datos, modelos e probas."
+    },
+    {
+      "title": "Xestión de datos, riscos e vixilancia poscomercialización",
+      "content": "O artigo 17 esixe que o SXC inclúa os sistemas e procedementos de xestión de datos, o sistema de xestión de riscos, a vixilancia poscomercialización e a notificación de incidentes graves (letras f a i). A guía remite ás guías específicas de cada materia:\n\n### 📊 1. Xestión de datos (artigo 10)\n\nO SXC recolle a adquisición, recompilación, análise, etiquetaxe, almacenamento, filtrado, prospección, agregación e conservación dos datos.\n*   O provedor poderá documentar como detecta e corrixe lagoas, erros ou nesgos que poidan dar lugar a discriminacións prohibidas, con responsables, ferramentas, evidencias e criterios de revisión.\n*   Recoméndase aplicalo sen prexuízo do RXPD (minimización, limitación da finalidade e avaliacións de impacto cando proceda).\n\n### ⚠️ 2. Sistema de xestión de riscos (artigo 9)\n\n*   Proceso continuo e iterativo para identificar, analizar e avaliar os riscos para a saúde, a seguridade e os dereitos fundamentais.\n*   Establece medidas de mitigación técnicas e organizativas durante todo o ciclo de vida.\n\n### 👁️ 3. Vixilancia poscomercialización (artigo 72)\n\nO SXC inclúe o establecemento, aplicación e mantemento dun sistema de vixilancia poscomercialización que recompile datos sobre o funcionamento do sistema unha vez no mercado.\n\n> 🚨 **Notificación de incidentes graves (artigo 73)**\n> O SXC inclúe os procedementos de notificación de incidentes graves. A modo de exemplo, pode documentar a cadea de responsabilidade (incluído o DPD), o rexistro de incidentes e evidencias, e a cadea de resolución. O provedor é o principal suxeito obrigado ante as autoridades, e a notificación debe facerse nos prazos do Regulamento. O responsable do despregamento debe informar inmediatamente, en primeiro lugar, o provedor e, a continuación, o importador ou distribuidor e a autoridade de vixilancia do mercado pertinente."
+    },
+    {
+      "title": "Gobernanza, recursos, documentación e rendición de contas",
+      "content": "O SXC non só abrangue procesos técnicos, senón tamén a comunicación, a documentación, os recursos e a rendición de contas (art. 17.1, letras j a m).\n\n### 🏢 Xestión dos recursos (art. 17.1.l)\n\nA modo de exemplo non vinculante, a guía vincúlaa á ISO 9001, que non é o único estándar aplicable nin de cumprimento obrigatorio, e propón considerar:\n1.  **Persoas:** perfís necesarios para abordar todos os elementos do SXC.\n2.  **Infraestrutura:** recursos de software, hardware e tecnoloxía, incluída a necesaria para as probas.\n3.  **Ambiente para a operación dos procesos:** factores humanos, físicos, sociais ou psicolóxicos.\n4.  **Recursos de seguimento e medición:** para asegurar a validez e fiabilidade dos resultados.\n5.  **Coñecementos da organización:** o saber necesario para o cumprimento.\n\n### ⚖️ Rendición de contas (art. 17.1.m)\n\nO SXC define as responsabilidades do persoal directivo e doutra índole. Perfís que propón a guía como exemplo:\n*   **Perfil legal:** estratexia de cumprimento normativo.\n*   **CDO ou responsable do sistema de IA:** xestión de datos.\n*   **Membros do *red/blue team* ou do equipo de QA:** exame, proba e validación.\n*   **CRO ou responsable do sistema de IA:** xestión de riscos.\n\nA documentación apóiase nun **sistema de rexistro documental** (art. 17.1.k). Recoméndase que garanta a súa conservación e o acceso dos organismos notificados.\n\n### 🤝 Proporcionalidade e lexislación sectorial (art. 17.2 a 17.4)\n\n*   A aplicación do SXC é proporcional ao **tamaño do provedor**, en particular se é unha peme, incluídas as empresas emerxentes e as pequenas empresas de mediana capitalización, sen rebaixar o grao de rigor nin o nivel de protección. O considerando 146 prevé ademais un SXC simplificado para as microempresas.\n*   Os provedores suxeitos a obrigas de xestión da calidade polo Dereito sectorial poden incluír estes aspectos nos seus sistemas existentes (art. 17.3).\n*   Nas entidades financeiras, considérase cumprida a obriga se respectan as súas normas de gobernanza interna, agás no relativo ás letras g), h) e i) do apartado 1 (art. 17.4)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Que é un sistema de xestión da calidade (SXC) no contexto do Regulamento de IA?",
+      "back": "É un conxunto de políticas, procedementos e instrucións documentadas para garantir o cumprimento normativo e protexer a saúde, a seguridade e os dereitos fundamentais."
+    },
+    {
+      "front": "Que artigo do Regulamento europeo de IA regula o sistema de xestión da calidade?",
+      "back": "O artigo 17."
+    },
+    {
+      "front": "Como debe formalizarse o sistema de xestión da calidade?",
+      "back": "Deberá consignarse de maneira sistemática e ordenada en documentación escrita que inclúa políticas, procedementos e instrucións."
+    },
+    {
+      "front": "Que debe incluír a estratexia para o cumprimento normativo dentro do SXC?",
+      "back": "Debe incluír o cumprimento dos procedementos de avaliación da conformidade e da xestión das modificacións dos sistemas de IA."
+    },
+    {
+      "front": "Que tres dimensións técnicas propón a guía controlar durante o deseño e o desenvolvemento?",
+      "back": "A ciberseguridade, a precisión e a solidez."
+    },
+    {
+      "front": "Que operacións de xestión de datos debe recoller o SXC?",
+      "back": "Adquisición, recompilación, análise, etiquetaxe, almacenamento, filtrado, prospección, agregación, conservación e calquera outra operación cos datos previa á introdución no mercado (art. 17.1.f)."
+    },
+    {
+      "front": "A que obriga o SXC en relación coa vixilancia do sistema unha vez comercializado?",
+      "back": "A establecer, aplicar e manter un sistema de vixilancia poscomercialización de conformidade co artigo 72."
+    },
+    {
+      "front": "Que procedemento reactivo crítico debe estar definido no SXC ante fallos graves?",
+      "back": "Os procedementos asociados á notificación dun incidente grave conforme ao artigo 73. O responsable do despregamento informa inmediatamente o provedor e, despois, o importador ou distribuidor e a autoridade de vixilancia do mercado."
+    },
+    {
+      "front": "En que consiste a xestión dos recursos dentro do SXC?",
+      "back": "En determinar e proporcionar, a modo de exemplo segundo a ISO 9001, as persoas, a infraestrutura, o ambiente de operación, os recursos de seguimento e medición e os coñecementos necesarios. Inclúe a seguridade da subministración (art. 17.1.l)."
+    },
+    {
+      "front": "Que é o marco de rendición de contas do SXC?",
+      "back": "A definición das responsabilidades do persoal directivo e doutra índole en relación con todos os aspectos do art. 17.1 (letra m)."
+    },
+    {
+      "front": "Como se aplica o SXC a pemes, empresas emerxentes e pequenas empresas de mediana capitalización?",
+      "back": "De forma proporcional ao tamaño da organización (art. 17.2, modificado polo Ómnibus Dixital), respectando en todo caso o grao de rigor e o nivel de protección esixidos."
+    },
+    {
+      "front": "Que prevé o Regulamento para as entidades financeiras respecto ao SXC?",
+      "back": "Considérase cumprida a súa obriga se respectan as normas de gobernanza interna do Dereito da Unión en materia de servizos financeiros, agás no relativo á xestión de riscos, á vixilancia poscomercialización e á notificación de incidentes graves (art. 17.1, letras g, h e i)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que artigo do Regulamento de IA detalla as obrigas relativas ao sistema de xestión da calidade?",
+      "options": [
+        "Artigo 9",
+        "Artigo 10",
+        "Artigo 17",
+        "Artigo 72"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Segundo o Regulamento, como debe materializarse o sistema de xestión da calidade (SXC)?",
+      "options": [
+        "A través de auditorías verbais anuais",
+        "De maneira sistemática en documentación con políticas, procedementos e instrucións",
+        "Mediante un software de control financeiro exclusivo",
+        "Exclusivamente mediante a contratación dunha consultora externa"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo a versión 2.0 da guía, cando un responsable do despregamento detecta un incidente grave, a quen debe informar?",
+      "options": [
+        "Só ao provedor, cando o considere oportuno",
+        "Unicamente á Comisión Europea",
+        "Inmediatamente, en primeiro lugar ao provedor e, a continuación, ao importador ou distribuidor e á autoridade de vixilancia do mercado pertinente",
+        "Aos usuarios finais mediante un comunicado público"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "En que tres áreas propón a guía articular os controis técnicos durante o deseño e o desenvolvemento?",
+      "options": [
+        "Privacidade, rendibilidade e velocidade",
+        "Estética, usabilidade e accesibilidade",
+        "Custos, beneficios e tempos de entrega",
+        "Ciberseguridade, precisión e solidez"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que prácticas propón a guía para manter a trazabilidade do control de calidade durante o desenvolvemento do modelo?",
+      "options": [
+        "Prácticas de ML-Ops (Machine Learning Operations)",
+        "Externalización total do código fonte",
+        "Desenvolvemento sen control de versións para aforrar recursos",
+        "Eliminar a fase de probas se os datos son públicos"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "O SXC debe integrar un sistema para vixiar o funcionamento do sistema de IA unha vez introducido no mercado. Como se chama?",
+      "options": [
+        "Sistema de xestión de riscos",
+        "Sistema de vixilancia poscomercialización",
+        "Sistema de auditoría contable",
+        "Sistema de captación de leads"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que carácter teñen as medidas que propón a guía do sistema de xestión da calidade na súa versión 2.0?",
+      "options": [
+        "Son ilustrativas e non vinculantes; o SXC do artigo 17 si é obrigatorio",
+        "Son obrigatorias e substitúen o artigo 17",
+        "Só son obrigatorias para as grandes empresas",
+        "Equivalen a normas harmonizadas"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que debe definir o 'marco de rendición de contas' do SXC?",
+      "options": [
+        "O pagamento de impostos trimestrais da empresa",
+        "As responsabilidades do persoal directivo e doutra índole nos procesos de IA",
+        "As contas bancarias utilizadas para o desenvolvemento",
+        "O balance de perdas e ganancias do software"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que establece o art. 17.2 sobre o SXC das pemes, incluídas as empresas emerxentes e as pequenas empresas de mediana capitalización?",
+      "options": [
+        "Están totalmente exentas de cumprir o SXC",
+        "Deben implantar requisitos o dobre de estritos ca as grandes empresas",
+        "Deben cumprilo de forma proporcional ao seu tamaño sen rebaixar o nivel de protección",
+        "Só necesitan cumprir a fase de deseño, ignorando o resto"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Que prevé o art. 17.4 para as entidades financeiras suxeitas a requisitos de gobernanza interna do Dereito da Unión?",
+      "options": [
+        "Deben crear un SXC paralelo e illado exclusivamente para o Regulamento de IA",
+        "Teñen prohibido utilizar sistemas de IA de alto risco",
+        "Esíxeselles subcontratar a xestión da calidade ao Banco Central Europeo",
+        "Considérase cumprida a obriga se respectan as súas normas de gobernanza interna, agás as letras g), h) e i) do art. 17.1"
+      ],
+      "correctAnswer": 3
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/04-guia-del-sistema-de-gestion-de-la-calidad.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Sistema de xestión da calidade (SXC)",
+      "definition": "Conxunto documentado de políticas, procedementos e instrucións deseñado para garantir que unha organización e os seus sistemas de IA cumpren o Regulamento europeo, asegurando a saúde, a seguridade e os dereitos fundamentais."
+    },
+    {
+      "term": "Avaliación da conformidade",
+      "definition": "Procedemento mediante o cal se demostra e verifica que un sistema de IA cumpre os requisitos esenciais do Regulamento antes da súa comercialización."
+    },
+    {
+      "term": "Vixilancia poscomercialización",
+      "definition": "Sistema continuo implantado polo provedor para recadar e analizar datos sobre o rendemento e o uso do sistema de IA unha vez que xa está no mercado, co fin de detectar riscos ocultos."
+    },
+    {
+      "term": "ML-Ops (Machine Learning Operations)",
+      "definition": "Prácticas conxuntas de desenvolvemento e operacións para o despregamento e mantemento de modelos de aprendizaxe automática en produción de maneira fiable e eficiente."
+    },
+    {
+      "term": "Gobernanza de datos",
+      "definition": "Conxunto de políticas e procesos que aseguran que os datos utilizados para adestrar, validar e probar os sistemas de IA son pertinentes, representativos, precisos e libres de nesgos daniños."
+    },
+    {
+      "term": "Xestión de riscos",
+      "definition": "Proceso sistemático e iterativo para identificar, analizar, avaliar e mitigar os perigos que o sistema de IA poida representar para os usuarios ou o seu contorno."
+    },
+    {
+      "term": "Incidente grave",
+      "definition": "Calquera fallo ou anomalía nun sistema de IA que cause ou poida causar lesións, morte, danos graves á propiedade ou ao medio ambiente ou vulneracións de dereitos fundamentais."
+    },
+    {
+      "term": "Rendición de contas (Accountability)",
+      "definition": "Marco organizativo que asigna de forma clara e documentada as responsabilidades e obrigas de cada rol dentro do desenvolvemento e da operación da IA."
+    },
+    {
+      "term": "Proporcionalidade",
+      "definition": "Principio polo que a aplicación do SXC se adapta ao tamaño da organización do provedor, en particular se é unha peme, incluídas as empresas emerxentes e as pequenas empresas de mediana capitalización, sen rebaixar o grao de rigor nin o nivel de protección esixidos."
+    },
+    {
+      "term": "Sobreaprendizaxe (Overfitting)",
+      "definition": "Problema de modelado no que a IA se axusta de máis aos datos de adestramento e perde a capacidade de xeneralizar ou de manter a súa precisión con datos novos e reais."
+    }
+  ]
+}

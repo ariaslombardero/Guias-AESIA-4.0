@@ -1,0 +1,276 @@
+{
+  "id": "10",
+  "title": "Guía solidez",
+  "summary": "Desarrolla los requisitos de solidez técnica del artículo 15. Explica cómo procurar que el sistema sea resistente a errores, fallos o incoherencias en su entorno de operación. Propone, a título orientativo y no vinculante, medidas como la redundancia técnica, las copias de seguridad, los planes de respaldo y los mecanismos de seguridad ante fallos, la verificación y validación, y la monitorización de la degradación en sistemas que siguen aprendiendo. La versión 2.0 (17/07/2026) se ha adaptado al Ómnibus digital.",
+  "contentIndex": [
+    {
+      "title": "2.1 ¿Qué es la solidez para IA?",
+      "content": "La solidez en los sistemas de IA de alto riesgo es un requisito fundamental establecido en el Artículo 15. Este artículo exige que se diseñen y desarrollen para alcanzar un nivel adecuado de solidez y funcionen de manera uniforme durante todo su ciclo de vida. La solidez implica estar preparado para **minimizar y prevenir comportamientos perjudiciales**, detectando cuándo se sale del dominio establecido.\n\n### 🛡️ Cinco Propiedades Deseables\n\nLa Guía 10 detalla las propiedades que considera deseables:\n\n1.  **Fiabilidad:** Consistencia entre valores estimados inicialmente y estimaciones subsecuentes.\n2.  **Estabilidad:** Grado en que se permite que la salida del sistema cambie de forma controlada cuando sus entradas varían dentro de un dominio específico.\n3.  **Sensibilidad:** Grado en que se permite que la salida del sistema varíe cuando sus entradas experimentan cambios, dentro de ciertos límites de respuesta.\n4.  **Relevancia:** Magnitud del impacto que las distintas entradas tienen sobre las salidas del sistema.\n5.  **Alcanzabilidad:** Precisión multipaso de un sistema que interactúa con su entorno; evalúa si puede alcanzar un conjunto de estados definidos (objetivos a lograr o estados de fallo a evitar).\n\n### 🔍 Perspectivas de Solidez\n\nLa solidez puede evaluarse desde dos perspectivas, y la guía recomienda verificar ambas:\n\n*   **Solidez Local:** Verifica el comportamiento frente a *pequeñas perturbaciones intencionadas* (ej. ruido en una imagen o alteraciones de palabras) cerca de una entrada específica.\n*   **Solidez Global:** Ofrece garantías sobre el comportamiento en *todos los rangos* de entrada del dominio esperado.\n\n> ℹ️ **Versión 2.0 (17/07/2026):** la guía se ha actualizado conforme al Ómnibus digital y presenta sus medidas a título orientativo y no vinculante. Lo obligatorio sigue siendo el artículo 15 del Reglamento."
+    },
+    {
+      "title": "4.1 Evaluación de la solidez",
+      "content": "La evaluación no es un evento aislado, sino un proceso **continuo e iterativo** (concepción, diseño, implementación, verificación, prueba, puesta en marcha, vigilancia y retirada). En el diseño se pueden identificar las características reconocidas y diseñar experimentos frente a un conjunto deliberado de variables; por ejemplo, con aprendizaje por conjuntos (*ensemble learning*) para incrementar la solidez, incluida la resistencia a ataques adversarios.\n\n### ✔️ Verificación vs. Validación (V&V)\n\nUna distinción crítica abordada en la Guía 10:\n\n*   **Verificación:** Comprobar matemática o analíticamente que el sistema cumple estrictamente las especificaciones de diseño *sin ejecutarlo con datos reales*, para encontrar errores tempranos.\n*   **Validación:** Confirma, con evidencia objetiva, que se cumplen los requisitos de la finalidad prevista; incluye probar el sistema previamente verificado con conjuntos de *datos reales*.\n\n### ⚡ Rendimiento y Eficiencia Computacional\n\nPara medir la solidez efectivamente se seleccionan métricas como el Área Bajo la Curva (AUC) o matrices de confusión. \n\nEl rendimiento y la eficiencia computacional (FLOPS, latencia, RAM) son inseparables de la solidez. Se recomienda describir en la documentación las métricas de solidez asociadas al hardware y al rendimiento. Cuando existen restricciones de cómputo o memoria, la guía propone ejemplos orientativos como el aprendizaje máquina en el filo, la destilación o la compresión y poda de redes."
+    },
+    {
+      "title": "Resistencia a errores, redundancia y mecanismos de seguridad ante fallos",
+      "content": "El artículo 15.4 establece que los sistemas de IA de alto riesgo serán lo más resistentes posible en lo que respecta a los errores, fallos o incoherencias que pueden surgir en los propios sistemas o en su entorno, en particular por su interacción con personas físicas u otros sistemas.\n\n### 🚨 Mecanismos de seguridad ante fallos\n\nEl considerando (75) menciona, como ejemplo de solución técnica, mecanismos que permitan al sistema «interrumpir de forma segura su funcionamiento (planes de prevención contra fallos)». La guía recomienda que el sistema esté preparado para actuar ante una eventual degradación:\n\n*   Si detecta una alta incertidumbre o detecta que opera fuera de los parámetros garantizados.\n*   Puede contar con **mecanismos para interrumpir su funcionamiento de manera controlada** cuando la solidez no pueda garantizarse.\n*   Esto evita previsiones o decisiones erróneas que perjudiquen a usuarios finales.\n\n### 🔁 Redundancia Técnica y Respaldo\n\nEl proveedor podrá proporcionar **mecanismos de copia de datos automático** que permitan la redundancia de modelos, algoritmos, registros (*logs*), datos y ejecuciones del modelo, y herramientas para recuperarlos tras un fallo.\n\nSe recomienda que la redundancia y el plan de actuación sean **locales y globales**; idealmente, con un segundo dispositivo o mecanismo, como un alojamiento seguro en la nube, y con medidas de redundancia geográfica.\n\nSe recomienda que el responsable del despliegue disponga de personal con conocimiento, o lo forme, sobre los mecanismos de seguridad ante fallos definidos por el proveedor, y que conozca las medidas de redundancia proporcionadas.",
+      "componentId": "RobustnessShield"
+    },
+    {
+      "title": "4.4 Solidez para sistemas que continúan aprendiendo",
+      "content": "Los sistemas que continúan aprendiendo tras ser comercializados presentan el desafío de que su comportamiento y precisión pueden degradarse dinámicamente al incorporar nueva información. Se recomienda que proveedor y responsable del despliegue aseguren que el entrenamiento continuado no degrade el sistema, aplicando **medidas técnicas de mitigación**.\n\n### 🧠 Olvido Catastrófico (*Catastrophic Forgetting*)\n\nEs un fenómeno crítico donde el modelo pierde irreversiblemente la capacidad de realizar de forma correcta las tareas para las que fue entrenado inicialmente al absorber los nuevos datos. Para mitigarlo se pueden considerar, entre otras:\n\n*   Consolidación de Pesos Elásticos (EWC).\n*   Uso de arquitecturas *Piggyback*.\n*   Estrategias de *Experience Replay* y memoria (reentrenar reteniendo patrones pasados).\n\n### 📉 Desviaciones y desplazamiento del dominio\n\nEn producción se puede sufrir **desviación del modelo**, **desviación de los datos** y **desplazamiento del dominio**:\n\n*   Ocurren cuando las predicciones se alejan de los valores reales, cuando cambian los datos con el tiempo o cuando cambia el dominio de aplicación.\n*   Para mitigarlas se pueden usar técnicas de adaptación del dominio (*domain adaptation*) o transferencia de conocimiento.\n\n### 📇 Fomento del Control\n\nSe recomienda documentar la solidez y actualizar la documentación tras cada modificación relevante del modelo, reentrenamiento o cambio de contexto operativo. La **tarjeta del modelo** podrá afirmar las garantías mínimas esperadas, y la documentación puede incluir los rangos de los parámetros configurables y de los datos de entrada y salida."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué exige el Artículo 15.1 del Reglamento de IA en relación con la solidez?",
+      "back": "Exige que los sistemas de IA de alto riesgo mantengan un nivel adecuado y consistente de precisión, solidez y ciberseguridad durante todo su ciclo de vida."
+    },
+    {
+      "front": "¿Cuál es la diferencia entre Solidez Local y Solidez Global?",
+      "back": "La solidez local verifica el sistema frente a pequeñas perturbaciones cerca de una entrada específica. La solidez global garantiza el comportamiento seguro del modelo en todos los rangos de entrada del dominio esperado."
+    },
+    {
+      "front": "¿A qué se refiere la propiedad de 'Estabilidad' en el contexto de la solidez?",
+      "back": "Expresa el grado en que se permite que la salida del sistema cambie de forma controlada cuando sus entradas varían dentro de un dominio específico."
+    },
+    {
+      "front": "¿Qué son los mecanismos de 'seguridad ante fallos' en los sistemas de IA?",
+      "back": "Mecanismos que permiten al sistema interrumpir de forma controlada su funcionamiento, o actuar de forma segura, cuando su solidez no puede garantizarse (el considerando 75 habla de «planes de prevención contra fallos»). La versión 2.0 de la guía sustituye así el término «fallo seguro»."
+    },
+    {
+      "front": "¿Cuál es la diferencia principal entre Verificación y Validación (V&V)?",
+      "back": "La Verificación comprueba que el diseño cumple especificaciones sin usar datos reales. La Validación ejecuta el sistema con datos reales de prueba para demostrar que cumple su finalidad prevista."
+    },
+    {
+      "front": "¿Qué es el 'Olvido Catastrófico' en modelos de aprendizaje continuo?",
+      "back": "Es la degradación de un modelo de IA en la que pierde la capacidad de realizar tareas para las que fue entrenado inicialmente al aprender de información nueva."
+    },
+    {
+      "front": "¿Qué técnica algorítmica ayuda a mitigar el Olvido Catastrófico?",
+      "back": "Técnicas como Elastic Weight Consolidation (EWC), Piggyback y Experience Replay (repetición de experiencias pasadas)."
+    },
+    {
+      "front": "¿Qué se entiende por 'Deriva de Datos' (Data Drift)?",
+      "back": "Ocurre cuando la distribución estadística de los datos reales de entrada que recibe el modelo en producción cambia respecto a los datos con los que fue entrenado."
+    },
+    {
+      "front": "¿Qué es una Tarjeta de Modelo (Model Card)?",
+      "back": "Un documento que, según la guía, se recomienda mantener actualizado junto con la tarjeta de base de datos; en materia de solidez podrá afirmar las garantías mínimas esperadas y los compromisos entre requisitos que se hayan probado."
+    },
+    {
+      "front": "¿Qué implica la 'Adaptación de Dominio' (Domain Adaptation)?",
+      "back": "Es una técnica para mitigar la desviación de los datos y del concepto, ajustando un modelo entrenado en un dominio de origen para que funcione de manera sólida en un nuevo dominio de destino."
+    },
+    {
+      "front": "¿Qué cambia en la versión 2.0 de la Guía 10 respecto a la fuerza de sus medidas?",
+      "back": "Las medidas pasan a proponerse a título orientativo y no vinculante: casi todos los «deberá» se convierten en «se recomienda» o «podrá», y se suprime el párrafo que obligaba a demostrar y documentar los conflictos entre requisitos."
+    },
+    {
+      "front": "¿Qué propiedad de la solidez expresa la magnitud del impacto que las distintas entradas tienen sobre las salidas?",
+      "back": "La propiedad de 'Relevancia'."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "De acuerdo con el Artículo 15.4, ¿cómo puede lograrse la solidez técnica frente a fallos y errores del entorno?",
+      "options": [
+        "Aumentando indefinidamente el número de parámetros del modelo oculto.",
+        "Mediante la implementación de soluciones de redundancia técnica y planes de respaldo.",
+        "Reentrenando el sistema de inteligencia artificial cada 24 horas sin supervisión humana.",
+        "Delegando la responsabilidad legal de las pruebas únicamente en el usuario final."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué propiedad de la solidez evalúa si un sistema que interactúa con su entorno puede alcanzar un conjunto de estados definidos (objetivos o estados de fallo a evitar)?",
+      "options": [
+        "Alcanzabilidad",
+        "Sensibilidad",
+        "Estabilidad",
+        "Fiabilidad"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué ocurre en un sistema de aprendizaje continuo cuando experimenta 'Olvido catastrófico'?",
+      "options": [
+        "El modelo memoriza contraseñas de los usuarios y las filtra externamente.",
+        "El modelo procesa los datos más lentamente debido al consumo excesivo de memoria RAM.",
+        "El modelo pierde la capacidad de realizar tareas pasadas al ser entrenado con nueva información.",
+        "El modelo se niega a aprender nuevos datos para proteger su arquitectura interna."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Cuál es la principal diferencia entre la validación y la verificación en la evaluación de la solidez de un sistema IA?",
+      "options": [
+        "La validación siempre usa métodos formales matemáticos, mientras que la verificación requiere despliegue en la nube.",
+        "La verificación se hace con datos reales, mientras que la validación usa modelos pre-entrenados sin datos.",
+        "La verificación comprueba especificaciones sin datos reales; la validación confirma el funcionamiento con conjuntos de datos reales.",
+        "No existe ninguna diferencia; el Reglamento de IA utiliza ambos términos de forma intercambiable."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Qué técnica propone la guía para abordar situaciones en las que el sistema de IA presenta limitaciones de memoria en el dispositivo final (ej. Edge computing)?",
+      "options": [
+        "La destilación de modelos y las técnicas de poda de redes (pruning).",
+        "El aumento indiscriminado de la dimensionalidad de entrada.",
+        "El entrenamiento exclusivo mediante redes neuronales no supervisadas masivas.",
+        "El almacenamiento de los datos en servidores públicos sin anonimizar."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Cuál de las siguientes es una estrategia de mitigación recomendada contra el 'Data Drift' o desplazamiento de la distribución de los datos?",
+      "options": [
+        "Desactivar las alertas en tiempo real para evitar falsos positivos.",
+        "Uso de técnicas de adaptación del dominio (domain adaptation).",
+        "Obligar al usuario a insertar los datos exclusivamente en formato binario puro.",
+        "Eliminar los protocolos de redundancia del sistema central."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "En la versión 2.0 de la Guía 10, ¿qué término sustituye a «fallo seguro»?",
+      "options": [
+        "Fallo controlado",
+        "Apagado de emergencia",
+        "Redundancia ciega",
+        "Seguridad ante fallos"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué significa dotar a un sistema de mecanismos de 'seguridad ante fallos'?",
+      "options": [
+        "El sistema no tiene errores de código por lo que es inmune a ataques adversarios.",
+        "El sistema no necesita copias de seguridad de datos porque es redundante.",
+        "El sistema se reinicia solo borrando toda su memoria ante cualquier entrada nueva.",
+        "El sistema puede detectar que su solidez no está garantizada e interrumpir su funcionamiento de forma controlada o actuar de forma segura."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿A qué se refiere la propiedad de 'Sensibilidad' en el contexto de la medición de la solidez?",
+      "options": [
+        "A la resistencia del sistema ante cualquier tipo de cambio en las entradas.",
+        "Al grado en que se permite que la salida varíe cuando cambian las entradas, dentro de ciertos límites de respuesta.",
+        "A la capacidad del modelo para predecir exclusivamente las emociones humanas del usuario.",
+        "A la protección de los datos personales sensibles en la base de datos."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué técnica es un ejemplo de 'Experience Replay' utilizada para mantener la solidez en sistemas que continúan aprendiendo?",
+      "options": [
+        "Almacenar y reutilizar ejemplos representativos del pasado para reentrenar el modelo junto con los nuevos datos.",
+        "Grabar la pantalla del usuario para auditar visualmente los fallos del sistema.",
+        "Eliminar todos los pesos de la red neuronal y entrenarla desde cero semanalmente.",
+        "Exportar el modelo antiguo y mantenerlo guardado en un disco duro desconectado de internet."
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/10-guia-solidez.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Abstract interpretation",
+      "definition": "Es una técnica que simplifica el análisis de programas al crear representaciones abstractas que capturan propiedades esenciales. Ayuda a comprender y razonar sobre el comportamiento de los programas sin necesidad de ejecutarlos realmente, lo que facilita la detección de errores y la optimización en la inteligencia artificial."
+    },
+    {
+      "term": "Anderson-Darling (A2) test",
+      "definition": "La Prueba de Anderson-Darling es una prueba estadística utilizada para determinar si un conjunto de datos sigue una distribución específica. Se utiliza para evaluar si los datos se ajustan a una distribución teórica, como la distribución normal, exponencial o uniforme. La prueba se basa en la comparación de los valores observados con los valores esperados bajo la distribución teórica. Calcula una medida de ajuste llamada estadística de Anderson-Darling, que tiene en cuenta las diferencias entre los valores observados y esperados, dando más peso a las desviaciones en las colas de la distribución. La hipótesis nula de la prueba es que los datos siguen la distribución teórica, mientras que la hipótesis alternativa es que los datos no se ajustan a la distribución teórica. Si el valor de la estadística de Anderson-Darling es mayor que un valor crítico dado, se rechaza la hipótesis nula y se concluye que los datos no siguen la distribución teórica."
+    },
+    {
+      "term": "Aprendizaje privilegiado destilado",
+      "definition": "Es una técnica de aprendizaje automático que utiliza información adicional o conocimiento privilegiado disponible durante la etapa de entrenamiento para mejorar el rendimiento del modelo final. Se entrena un modelo secundario para aprender a predecir esta información privilegiada y se utiliza para enseñar al modelo base a aprovecharla y mejorar sus predicciones."
+    },
+    {
+      "term": "AUROC",
+      "definition": "El AUROC es una métrica que resume la calidad de la curva ROC y proporciona una medida cuantitativa del rendimiento del modelo. Cuanto mayor sea el valor del AUROC, mejor será el rendimiento del modelo."
+    },
+    {
+      "term": "Autoencoders variacionales",
+      "definition": "Son modelos de aprendizaje automático que generan representaciones latentes siguiendo una distribución específica. Estos modelos permiten reconstruir los datos originales y también generar nuevos datos similares a los originales. Son útiles en tareas de generación de datos y otras aplicaciones donde se requiere la captura de la incertidumbre asociada con la generación de datos."
+    },
+    {
+      "term": "Computational efficiency",
+      "definition": "La eficiencia computacional en el aprendizaje automático se refiere a la capacidad de los algoritmos y modelos de machine learning para realizar tareas de manera rápida y eficiente en términos de recursos computacionales, como el tiempo de ejecución y la capacidad de almacenamiento. En el contexto del aprendizaje automático, la eficiencia computacional es un aspecto importante debido a la creciente complejidad de los conjuntos de datos y los modelos. Se busca optimizar el uso de recursos computacionales para lograr un equilibrio entre el rendimiento del modelo y los recursos requeridos."
+    },
+    {
+      "term": "Coverage tests",
+      "definition": "Son técnicas utilizadas para evaluar qué parte del código fuente ha sido ejecutada durante las pruebas. Hay diferentes tipos de cobertura, como cobertura de línea, cobertura de rama, cobertura de condición y cobertura de camino, que se enfocan en diferentes aspectos del código. Las pruebas de cobertura son útiles para medir y mejorar la calidad del software, aunque no garantizan la ausencia de errores."
+    },
+    {
+      "term": "Data shift",
+      "definition": "Cambio en la distribución de los datos entre el conjunto de entrenamiento y el conjunto de prueba o entre diferentes momentos en el tiempo. Puede afectar negativamente el rendimiento del modelo y requiere enfoques específicos para abordar el problema y mitigar su impacto."
+    },
+    {
+      "term": "Dataset shift",
+      "definition": "Se produce cuando hay una discrepancia o cambio en la distribución de los datos entre conjuntos de datos relacionados. Puede tener un impacto negativo en el rendimiento del modelo y requiere técnicas específicas para mitigar su efecto y mejorar la generalización del modelo."
+    },
+    {
+      "term": "Destilación",
+      "definition": "Se refiere a transferir el conocimiento de un modelo maestro más grande y complejo a un modelo alumno más pequeño y simplificado. Se utiliza para entrenar al modelo alumno de manera más eficiente y efectiva, utilizando etiquetas suaves generadas por el modelo maestro en lugar de etiquetas categóricas. Esto permite que el modelo alumno capture el conocimiento y la estructura subyacente de los datos y generalice mejor."
+    },
+    {
+      "term": "Elastic Weight Consolidation (EWC)",
+      "definition": "Es un método utilizado en el aprendizaje automático para mitigar el olvido catastrófico de conocimientos previamente aprendidos al entrenar modelos en nuevas tareas. Protege selectivamente los pesos importantes para tareas anteriores mediante una función de penalización que evita cambios drásticos en esos pesos durante el entrenamiento en nuevas tareas. Esto permite que el modelo conserve y utilice eficientemente los conocimientos previos adquiridos."
+    },
+    {
+      "term": "Ensemble Learning",
+      "definition": "Es un enfoque en el aprendizaje automático que combina múltiples modelos de aprendizaje para mejorar la precisión y el rendimiento general. Al aprovechar la diversidad de los modelos y combinar sus predicciones individuales, se obtiene una predicción final más sólida y confiable. Este enfoque se basa en la premisa de que la combinación de modelos independientes puede superar las limitaciones individuales y mejorar la capacidad de generalización."
+    },
+    {
+      "term": "Experience Replay (replay buffer, prototype experience replay, rehearsal)",
+      "definition": "Experience Replay, también conocido como replay buffer, prototype experience replay o rehearsal, es una técnica utilizada en el entrenamiento de modelos de aprendizaje profundo, especialmente en algoritmos de aprendizaje por refuerzo. La idea central de Experience Replay es almacenar y reutilizar experiencias pasadas durante el entrenamiento en lugar de utilizar solo las experiencias más recientes. Esto se logra mediante el almacenamiento de transiciones de experiencia, que consisten en pares de estados y acciones tomadas en un entorno, en una memoria de almacenamiento llamada replay buffer. Durante el entrenamiento, en lugar de utilizar solo las transiciones más recientes, se muestrean aleatoriamente las transiciones almacenadas en el replay buffer. Esto permite al modelo de aprendizaje profundo volver a experimentar una variedad de situaciones pasadas, lo que ayuda a evitar la dependencia excesiva de las experiencias más recientes y a mejorar la eficiencia y la estabilidad del entrenamiento. El uso de Experience Replay ofrece varias ventajas. En primer lugar, ayuda a decorrelacionar las transiciones de experiencia, ya que las experiencias adyacentes en el tiempo pueden estar altamente correlacionadas. Esto evita que el modelo se entrene solo en situaciones similares y mejora su capacidad para generalizar a diferentes situaciones. Además, el replay buffer permite una exploración más efectiva, ya que las transiciones se muestrean aleatoriamente y se pueden evitar comportamientos subóptimos. Existen variaciones de Experience Replay, como Prototype Experience Replay, que se enfoca en almacenar y utilizar ejemplos representativos o prototipos para mejorar el rendimiento del modelo."
+    },
+    {
+      "term": "F1-Score",
+      "definition": "El F1 score es una medida estadística que combina la precisión y el recuerdo (recall) de un modelo de clasificación. Es útil cuando se tienen clases desequilibradas en los datos. Proporciona una única métrica que representa la precisión y el recuerdo de manera equilibrada, y su valor oscila entre 0 y 1, siendo 1 el mejor resultado posible. Un F1 score alto indica un equilibrio entre la precisión y el recuerdo del modelo en la clasificación de las clases."
+    },
+    {
+      "term": "Gradient Descent",
+      "definition": "Es un enfoque de entrenamiento de redes neuronales que utiliza pequeños ajustes graduales en los parámetros del modelo para lograr una convergencia más rápida y estable. Es una técnica eficiente y efectiva para optimizar modelos de aprendizaje automático."
+    },
+    {
+      "term": "K-fold cross validation",
+      "definition": "Es una técnica que divide los datos en k pliegues y realiza k iteraciones para evaluar y seleccionar modelos. Proporciona una estimación más precisa del rendimiento del modelo y ayuda a evitar problemas de sobreajuste o subajuste al utilizar todos los datos de manera más efectiva."
+    },
+    {
+      "term": "Matthews correlation coefficient",
+      "definition": "Es una métrica utilizada para evaluar el rendimiento de un modelo de clasificación binaria. Proporciona una medida del equilibrio entre los verdaderos positivos, los verdaderos negativos, los falsos positivos y los falsos negativos. Es una métrica útil cuando se trabaja con conjuntos de datos desequilibrados, donde las clases positivas y negativas tienen diferentes proporciones. A diferencia de la precisión o el recall, el MCC no se ve afectado por el desequilibrio de clases y proporciona una evaluación más equilibrada del rendimiento del modelo."
+    },
+    {
+      "term": "Model checking",
+      "definition": "Es una técnica de verificación formal utilizada en ciencias de la computación para analizar y verificar la corrección de sistemas concurrentes o sistemas de software. Consiste en verificar automáticamente si un modelo formal del sistema cumple con ciertas propiedades especificadas. Esta técnica es particularmente útil para sistemas críticos donde la correctitud y la verificación son de suma importancia, como en el diseño de circuitos electrónicos, protocolos de comunicación, sistemas embebidos y software de seguridad crítica. El model checking proporciona una forma rigurosa y automática de asegurar la corrección de los sistemas y detectar posibles problemas antes de su implementación o despliegue."
+    },
+    {
+      "term": "Model size efficiency",
+      "definition": "Se refiere a la capacidad de lograr un rendimiento óptimo o aceptable utilizando un modelo de tamaño reducido. En otras palabras, se trata de obtener resultados comparables o cercanos a los obtenidos con modelos más grandes, pero con menos parámetros o recursos computacionales."
+    },
+    {
+      "term": "ONNX",
+      "definition": "ONNX (Open Neural Network Exchange) es un formato de intercambio de modelos de aprendizaje automático de código abierto, que proporciona un formato estándar para describir la estructura del modelo y los parámetros asociados, lo que permite a los desarrolladores entrenar modelos en un marco y utilizarlos en otro sin tener que recrear el modelo desde cero. Fue desarrollado en colaboración por Microsoft y Facebook para facilitar la interoperabilidad entre diferentes marcos y herramientas de aprendizaje automático."
+    },
+    {
+      "term": "Out-of-distribution",
+      "definition": "La detección de datos fuera de distribución en redes neuronales profundas es un área de investigación que se enfoca en identificar y detectar datos que son significativamente diferentes de los datos de entrenamiento de un modelo. Esto es importante porque los datos fuera de distribución pueden llevar a predicciones incorrectas o poco confiables."
+    },
+    {
+      "term": "Safeguard based design",
+      "definition": "Enfoque de diseño que se centra en incorporar salvaguardias y mecanismos de seguridad desde el principio en los sistemas de IA, con el principal objetivo de garantizar que los sistemas de IA sean seguros, éticos y confiables, y minimizar los riesgos asociados con su implementación. Este diseño implica identificar posibles problemas, riesgos y vulnerabilidades inherentes a los sistemas y tomar medidas para mitigarlos. Esto puede incluir la implementación de controles de seguridad, medidas de privacidad, evaluaciones de riesgos y pruebas rigurosas. Además, se deben considerar aspectos éticos y legales al diseñar estos sistemas, como la equidad, la transparencia y la responsabilidad. El enfoque de safeguard-based design se basa en el principio de que es más efectivo y menos costoso abordar los problemas de seguridad y ética en las primeras etapas de desarrollo, en lugar de intentar solucionarlos una vez que el sistema esté implementado y en funcionamiento. Al integrar salvaguardias desde el diseño inicial, se busca prevenir posibles consecuencias no deseadas o dañinas y garantizar que los sistemas sean seguros y confiables para su uso en diferentes aplicaciones."
+    },
+    {
+      "term": "Técnicas de domain adaptation",
+      "definition": "La adaptación profunda del dominio nos permite transferir el conocimiento aprendido por un DNN en particular en una tarea de origen a una nueva tarea objetivo-relacionada. Se ha aplicado con éxito en tareas como la clasificación de imágenes o la transferencia de estilo. En cierto sentido, la adaptación profunda del dominio nos permite acercarnos al rendimiento a nivel humano en términos de la cantidad de datos de entrenamiento necesarios para una nueva tarea de visión artificial en particular. Por lo tanto, creo que el progreso en esta área será crucial para todo el campo de la visión artificial y espero que eventualmente nos lleve a una reutilización efectiva y simple del conocimiento a través de tareas visuales."
+    },
+    {
+      "term": "Zero-shot generalization",
+      "definition": "La generalización sin entrenamiento (zero-shot generalization) se refiere a la capacidad de un modelo de aprendizaje automático para aplicar su conocimiento previo y comprender tareas o dominios completamente nuevos sin haber sido entrenado específicamente en esos dominios. Permite que los modelos utilicen el conocimiento transferible adquirido en el entrenamiento para realizar tareas más allá de los ejemplos de entrenamiento específicos."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "12",
+  "title": "Guía de registros",
+  "summary": "Esta guía propone, a título ilustrativo y no vinculante, cómo cumplir el artículo 12 del Reglamento de IA sobre la capacidad de los sistemas de alto riesgo para generar registros (logs) automáticos, junto con la conservación exigida por los artículos 19 y 26.6. Explica cómo estos registros garantizan la trazabilidad del funcionamiento del sistema durante su ciclo de vida, permiten detectar situaciones de riesgo y facilitan la vigilancia poscomercialización y la supervisión humana. Para los sistemas de identificación biométrica remota (anexo III, punto 1, letra a) concreta los elementos mínimos: período de cada uso, base de datos de referencia, datos de entrada con correspondencia y personas que verifican los resultados. Proveedores y responsables del despliegue deben conservar los registros bajo su control al menos seis meses.",
+  "contentIndex": [
+    {
+      "title": "Introducción a la conservación de registros en sistemas de IA",
+      "content": "La gestión de registros (*logging*) es un pilar fundamental para garantizar la trazabilidad, la transparencia y la rendición de cuentas de los sistemas HRAIS. Un registro es un archivo que almacena información sobre el comportamiento y desempeño del sistema durante su entrenamiento o uso en producción (por ejemplo, datos de entrada, predicciones y errores o anomalías). El sistema de gestión de registros es el conjunto de procesos que se definen para **recopilar, almacenar, analizar y gestionar** estos registros.\n\n### 🛡️ Principios que conviene garantizar\n\n1.  **Confidencialidad:** proteger la privacidad y evitar la divulgación o el acceso no autorizado.\n2.  **Integridad:** registros precisos y completos, sin cambios no autorizados.\n3.  **Disponibilidad:** accesibles cuando se necesiten para analizar, auditar o revisar.\n4.  **Autenticidad:** generados de forma legítima por el sistema y no manipulados por usuarios no autorizados.\n5.  **Accesibilidad y trazabilidad:** revisables y acompañados de información sobre su fuente y origen.\n6.  **Responsabilidad:** a cargo del propietario del sistema de IA y tratados de forma adecuada y segura.\n7.  **Retención y eliminación:** conservados durante un período adecuado y eliminados de forma segura.\n\nAdemás de ayudar a cumplir el Reglamento, una adecuada gestión de registros aporta transparencia y rendición de cuentas, apoyo a la toma de decisiones, continuidad de negocio, protección y soporte en litigios y protección de la propiedad intelectual.\n\n> 📌 **Versión 2.0 (17 de julio de 2026):** la guía presenta sus medidas *a título ilustrativo y no vinculante* y ha sido actualizada conforme al Ómnibus digital que modifica el Reglamento de IA."
+    },
+    {
+      "title": "Marco regulatorio de los registros (artículos 12, 19 y 26.6)",
+      "content": "El marco normativo se asienta en los artículos 12 y 19 del Reglamento de Inteligencia Artificial y en el artículo 26.6 para los responsables del despliegue.\n\n### ⚖️ Artículo 12: obligación técnica\n\n*   Los sistemas de IA de alto riesgo permitirán técnicamente el **registro automático de acontecimientos** (archivos de registro) a lo largo de todo su ciclo de vida.\n*   Los registros deben permitir detectar situaciones que puedan suponer un riesgo (artículo 79.1) o una modificación sustancial, facilitar la vigilancia poscomercialización (artículo 72) y vigilar el funcionamiento por parte del responsable del despliegue (artículo 26.5).\n\n### 👁️ Sistemas de identificación biométrica remota (anexo III, punto 1, letra a)\n\nPara estos sistemas, y solo para ellos, el artículo 12.3 exige que las capacidades de registro incluyan como mínimo:\n*   El período de cada uso (fecha y hora de inicio y de finalización).\n*   La base de datos de referencia con la que se han cotejado los datos de entrada.\n*   Los datos de entrada con los que la búsqueda ha arrojado una correspondencia.\n*   La identificación de las personas físicas que verifican los resultados (artículo 14.5).\n\n> La versión 2.0 precisa en su tabla de correspondencia que estos mínimos se refieren al «Anexo III.1.a» y renombra su caso de uso como «sistema de IA de identificación biométrica remota en la asistencia al trabajo». Los demás ejemplos de contenido de un registro deben verse «como un ejemplo y no como una obligación».\n\n### 💾 Artículos 19 y 26.6: conservación\n\nEl artículo 19 obliga a los proveedores, y el artículo 26.6 a los responsables del despliegue, a conservar los archivos generados automáticamente que estén bajo su control durante un período adecuado a la finalidad prevista y de **al menos seis meses**, salvo que el Derecho de la Unión o nacional (en particular, el de protección de datos personales) disponga otra cosa. Las entidades financieras los mantienen como parte de la documentación exigida por la normativa de servicios financieros."
+    },
+    {
+      "title": "Evaluación, captura, almacenamiento y control de acceso",
+      "content": "El adecuado sistema de gestión de registros comienza en el diseño. La guía propone estas fases de forma orientativa.\n\n### 📝 Fase de evaluación y diseño\n\n*   Se analizan las situaciones de riesgo (guía de gestión de riesgos), la vigilancia poscomercialización y la supervisión humana para determinar qué registros conviene crear y capturar.\n*   Se recomienda a cada organización determinar sus propias necesidades de generación de registros y revisar este proceso de forma recurrente (por ejemplo, cuando cambia el contexto del sistema).\n\n### 📥 Captura y almacenamiento\n\nEl objetivo es guardar los registros protegiéndolos frente a accesos no autorizados, modificaciones indeseadas, pérdidas o destrucción. Se recomienda:\n*   Recabar la información según los criterios establecidos en la fase de diseño.\n*   Seleccionar medios de almacenamiento adecuados (por ejemplo, servidores redundantes en lugar de uno único).\n*   Implantar medidas de ciberseguridad y control de acceso (ver la guía de ciberseguridad), definir roles y responsabilidades y formar al personal.\n*   Considerar otras normas aplicables, como el RGPD, y revisar periódicamente los medios de almacenamiento y las medidas implantadas.\n\n### 🔒 Control de acceso\n\nConviene que los propios registros recojan quién ha accedido, con qué nivel de permiso, desde qué ubicación y en qué fecha y hora. Además, se recomienda diseñar el sistema para que los registros sean accesibles y utilizables mientras se conservan (por ejemplo, con copias en una ubicación alternativa) sin poner en riesgo su integridad.",
+      "componentId": "LogChain"
+    },
+    {
+      "title": "Retención, disposición, documentación y mejora continua",
+      "content": "La fase final comprende la retención y eliminación de los registros, su seguimiento y la documentación asociada.\n\n### ⏳ Retención y eliminación\n\n*   El Reglamento fija un período adecuado a la finalidad prevista y de **al menos seis meses**, salvo que el Derecho de la Unión o nacional disponga otra cosa.\n*   La guía aconseja considerar dos factores: las necesidades de conservación identificadas en la evaluación y los requisitos normativos aplicables (por ejemplo, el RGPD si los registros incluyen datos personales).\n*   La destrucción de los registros debe estar siempre autorizada y documentada, y los registros implicados en un proceso legal no pueden destruirse hasta que se autorice su eliminación.\n\n### 🔄 Seguimiento y mejora continua\n\nEs imprescindible establecer periodos de revisión y actualización del sistema de gestión de registros. La guía propone, a modo de ejemplo, estas fases: monitorización e identificación de posibles errores, análisis de los datos registrados, implementación de mejoras, evaluación de las mejoras y ciclo de mejora continua.\n\n### 👥 Responsabilidades\n\nSe deben establecer y documentar las responsabilidades y autorizaciones de todos los procesos de gestión de registros (diseño, captura, almacenamiento, control de acceso, retención y eliminación).\n\n### 📄 Documentación técnica\n\nLos puntos del Anexo IV relacionados de forma explícita con los registros son el **2(g)** (procedimientos de validación y prueba, incluidos los archivos de registro de las pruebas) y el **9** (sistema de evaluación del funcionamiento en la fase posterior a la comercialización). Como buena práctica, la guía sugiere documentar además el proceso de evaluación y diseño, la captura, los medios de almacenamiento, las medidas de seguridad y control de acceso, los roles y responsabilidades, los periodos de revisión y las necesidades de conservación y retención."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Registro (en un sistema de IA)",
+      "back": "Archivo que almacena información sobre el comportamiento y desempeño del sistema durante su entrenamiento o uso en producción."
+    },
+    {
+      "front": "Sistema de gestión de registros",
+      "back": "Conjunto de procesos definidos para recopilar, almacenar, analizar y gestionar los registros generados por un sistema de IA."
+    },
+    {
+      "front": "Artículo 12 del Reglamento de IA",
+      "back": "Establece que los sistemas de IA de alto riesgo deberán incorporar las capacidades técnicas necesarias para la generación automática de registros (logs)."
+    },
+    {
+      "front": "Artículo 19 del Reglamento de IA",
+      "back": "Obliga a los proveedores de sistemas de IA de alto riesgo a conservar, al menos seis meses, los archivos de registro generados automáticamente que estén bajo su control (el artículo 26.6 lo exige a los responsables del despliegue)."
+    },
+    {
+      "front": "Responsabilidad sobre la conservación de registros",
+      "back": "Recae tanto sobre el proveedor como sobre el responsable del despliegue del sistema de IA de alto riesgo, siempre que estén bajo su control."
+    },
+    {
+      "front": "Registros en sistemas de identificación biométrica remota",
+      "back": "En los sistemas del anexo III, punto 1, letra a), los registros incluirán como mínimo el período de cada uso, la base de datos de referencia cotejada, los datos de entrada que arrojen correspondencia y la identificación de las personas físicas verificadoras."
+    },
+    {
+      "front": "¿Qué carácter tienen, según la versión 2.0 de la guía 12, los ejemplos de contenido de un registro?",
+      "back": "Son orientativos: deben contemplarse «como un ejemplo y no como una obligación». Solo el artículo 12.3 fija mínimos, y únicamente para los sistemas del anexo III, punto 1, letra a)."
+    },
+    {
+      "front": "Captura, almacenamiento y control de acceso",
+      "back": "Proceso técnico y organizativo para guardar los registros asegurando su protección frente a accesos no autorizados, modificaciones, pérdidas o destrucción."
+    },
+    {
+      "front": "Retención mínima obligatoria de registros",
+      "back": "El período de conservación de registros automáticos será de al menos seis meses, sujeto a excepciones dictadas por leyes específicas o sectoriales."
+    },
+    {
+      "front": "Vigilancia poscomercialización y registros",
+      "back": "Los registros actúan como fuente principal de datos e indicadores para detectar funcionamientos anómalos o incidentes una vez que el sistema se encuentra en el mercado."
+    },
+    {
+      "front": "Principio de integridad en registros",
+      "back": "Los registros deberían ser precisos y completos, sin cambios no autorizados, para asegurar la fiabilidad de los datos registrados."
+    },
+    {
+      "front": "Registro de entidades financieras",
+      "back": "Mantendrán los archivos de registro como parte de la documentación conservada en virtud de las normativas de la Unión en materia de servicios financieros."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué es un registro en el contexto de un sistema de Inteligencia Artificial?",
+      "options": [
+        "Un contrato vinculante entre el proveedor y el responsable del despliegue.",
+        "Un archivo que almacena información sobre el comportamiento y desempeño del sistema.",
+        "Un código de ética de programación interno para el desarrollador.",
+        "Un glosario público de términos matemáticos de IA."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué artículo del Reglamento Europeo de IA estipula la obligación de disponer de capacidades técnicas para generar registros automáticamente?",
+      "options": [
+        "Artículo 9",
+        "Artículo 12",
+        "Artículo 15",
+        "Artículo 72"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según el Artículo 19, ¿cuál es el plazo mínimo de conservación para los archivos de registro generados por sistemas de IA de alto riesgo?",
+      "options": [
+        "Un mes.",
+        "Seis meses.",
+        "Tres años.",
+        "Diez años."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Quiénes tienen la responsabilidad de conservar los registros, siempre y cuando estén bajo su control?",
+      "options": [
+        "Únicamente las Autoridades de Vigilancia del Mercado.",
+        "Solo los proveedores de sistemas de IA.",
+        "Los proveedores y los responsables del despliegue de sistemas de alto riesgo.",
+        "Solo los usuarios finales que sufren las predicciones del sistema."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "En un sistema de identificación biométrica remota (anexo III, punto 1, letra a), el artículo 12.3 exige que los registros incluyan como mínimo:",
+      "options": [
+        "La base de datos de referencia y la identificación de las personas implicadas en la verificación.",
+        "El código fuente completo de la red neuronal empleada en el entrenamiento.",
+        "La firma digital del director de la empresa desarrolladora.",
+        "Un resumen del coste financiero de cada operación generada."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿A qué sistemas se aplican los contenidos mínimos de registro del artículo 12.3, según la tabla de correspondencia de la versión 2.0 de la guía?",
+      "options": [
+        "A todos los sistemas de IA de alto riesgo del anexo III.",
+        "A los modelos de IA de uso general.",
+        "Solo a los sistemas del anexo III, punto 1, letra a) (identificación biométrica remota).",
+        "A cualquier sistema que trate datos personales."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿En qué documento deben reflejarse los procedimientos de registro, las reglas de almacenamiento y su plan de evaluación?",
+      "options": [
+        "En la Documentación Técnica descrita en el Anexo IV del Reglamento.",
+        "En el Libro de Actas de la organización.",
+        "En los metadatos de las imágenes de entrenamiento.",
+        "En el folleto de publicidad comercial del sistema."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué paso es esencial durante la fase de 'Captura, almacenamiento y control de acceso' de registros?",
+      "options": [
+        "Eliminar todos los datos personales cada 24 horas por motivos de espacio.",
+        "Hacer los registros accesibles a todos los empleados de la organización para fomentar la transparencia.",
+        "Deshabilitar las copias de seguridad redundantes.",
+        "Garantizar la protección de los registros frente a modificaciones indeseadas o accesos no autorizados mediante ciberseguridad."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Las entidades financieras sujetas a normativas de servicios financieros, ¿cómo deben mantener los registros generados?",
+      "options": [
+        "Deben enviarlos obligatoriamente al Banco Central Europeo cada mes.",
+        "Como parte de la documentación conservada en virtud del Derecho de la Unión en materia de servicios financieros.",
+        "No están obligadas a mantenerlos gracias a su exención sectorial.",
+        "En un repositorio físico exclusivamente ubicado en territorio nacional."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué significa el concepto de 'Disposición' dentro de un sistema de gestión de registros?",
+      "options": [
+        "La forma en que se muestran los iconos en la interfaz gráfica del usuario.",
+        "La voluntad de los empleados para cumplir con las normativas legales de la IA.",
+        "Gama de procesos asociados con la retención, destrucción o transferencia de los registros.",
+        "La creación de una política de marketing basada en los datos almacenados."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/12-guia-de-registros.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Acceso al registro",
+      "definition": "Derecho, oportunidad, medios para encontrar, utilizar o recuperar información."
+    },
+    {
+      "term": "Agente",
+      "definition": "Individuo, grupo de trabajo u organización responsable o involucrado en los procesos de creación, captura y/o gestión de registros."
+    },
+    {
+      "term": "Sistema de clasificación de empresas",
+      "definition": "Herramienta para vincular registros al contexto de su creación."
+    },
+    {
+      "term": "Clasificación",
+      "definition": "Identificación sistemática y/o disposición de actividades y/o registros comerciales en categorías de acuerdo con convenciones, métodos y reglas de procedimiento lógicamente estructurados."
+    },
+    {
+      "term": "Conversión",
+      "definition": "Proceso de cambio de registros de un formato a otro."
+    },
+    {
+      "term": "Destrucción",
+      "definition": "Proceso de eliminación o eliminación de un registro, más allá de cualquier posible reconstrucción."
+    },
+    {
+      "term": "Disposición",
+      "definition": "Gama de procesos asociados con la implementación de la retención de registros, destrucción o decisiones de transferencia documentadas en autoridades de disposición u otros instrumentos."
+    },
+    {
+      "term": "Autoridad de disposición",
+      "definition": "Instrumento que define la disposición acciones autorizadas para registros especificados."
+    },
+    {
+      "term": "Evidencia",
+      "definition": "Documentación de una transacción."
+    },
+    {
+      "term": "Función",
+      "definition": "Grupo de actividades que cumplen con las principales responsabilidades para lograr los objetivos estratégicos de una entidad comercial."
+    },
+    {
+      "term": "Migración",
+      "definition": "Proceso de mover registros de una configuración de hardware o software a otra sin cambiar el formato."
+    },
+    {
+      "term": "Registro(s)",
+      "definition": "Información creada, recibida y mantenida como evidencia y como un activo por una organización o persona, en cumplimiento de obligaciones legales o en la transacción de negocios."
+    },
+    {
+      "term": "Gestión de registros",
+      "definition": "Campo de gestión responsable del control eficiente y sistemático de la creación, recepción, mantenimiento, uso y disposición de registros, incluidos los procesos de captura y mantenimiento evidencia de las actividades empresariales y la información sobre ellas y Transacciones en forma de registros."
+    },
+    {
+      "term": "Sistema de registros",
+      "definition": "Sistema de información que captura, gestiona y proporciona acceso a registros a lo largo del tiempo."
+    },
+    {
+      "term": "Transacción",
+      "definition": "Unidad más pequeña de un Proceso de trabajo consistente en un intercambio entre dos o más participantes o sistemas."
+    },
+    {
+      "term": "Proceso de trabajo",
+      "definition": "Una o más secuencias de acciones necesarias para producir un resultado que cumpla con las reglas de gobierno."
+    }
+  ]
+}

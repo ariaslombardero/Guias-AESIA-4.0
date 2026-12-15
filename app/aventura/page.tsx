@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { worlds } from "@/lib/aventuraData";
+import { getWorlds } from "@/lib/aventuraData";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Lock, Play, Star, Trophy, Medal, Award, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
-import { getStoredProgress, getStoredAchievements, ACHIEVEMENTS, type MissionProgress } from "@/lib/aventuraStorage";
+import { getStoredProgress, getStoredAchievements, syncAchievements, ACHIEVEMENTS, localizeAchievement, type MissionProgress } from "@/lib/aventuraStorage";
 
 export default function AventuraPage() {
+    const { language } = useLanguage();
+    const worlds = getWorlds(language);
     const [progress, setProgress] = useState<Record<string, MissionProgress>>({});
     const [unlockedAchievements, setUnlockedAchievements] = useState<string[]>([]);
 
     useEffect(() => {
         // Load initial data
+        syncAchievements();
         setProgress(getStoredProgress());
         setUnlockedAchievements(getStoredAchievements());
 
@@ -39,7 +45,7 @@ export default function AventuraPage() {
                             className="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4 mr-1" />
-                            Volver al inicio
+                            {pick(language, { es: "Volver al inicio", gl: "Volver ao inicio" })}
                         </Link>
                     </div>
                     <motion.div
@@ -48,7 +54,7 @@ export default function AventuraPage() {
                         className="inline-block mb-4"
                     >
                         <span className="px-4 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-sm font-medium uppercase tracking-wider backdrop-blur-md">
-                            Modo aventura
+                            {pick(language, { es: "Modo aventura", gl: "Modo aventura" })}
                         </span>
                     </motion.div>
                     <motion.h1
@@ -59,9 +65,9 @@ export default function AventuraPage() {
                         Sistemas AESIA
                     </motion.h1>
                     <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
-                        Selecciona un sistema planetario para iniciar su conquista regulatoria.
+                        {pick(language, { es: "Selecciona un sistema planetario para iniciar su conquista regulatoria.", gl: "Selecciona un sistema planetario para iniciar a súa conquista regulatoria." })}
                         <br />
-                        Completa misiones para desbloquear nuevos conocimientos.
+                        {pick(language, { es: "Completa misiones para desbloquear nuevos conocimientos.", gl: "Completa misións para desbloquear novos coñecementos." })}
                     </p>
 
                     {/* Achievements Bar */}
@@ -70,7 +76,7 @@ export default function AventuraPage() {
                             <Trophy className="w-6 h-6" /> Logros
                         </div>
                         <div className="flex flex-wrap gap-4 justify-center">
-                            {ACHIEVEMENTS.map((ach) => {
+                            {ACHIEVEMENTS.map((a) => localizeAchievement(a, language)).map((ach) => {
                                 const isUnlocked = unlockedAchievements.includes(ach.id);
                                 return (
                                     <div
@@ -90,7 +96,7 @@ export default function AventuraPage() {
                                             <div className="text-slate-600 dark:text-slate-400 leading-tight">{ach.description}</div>
                                             {!isUnlocked && (
                                                 <div className="text-red-500 dark:text-red-400 mt-2 font-mono text-[10px] uppercase flex items-center justify-center border-t border-slate-100 dark:border-slate-800 pt-1">
-                                                    <Lock className="w-3 h-3 mr-1" /> Bloqueado
+                                                    <Lock className="w-3 h-3 mr-1" /> {pick(language, { es: "Bloqueado", gl: "Bloqueado" })}
                                                 </div>
                                             )}
                                         </div>
@@ -124,6 +130,7 @@ export default function AventuraPage() {
 }
 
 function WorldCard({ world, index, progress }: { world: any, index: number, progress: MissionProgress }) {
+    const { language } = useLanguage();
     // Mock locked state for visuals - generally unlocked in this demo
     // Real logic would be: const isLocked = index > 0 && !progress[world-prev].isCompleted;
     const isLocked = false;
@@ -170,7 +177,7 @@ function WorldCard({ world, index, progress }: { world: any, index: number, prog
                                         ? "bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/30"
                                         : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:border-slate-700"
                                 )}>
-                                    {progress.isCompleted ? "Completado" : "En progreso"}
+                                    {progress.isCompleted ? pick(language, { es: "Completado", gl: "Completado" }) : pick(language, { es: "En progreso", gl: "En progreso" })}
                                 </span>
                             </div>
                         )}
@@ -196,7 +203,7 @@ function WorldCard({ world, index, progress }: { world: any, index: number, prog
                                 "text-xs font-bold transition-colors",
                                 progress.completedMissions > 0 ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400 dark:text-slate-600"
                             )}>
-                                {progress.completedMissions} / {totalMissions} Misiones
+                                {progress.completedMissions} / {totalMissions} {pick(language, { es: "misiones", gl: "misións" })}
                             </span>
                         </div>
 

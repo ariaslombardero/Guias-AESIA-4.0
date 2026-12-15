@@ -1,0 +1,224 @@
+{
+  "id": "03",
+  "title": "Guía de avaliación da conformidade",
+  "summary": "Esta guía orienta, sen carácter vinculante, sobre o proceso para demostrar que un sistema de IA de alto risco cumpre os requisitos do Regulamento (art. 43). Explica os procedementos baseados no control interno (anexo VI) e os que requiren a participación dun organismo notificado (anexo VII), segundo o tipo de sistema (biometría, anexo III, puntos 2 a 8, ou produtos do anexo I) e o uso de normas harmonizadas. A versión 2.0 incorpora os cambios do Ómnibus Dixital: avaliación do sistema de xestión da calidade nos produtos do anexo I, facilidades para as pequenas empresas de mediana capitalización e nova autoridade notificante. Detalla tamén a declaración UE de conformidade e o marcado CE.",
+  "contentIndex": [
+    {
+      "title": "1. Introdución á avaliación da conformidade",
+      "content": "O Regulamento europeo de intelixencia artificial (RIA) establece que a posta en servizo ou a utilización de sistemas de IA de alto risco debe supeditarse ao cumprimento de determinados requisitos obrigatorios. Esta guía orienta, sen carácter vinculante, sobre o proceso de avaliación da conformidade.\n\n### 🛡️ Que é a avaliación da conformidade?\n\nDestaca a **avaliación da conformidade**, definida como o proceso polo que se demostra se se cumpriron os requisitos establecidos no capítulo III, sección 2, do Regulamento en relación cun sistema de IA de alto risco (artigos 8 a 15). É responsabilidade do provedor, aínda que subcontrate o deseño ou a produción. Os requisitos perseguen:\n\n*   Que os sistemas de IA de alto risco dispoñibles na Unión non representen riscos inaceptables.\n*   A protección de intereses públicos importantes recoñecidos e protexidos polo Dereito da Unión.\n\n### 📦 Comercialización e novo marco lexislativo\n\nDentro do marco da lexislación de harmonización da Unión Europea, igual que ocorre cos produtos físicos regulados, o *Novo Marco Lexislativo* esixe que o provedor demostre que o sistema de IA cumpre os requisitos vixentes antes de colocar o marcado CE ou introducir o sistema no mercado.\n\nExisten **dúas formas principais** de levar a cabo esta avaliación, cuxa elección depende do tipo de sistema de IA e de se se aplicaron normas harmonizadas ou especificacións comúns:\n1.  **Control interno:** Realizado polo propio provedor (autoavaliación).\n2.  **Organismo notificado:** Avaliación do sistema de xestión da calidade e da documentación técnica coa intervención dun terceiro.\n\n### 🗺️ Que procedemento corresponde?\n\n*   **Anexo III, punto 1 (biometría):** con normas harmonizadas ou especificacións comúns, o provedor elixe entre control interno e organismo notificado; sen elas, ou se só as aplicou en parte, organismo notificado.\n*   **Anexo III, puntos 2 a 8:** control interno, sen organismo notificado.\n*   **Produtos do anexo I, sección A:** o procedemento da súa lexislación de harmonización, que integra os requisitos do Regulamento de IA.",
+      "componentId": "ConformityRoadmap"
+    },
+    {
+      "title": "2. Procedemento baseado no control interno (anexo VI)",
+      "content": "O procedemento de avaliación da conformidade baseado nun control interno (detallado no anexo VI do RIA) permítelle ao propio provedor realizar a avaliación do seu sistema de IA **sen a intervención dun terceiro notificado**.\n\nEste procedemento aplícase aos sistemas de alto risco do anexo III, puntos 2 a 8, e pode elixirse para os sistemas biométricos do anexo III, punto 1, cando o provedor aplicase normas harmonizadas ou especificacións comúns.\n\n### 📋 Actuacións do provedor\n\nO proceso de control interno estrutúrase en tres accións técnicas documentais:\n\n1.  **Verificación do sistema de xestión da calidade (SXC):** o provedor verifica que o SXC é conforme co artigo 17.\n2.  **Comprobación da documentación técnica:** examina a documentación técnica para avaliar a conformidade do sistema cos requisitos dos artigos 8 a 15. A modo de exemplo, a guía propón recompilar a documentación, comprobar que cobre eses requisitos, avaliar a conformidade (revisión documental, ensaios, probas) e documentar as medidas de avaliación.\n3.  **Verificación do deseño e do desenvolvemento:** comproba que o proceso de deseño e desenvolvemento e a vixilancia poscomercialización (artigo 72) son coherentes coa documentación técnica. Por exemplo, pode encomendar esta tarefa a persoal cualificado que coñeza o sistema.\n\nTodo o procedemento debe documentarse e estar á disposición da autoridade de vixilancia do mercado cando o requira.\n\n> 💡 **Facilidades para pemes, empresas emerxentes e pequenas empresas de mediana capitalización**\n> A Comisión Europea elaborará un **formulario simplificado** para que estas empresas poidan presentar a documentación técnica. Se o provedor opta por el, será suficiente para os efectos da avaliación da conformidade da documentación técnica."
+    },
+    {
+      "title": "3. Conformidade con participación dun organismo notificado (anexo VII)",
+      "content": "O procedemento do anexo VII require a intervención dun **organismo notificado**.\n\nÉ obrigatorio para os sistemas biométricos do anexo III, punto 1, cando o provedor non aplicase normas harmonizadas ou especificacións comúns, ou só as aplicase en parte. Se as aplicou, pode elixir entre o control interno e o organismo notificado. Como regra xeral, o provedor elixe o organismo notificado; se o sistema o van poñer en servizo autoridades policiais, de inmigración ou de asilo, actuará como tal a autoridade de vixilancia do mercado correspondente.\n\n### 🔎 Fases da avaliación externa\n\nO proceso comprende dúas fases avaliativas clave por parte do organismo notificado:\n\n1.  **Avaliación do sistema de xestión da calidade (SXC)**\n    *   O provedor presenta unha solicitude cos seus datos, a lista de sistemas de IA amparados e a documentación do SXC.\n    *   O organismo avalía o sistema e realiza **auditorías periódicas** para asegurarse de que o provedor mantén e aplica o SXC aprobado.\n2.  **Control da documentación técnica**\n    *   O organismo examina rigorosamente toda a documentación.\n    *   Para verificar a conformidade, pode esixir novas probas ou **pleno acceso aos conxuntos de datos** de adestramento, validación e proba a través de ferramentas como APIs a distancia.\n    *   Unha vez *esgotadas e demostradas insuficientes as demais vías razoables*, e logo de solicitude motivada, pode acceder ao modelo de adestramento e ao modelo adestrado, cos seus parámetros.\n\n### 📜 Certificado da Unión\n\nSe o sistema cumpre os requisitos do capítulo III, sección 2, o organismo notificado expedirá un **certificado da Unión de avaliación da documentación técnica**, que indicará o provedor, as conclusións do exame, as condicións de validez (se é o caso) e os datos para identificar o sistema. Se non os cumpre, denegará o certificado cunha decisión motivada.\n\n> 💡 **Pemes, empresas emerxentes e pequenas empresas de mediana capitalización**\n> Os organismos notificados terán en conta o tamaño do provedor e o seu sector para reducir cargas e custos. As taxas reduciranse proporcionalmente ao tamaño das pemes e empresas emerxentes e, cando proceda conforme á normativa aplicable, das pequenas empresas de mediana capitalización."
+    },
+    {
+      "title": "4. Instrumentos de conformidade: normas harmonizadas, especificacións, declaración UE e marcado CE",
+      "content": "O Regulamento dispón de varios instrumentos legais e técnicos que lles facilitan aos provedores certificar a avaliación da conformidade.\n\n### 📚 Presunción de conformidade\n\n*   **Normas harmonizadas (artigo 40):** Cando un sistema de IA se deseña cumprindo as normas harmonizadas publicadas no Diario Oficial da Unión Europea, o provedor benefíciase dunha *presunción de conformidade* cos requisitos obrigatorios.\n*   **Especificacións comúns (artigo 41):** En ausencia de normas harmonizadas, ou se son insuficientes, a Comisión Europea pode ditar estas especificacións; o seu cumprimento outorga igualmente a citada presunción de conformidade.\n\nA presunción de conformidade nunca exime de realizar a avaliación da conformidade. Actualmente non existen normas harmonizadas que cubran os requisitos do Regulamento de IA.\n\n### 📄 Declaración UE de conformidade\n\nUnha vez completada con éxito a avaliación da conformidade (control interno ou notificado), o provedor debe redactar a **declaración UE de conformidade (artigo 47)**.\n\n*   É un documento (escrito ou con sinatura electrónica) no que o provedor asume plena responsabilidade legal do cumprimento normativo do sistema.\n*   Conterá a información estipulada no anexo V.\n*   Debe manterse á disposición da autoridade nacional competente durante dez anos despois da introdución do sistema no mercado ou da súa posta en servizo.\n\n### ✅ Marcado CE\n\nO último paso é colocar o **marcado CE (artigo 48)**.\n\n*   Colócase de maneira visible, lexible e indeleble no sistema; se non é posible, na embalaxe ou nos documentos adxuntos.\n*   Nos sistemas que se proporcionan dixitalmente utilízase un marcado CE dixital, accesible desde a interface ou mediante un código lexible por máquina.\n*   Cando interveña un organismo notificado, irá seguido do seu número de identificación.\n*   É un indicador clave, pero non unha proba, de que o sistema cumpre os requisitos do capítulo III, sección 2, e a demais lexislación de harmonización que prevé a súa colocación."
+    },
+    {
+      "title": "5. Sistemas de IA en produtos do anexo I, sección A, e autoridades notificantes",
+      "content": "Cando un sistema de IA de alto risco é un produto ou un compoñente de seguridade regulado pola lexislación de harmonización do anexo I, sección A (xoguetes, ascensores, produtos sanitarios…), a avaliación segue o procedemento desa lexislación sectorial, que incorpora os requisitos do Regulamento de IA sen alterar a súa estrutura.\n\n### 🔄 Novidades do Ómnibus Dixital (art. 43.3)\n\n*   Ademais do exame da documentación técnica, avalíase o **sistema de xestión da calidade** do artigo 17 e aplícanse os puntos 3, 4.3, 4.4, 4.5, 4.6 (parágrafo quinto) e 5 do anexo VII.\n*   A clasificación como alto risco **non obriga** a recorrer a un terceiro só porque o produto inclúa un sistema de IA como compoñente de seguridade, se a lexislación sectorial non o esixe.\n*   Se a lexislación sectorial permite prescindir do terceiro por aplicar normas harmonizadas, esa opción só cabe se tamén se aplicaron normas harmonizadas ou especificacións comúns que cubran os requisitos do Regulamento de IA. Como hoxe non existen, esta vía aínda non é posible.\n*   Os organismos notificados conforme ao anexo I, sección A, solicitarán a súa designación conforme ao Regulamento de IA a máis tardar 18 meses a partir da data de aplicación do Ómnibus Dixital.\n*   Se o sistema está á vez no anexo I, sección A, e no anexo III, séguese o procedemento da lexislación do anexo I.\n\n### 🏛️ Autoridades notificantes en España\n\nO Proxecto de lei orgánica para o bo uso e a gobernanza da intelixencia artificial designa a **Dirección Xeral de Intelixencia Artificial**, integrada na Secretaría de Estado de Dixitalización e Intelixencia Artificial, como autoridade notificante do Regulamento de IA para os sistemas do anexo III, co apoio da Entidade Nacional de Acreditación (ENAC). Para os sistemas do anexo I mantéñense as autoridades notificantes da lexislación sectorial.\n\n### 🔁 Modificación substancial\n\nUn sistema xa avaliado debe someterse a unha nova avaliación da conformidade se sofre unha modificación substancial: un cambio non previsto polo provedor que poida afectar ao cumprimento (por exemplo, de sistema operativo ou de arquitectura de software) ou un cambio da finalidade prevista. Os cambios predeterminados que figuren na documentación técnica non se consideran modificacións substanciais."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Avaliación da conformidade",
+      "back": "Proceso polo que se demostra se se cumpriron os requisitos establecidos no capítulo III, sección 2, do Regulamento en relación cun sistema de IA de alto risco."
+    },
+    {
+      "front": "Control interno",
+      "back": "Procedemento de avaliación (anexo VI) no que o propio provedor verifica a conformidade do seu SXC, da documentación técnica e do deseño sen intervención de terceiros."
+    },
+    {
+      "front": "Organismo notificado",
+      "back": "Organismo de avaliación da conformidade, designado e notificado por unha autoridade notificante, que avalía o sistema de xestión da calidade e a documentación técnica no procedemento do anexo VII."
+    },
+    {
+      "front": "Normas harmonizadas",
+      "back": "Especificacións técnicas europeas cuxa aplicación voluntaria outorga a presunción de conformidade cos requisitos esenciais do Regulamento."
+    },
+    {
+      "front": "Especificacións comúns",
+      "back": "Requisitos técnicos elaborados pola Comisión Europea que proporcionan medios de cumprimento cando as normas harmonizadas non existen ou son insuficientes."
+    },
+    {
+      "front": "Marcado CE",
+      "back": "Marcado visible, lexible e indeleble (ou dixital, en sistemas que se proporcionan dixitalmente) co que o provedor indica que o sistema cumpre o capítulo III, sección 2. É un indicador clave, pero non unha proba, de conformidade."
+    },
+    {
+      "front": "Declaración UE de conformidade",
+      "back": "Documento, por escrito ou con sinatura electrónica, co que o provedor declara que o sistema de IA de alto risco cumpre os requisitos do Regulamento. Consérvase dez anos á disposición da autoridade nacional competente."
+    },
+    {
+      "front": "Modificación substancial",
+      "back": "Cambio non previsto polo provedor que pode afectar ao cumprimento do Regulamento, ou cambio da finalidade prevista. Esixe unha nova avaliación da conformidade; os cambios predeterminados que figuren na documentación técnica non o son."
+    },
+    {
+      "front": "Autoridade de vixilancia do mercado (AVM)",
+      "back": "Entidade nacional responsable de supervisar a conformidade dos sistemas de IA comercializados e o seu cumprimento do Regulamento."
+    },
+    {
+      "front": "Sistema de xestión da calidade (SXC)",
+      "back": "Conxunto documentado de políticas e procesos (art. 17) que o provedor debe implantar para garantir o cumprimento normativo continuo do sistema de IA."
+    },
+    {
+      "front": "Organismos notificados do anexo I, sección A, tras o Ómnibus",
+      "back": "Poden avaliar os requisitos do Regulamento de IA se a súa notificación sectorial acreditou os requisitos do art. 31, apartados 4, 5, 10 e 11, e solicitarán a súa designación conforme ao Regulamento de IA a máis tardar 18 meses a partir da data de aplicación do Ómnibus Dixital."
+    },
+    {
+      "front": "Certificado UE de avaliación",
+      "back": "Documento expedido por un organismo notificado que avala que a documentación técnica dun sistema de IA cumpre os requisitos do Regulamento."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que anexo do Regulamento de IA detalla o procedemento de avaliación da conformidade baseado nun control interno?",
+      "options": [
+        "Anexo IV",
+        "Anexo V",
+        "Anexo VI",
+        "Anexo VII"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Durante canto tempo debe o provedor manter a declaración UE de conformidade á disposición das autoridades tras introducir o sistema no mercado?",
+      "options": [
+        "5 anos",
+        "10 anos",
+        "15 anos",
+        "De forma indefinida"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo o anexo VII, que dous elementos fundamentais avalía o organismo notificado?",
+      "options": [
+        "O código fonte aberto e os algoritmos heurísticos",
+        "O sistema de xestión da calidade e a documentación técnica",
+        "Os nesgos nos datos e a alfabetización do usuario",
+        "A ciberseguridade perimetral e o modelo de negocio"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que beneficio normativo outorga a aplicación de normas harmonizadas publicadas no Diario Oficial da Unión Europea?",
+      "options": [
+        "Presunción de conformidade cos requisitos do Regulamento de IA",
+        "Exención total de realizar avaliacións da conformidade",
+        "Aprobación automática do marcado CE sen necesidade de documentación",
+        "Subvencións directas para as pemes desenvolvedoras"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Tras o Ómnibus Dixital, está obrigado o fabricante dun produto do anexo I, sección A, a recorrer a un organismo notificado só porque o produto inclúa un sistema de IA de alto risco como compoñente de seguridade?",
+      "options": [
+        "Si, sempre que haxa un sistema de IA de alto risco",
+        "Só se o fabricante é unha peme",
+        "Só se o sistema se usa fóra da Unión Europea",
+        "Non, agás que o esixa a lexislación de harmonización do anexo I, sección A"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Para que sistemas do anexo III é obrigatoria a intervención dun organismo notificado se o provedor non aplicou normas harmonizadas nin especificacións comúns?",
+      "options": [
+        "Sistemas de IA para videoxogos",
+        "Sistemas de identificación biométrica remota",
+        "Sistemas de filtrado de spam de correo electrónico",
+        "Sistemas de predición meteorolóxica"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "No procedemento de control interno, o provedor debe realizar tres verificacións principais. Cales son?",
+      "options": [
+        "Permisos de copyright, auditoría contable e revisión de hardware",
+        "Análise de competidores, enquisas de mercado e probas beta abertas",
+        "Marcado CE, etiquetaxe ecolóxica e rexistro de marca",
+        "Verificación do SXC, comprobación da documentación técnica e verificación do proceso de deseño/desenvolvemento"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Se un sistema de IA de alto risco sofre unha \"modificación substancial\", que esixe o Regulamento?",
+      "options": [
+        "Unicamente actualizar o manual de instrucións do usuario",
+        "Avisar os usuarios finais mediante un correo electrónico masivo",
+        "Someterse a un novo procedemento de avaliación da conformidade",
+        "Pagar unha taxa de renovación no rexistro da Unión Europea"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Que facilidade contempla o Regulamento para que as pemes, as empresas emerxentes e as pequenas empresas de mediana capitalización presenten a documentación técnica?",
+      "options": [
+        "Poden presentala de maneira simplificada mediante un formulario elaborado pola Comisión Europea",
+        "Están exentas de redactar calquera tipo de documentación técnica",
+        "O organismo notificado redacta a documentación de forma gratuíta",
+        "Teñen un prazo de graza de 5 anos tras a comercialización para entregala"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que órgano designa o Proxecto de lei orgánica para o bo uso e a gobernanza da IA como autoridade notificante para os sistemas do anexo III?",
+      "options": [
+        "A Dirección Xeral de Intelixencia Artificial, integrada na Secretaría de Estado de Dixitalización e Intelixencia Artificial",
+        "A Entidade Nacional de Acreditación (ENAC)",
+        "O Centro Nacional de Certificación de Produtos Sanitarios",
+        "A Comisión Europea"
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/03-guia-evaluacion-de-conformidad.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Avaliación da conformidade",
+      "definition": "Proceso polo que se demostra se un sistema de IA de alto risco cumpre os requisitos establecidos no capítulo III, sección 2, do Regulamento (artigos 8 a 15)."
+    },
+    {
+      "term": "Control interno",
+      "definition": "Procedemento de avaliación da conformidade previsto no anexo VI, no que o propio provedor verifica a idoneidade do seu SXC, da súa documentación técnica e do deseño do sistema."
+    },
+    {
+      "term": "Organismo notificado",
+      "definition": "Organismo de avaliación da conformidade, público ou privado, designado e notificado oficialmente por unha autoridade notificante para realizar os procedementos de avaliación da conformidade que esixen a intervención dun terceiro (anexo VII)."
+    },
+    {
+      "term": "Norma harmonizada",
+      "definition": "Especificación técnica adoptada por unha organización europea de normalización cuxa aplicación dota os sistemas de IA dunha presunción legal de conformidade cos requisitos do Regulamento."
+    },
+    {
+      "term": "Especificación común",
+      "definition": "Conxunto de directrices e solucións técnicas elaboradas pola Comisión Europea que os provedores poden aplicar para obter presunción de conformidade en ausencia de normas harmonizadas."
+    },
+    {
+      "term": "Declaración UE de conformidade",
+      "definition": "Documento oficial redactado e asinado polo provedor no que certifica baixo a súa estrita responsabilidade que o sistema de IA cumpre todas as esixencias legais do Regulamento europeo."
+    },
+    {
+      "term": "Marcado CE",
+      "definition": "Marcado co que un provedor indica que un sistema de IA é conforme cos requisitos do capítulo III, sección 2, e con outros actos da lexislación de harmonización da Unión que prevén a súa colocación (art. 3.24). É un indicador clave, pero non unha proba, de conformidade."
+    },
+    {
+      "term": "Modificación substancial",
+      "definition": "Cambio non previsto polo provedor que pode afectar ao cumprimento do Regulamento por parte dun sistema de IA de alto risco, ou cambio da súa finalidade prevista; obriga a unha nova avaliación da conformidade."
+    },
+    {
+      "term": "Sistema de xestión da calidade (SXC)",
+      "definition": "Conxunto estruturado de políticas, procesos e instrucións esixido polo artigo 17 para asegurar sistematicamente a calidade, a xestión de riscos e o cumprimento normativo en todo o ciclo de vida da IA."
+    },
+    {
+      "term": "Documentación técnica",
+      "definition": "Conxunto de información técnica, descrita no anexo IV, que o provedor debe elaborar e manter para evidenciar como o seu sistema de IA cumpre os requisitos de seguridade e transparencia do Regulamento."
+    }
+  ]
+}

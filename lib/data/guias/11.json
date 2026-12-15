@@ -1,0 +1,244 @@
+{
+  "id": "11",
+  "title": "Guía ciberseguridad",
+  "summary": "Guía orientativa y no vinculante (versión 2.0, de 17 de julio de 2026, adaptada al Ómnibus digital) para abordar los requisitos de ciberseguridad del artículo 15, protegiendo al sistema de IA contra ataques específicos (adversarios). Detalla vulnerabilidades como el envenenamiento de datos (data poisoning), la evasión del modelo o la extracción y el robo del modelo. Recomienda medidas como el control de accesos, auditorías de seguridad, pruebas de equipo rojo y la integración de la seguridad de la IA dentro de la estrategia general de ciberseguridad de la organización. Recuerda además que el Reglamento de Ciberresiliencia será aplicable a los productos con elementos digitales clasificados como sistema de IA de alto riesgo cuando entre en aplicación, el 11 de diciembre de 2027.",
+  "contentIndex": [
+    {
+      "title": "Introducción a la ciberseguridad en sistemas de IA",
+      "content": "La Guía 11 está destinada a desarrollar el cumplimiento de las medidas de ciberseguridad para los sistemas de IA de alto riesgo, de manera que se integren en un **esquema de ciberseguridad más amplio**. La obligación procede del artículo 15 del Reglamento; las medidas de la guía (versión 2.0, actualizada conforme al Ómnibus digital) se ofrecen a título orientativo y no vinculante.\n\n### 🛡️ Superficie de ataque expandida\n\nA diferencia de la ciberseguridad tradicional en tecnologías de la información (IT), la IA presenta vulnerabilidades propias. A modo orientativo, las principales amenazas incluyen:\n\n*   **Envenenamiento de datos y de modelos** (*data poisoning*).\n*   **Ataques adversarios** que buscan engañar al modelo durante la inferencia (evasión).\n*   Explotación de defectos del propio modelo y de su integración.\n*   Ataques a la privacidad y confidencialidad (extracción o inversión de modelos).\n\n### 🔗 Reglamento de Ciberresiliencia\n\nDe forma complementaria, el Reglamento de Ciberresiliencia será aplicable a los productos con elementos digitales clasificados como sistema de IA de alto riesgo. Sus requisitos tendrán que tenerse en cuenta cuando entre en aplicación, el 11 de diciembre de 2027.\n\n### 🧭 Enfoque recomendado\n\nLa guía recomienda partir de los riesgos iniciales de ciberseguridad detectados en el análisis de riesgos y, después, identificar activos y actores del ciclo de vida, asociarlos, identificar sus vulnerabilidades, definir controles de seguridad y revisar periódicamente su efectividad."
+    },
+    {
+      "title": "Requisitos del reglamento de inteligencia artificial (artículo 15)",
+      "content": "El marco normativo que regula la ciberseguridad de la IA de alto riesgo se articula en el Artículo 15 del RIA.\n\n### 📜 Disposiciones del artículo 15\n\n*   **Apartado 1:** Los sistemas se diseñarán y desarrollarán de modo que alcancen un *nivel adecuado de precisión, solidez y ciberseguridad* y funcionen de manera uniforme en esos sentidos durante todo su ciclo de vida.\n*   **Apartado 5:** Los sistemas serán **resistentes a los intentos de terceros no autorizados** de alterar su uso, sus resultados de salida o su funcionamiento aprovechando las vulnerabilidades del sistema. Las soluciones técnicas serán adecuadas a las circunstancias y los riesgos pertinentes.\n\n### 🔒 Medidas de prevención y combate\n\nEntre las soluciones técnicas figurarán, según corresponda, medidas para prevenir, detectar, combatir, resolver y controlar:\n*   Envenenamiento de datos y envenenamiento de modelos.\n*   Información de entrada diseñada para que el modelo cometa un error (ejemplos adversarios o evasión de modelos).\n*   Ataques a la confidencialidad.\n*   Defectos en el modelo.\n\nLa guía relaciona cada requisito con un apartado: nivel de ciberseguridad y consistencia (4.1), sistemas resistentes a alteraciones de uso (4.2), manipulación del conjunto de datos (4.3), ataques adversarios (4.4) y defectos del sistema (4.5)."
+    },
+    {
+      "title": "Gestión de vulnerabilidades y controles en los datos (envenenamiento)",
+      "content": "El envenenamiento de datos (*data poisoning*) busca manipular el comportamiento del sistema alterando los conjuntos de entrenamiento, validación o prueba. Se origina principalmente en la fase de diseño y entrenamiento, donde el riesgo de introducción de un ataque por envenenamiento es muy elevado y el impacto muy alto.\n\n### ☢️ Mitigación del envenenamiento\n\nLa guía recomienda que el proveedor identifique las vulnerabilidades de sus conjuntos de datos y propone, a modo orientativo y no vinculante, controles como:\n\n*   **Control de versiones de las fuentes de datos:** mantener una traza de los cambios en los datos y de los actores que los han realizado.\n*   **Saneado de datos:** detectar y eliminar *outliers* con Z-score, Local Outlier Factor o Isolation Forest, previo diagnóstico para no eliminar datos válidos.\n*   **Detección de envenenamiento:** técnica STRIP, que perturba los datos de forma controlada para identificar posibles envenenamientos.\n*   **Modelos más resilientes:** técnicas de bagging, boosting o el algoritmo TRIM durante el entrenamiento.\n*   **Protección de los datos:** cifrado en tránsito y en reposo, herramientas DLP y políticas de acceso adecuadas.\n\nSi el responsable del despliegue realiza un entrenamiento final o continuo, podrían aplicársele todas estas medidas y asumir responsabilidades similares a las del proveedor."
+    },
+    {
+      "title": "Protección frente a ataques adversarios y defectos del modelo",
+      "content": "Durante la producción, los sistemas están muy expuestos a ataques adversarios de extracción, inversión y evasión.\n\n### 🎭 Evasión y defensa\n\nLos ataques de evasión manipulan la información de entrada para **engañar al modelo** y que su predicción sea errónea. Entre los controles que propone la guía:\n\n*   Detección de datos fuera de dominio (OoD) y control de las entradas.\n*   **Entrenamiento con ejemplos adversarios** conocidos, para que el sistema se entrene con ejemplos construidos para tal fin.\n*   **Framework HCNN** (*Highly Confident Near Neighbor*): valida si la clasificación de una muestra es coherente con sus vecinos más cercanos, filtrando las que generan una confianza artificialmente alta pero errónea.\n*   **Attribution-driven Causal Analysis:** análisis de causalidad basado en atribuciones que permite explicar decisiones individuales.\n\n### 🕵️‍♂️ Extracción e inversión\n\nBuscan deducir información de los datos de entrenamiento o inferir una réplica del modelo a partir de sus respuestas. Sus mitigaciones incluyen:\n\n*   Límite de consultas por origen (IP, usuario, dispositivo), con alarmas y bloqueo de orígenes.\n*   Privacidad diferencial (*differential privacy*).\n*   Control de la información que devuelve el sistema (por ejemplo, redondeos o ruido estadístico en la salida).\n\n### 🐛 Defectos del modelo y de su integración\n\nLos modelos se encuentran dentro de frameworks (marcos de trabajo) que pueden estar desactualizados o comprometidos. La guía recomienda mantenerlos actualizados, monitorizar las vulnerabilidades publicadas (CVE, CWE) con herramientas como OWASP Dependency-check y realizar análisis periódicos SAST (estático) y DAST (dinámico).",
+      "componentId": "CyberDefense"
+    },
+    {
+      "title": "Gobernanza, políticas de acceso y formación en ciberseguridad",
+      "content": "La primera línea de defensa se basa en **controlar adecuadamente el acceso** a todos los activos del sistema de IA.\n\n### 🔑 Control de accesos y privilegios\n\n*   Se recomienda sustentar las políticas de acceso sobre el control de acceso basado en roles (RBAC).\n*   El enfoque debe ser de **mínimos privilegios**, con autenticación robusta y revocación inmediata de permisos; los accesos del personal no deberían ser anónimos ni carecer de control.\n\n### 📚 Capacitación y formación continua\n\nLa guía recomienda que proveedores y responsables del despliegue cuenten con planes de formación en ciberseguridad para IA, periódicos y actualizados, que cubran el envenenamiento, los ataques adversarios y la explotación de defectos del modelo.\n\n### 📝 Documentación\n\nEl Anexo IV del Reglamento exige documentar las medidas de ciberseguridad aplicadas y detallar en las instrucciones de uso los principales riesgos y controles. A modo orientativo, la guía propone documentar el plan de ciberseguridad para IA, los activos y actores, las vulnerabilidades y controles identificados y los parámetros para medir y monitorizar la ciberseguridad."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué es el envenenamiento de datos (Data Poisoning) en IA?",
+      "back": "Es una amenaza que busca manipular la integridad del sistema de IA alterando o introduciendo datos maliciosos durante la fase de entrenamiento, lo que provoca que el modelo aprenda comportamientos incorrectos o sesgados."
+    },
+    {
+      "front": "¿Qué es un ataque de evasión en modelos de IA?",
+      "back": "Es un ataque que se produce durante la fase de inferencia, con el sistema de IA en producción: sin acceso a los datos de entrenamiento, el atacante manipula la información de entrada que envía por la interfaz para que una predicción del modelo sea errónea."
+    },
+    {
+      "front": "¿En qué consiste un ataque de inversión de modelo (Model Inversion)?",
+      "back": "Es un ataque donde un adversario utiliza la información de salida del modelo para inferir o reconstruir los datos sensibles que fueron utilizados originalmente para entrenar el sistema."
+    },
+    {
+      "front": "¿Qué exige explícitamente el Artículo 15.5 del Reglamento de IA en materia de ciberseguridad?",
+      "back": "Que los sistemas de IA de alto riesgo sean resistentes a los intentos de terceros no autorizados de alterar su uso, sus resultados o su funcionamiento, e incluyan, según corresponda, medidas para prevenir, detectar, combatir, resolver y controlar el envenenamiento de datos o de modelos, los ejemplos adversarios (evasión), los ataques a la confidencialidad y los defectos en el modelo."
+    },
+    {
+      "front": "¿Qué es el principio de mínimo privilegio (Least Privilege) en las políticas de acceso?",
+      "back": "Es una política de seguridad que dicta que a los usuarios (ej. científicos de datos, administradores) solo se les deben otorgar los permisos estrictamente necesarios y durante el tiempo indispensable para realizar su tarea."
+    },
+    {
+      "front": "¿Qué significan las siglas SAST y DAST en el contexto del desarrollo seguro de IA?",
+      "back": "SAST significa Static Application Security Testing (análisis de código sin ejecutarlo) y DAST significa Dynamic Application Security Testing (análisis del sistema en ejecución); ambos se usan para detectar vulnerabilidades."
+    },
+    {
+      "front": "¿Qué es la técnica de destilación defensiva (Defensive Distillation)?",
+      "back": "Es una técnica de entrenamiento adversarial en la que un primer modelo, entrenado con etiquetas «duras», proporciona etiquetas «blandas» con las que se entrena un segundo modelo «destilado», más robusto y capaz de detectar más fácilmente los intentos de suplantación."
+    },
+    {
+      "front": "¿Cuál es el objetivo principal de los ataques de extracción de modelos?",
+      "back": "Su objetivo es 'clonar' o replicar la funcionalidad y arquitectura de un modelo de IA de caja negra interrogándolo masivamente y analizando sus respuestas."
+    },
+    {
+      "front": "¿Qué cambió en la versión 2.0 de la Guía 11 (17 de julio de 2026)?",
+      "back": "Se adaptó a los cambios introducidos por el Ómnibus digital: sus medidas pasan a presentarse a título orientativo y no vinculante (lo que antes «debía» hacerse ahora «se recomienda»), se destaca el papel del análisis de riesgos, se menciona el Reglamento de Ciberresiliencia y se añade la referencia de ENISA «Multilayer Framework for Good Cybersecurity Practices for AI». El artículo 15 sigue siendo obligatorio."
+    },
+    {
+      "front": "¿A qué fases del ciclo de vida de la IA aplica la ciberseguridad según la Guía 11?",
+      "back": "Aplica de manera uniforme a todo el ciclo de vida: concepción, diseño, implementación, verificación y prueba, puesta en marcha, vigilancia poscomercialización y retirada."
+    },
+    {
+      "front": "¿Qué es la privacidad diferencial (Differential Privacy) en la IA?",
+      "back": "Es una técnica matemática que añade ruido controlado a los datos o al modelo para minimizar el riesgo de ataques de inferencia de pertenencia y proteger la privacidad de los individuos del conjunto de entrenamiento."
+    },
+    {
+      "front": "¿Qué riesgo crítico de ciberseguridad supone utilizar un framework de IA obsoleto?",
+      "back": "El riesgo de compromiso del framework: si el marco de trabajo en el que se encuentra el modelo está desactualizado o comprometido, puede contener vulnerabilidades publicadas (registradas en CVE o CWE) que un atacante puede explotar. Por eso la guía recomienda mantenerlo actualizado y monitorizar sus dependencias."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué artículo del Reglamento de Inteligencia Artificial aborda específicamente los requisitos de precisión, solidez y ciberseguridad?",
+      "options": [
+        "Artículo 9",
+        "Artículo 11",
+        "Artículo 15",
+        "Artículo 72"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Cómo se denomina el ataque que busca manipular el conjunto de datos de entrenamiento para que la IA aprenda reglas incorrectas?",
+      "options": [
+        "Envenenamiento de datos (Data Poisoning)",
+        "Ataque de extracción",
+        "Ataque de canal lateral",
+        "Evasión de modelo"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué tipo de ataque se caracteriza por introducir perturbaciones diseñadas en los datos de entrada durante la fase de inferencia para engañar al modelo?",
+      "options": [
+        "Ataques de inversión",
+        "Ataques de evasión (ejemplos adversarios)",
+        "Inferencia de pertenencia",
+        "Jailbreak"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Cuál es un control técnico recomendado para mitigar los ataques de inversión o extracción de modelos a través de una API?",
+      "options": [
+        "Aumentar el detalle de los mensajes de error mostrados al usuario.",
+        "Publicar los pesos del modelo en repositorios abiertos.",
+        "Limitar el número de consultas o peticiones permitidas por minuto (Rate Limiting).",
+        "Desactivar el cifrado de datos en reposo."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Qué técnica de seguridad analiza el código fuente del sistema de IA en busca de vulnerabilidades sin llegar a ejecutar el programa?",
+      "options": [
+        "DAST (Dynamic Application Security Testing)",
+        "DVC (Data Version Control)",
+        "SAST (Static Application Security Testing)",
+        "RBAC (Role-Based Access Control)"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Qué modelo de control de acceso recomienda la guía para el entorno de desarrollo y operación de la IA?",
+      "options": [
+        "Acceso anónimo universal",
+        "RBAC (Control de Acceso Basado en Roles) con principio de mínimo privilegio",
+        "Concesión de privilegios de administrador a todos los científicos de datos",
+        "Mecanismos basados exclusivamente en contraseñas compartidas"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según la versión 2.0 de la Guía 11, ¿cuándo entra en aplicación el Reglamento de Ciberresiliencia, aplicable a los productos con elementos digitales clasificados como sistema de IA de alto riesgo?",
+      "options": [
+        "El 10 de diciembre de 2025",
+        "El 17 de julio de 2026",
+        "No les resulta aplicable",
+        "El 11 de diciembre de 2027"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué ataque busca averiguar si el dato de un individuo concreto fue utilizado dentro del conjunto de datos de entrenamiento del modelo?",
+      "options": [
+        "Ataque de inferencia de pertenencia (Membership Inference)",
+        "Envenenamiento de modelos",
+        "Ataque de fuerza bruta",
+        "Ataque de denegación de servicio (DDoS)"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué medida es efectiva para prevenir ataques basados en defectos intrínsecos de componentes de software de terceros?",
+      "options": [
+        "Ignorar las actualizaciones para mantener la estabilidad del código.",
+        "Uso de herramientas como 'Dependency-check' para monitorizar componentes obsoletos y vulnerables.",
+        "Desactivar el registro de logs del sistema.",
+        "Permitir la descarga de librerías desde fuentes no verificadas."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿A quién corresponde principalmente la responsabilidad de generar y conservar la documentación técnica del sistema de IA, incluida la relativa a la ciberseguridad?",
+      "options": [
+        "Al usuario final",
+        "A la autoridad de vigilancia del mercado",
+        "Al responsable del despliegue exclusivamente",
+        "Al proveedor del sistema de IA"
+      ],
+      "correctAnswer": 3
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/11-guia-ciberseguridad.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Ataque adversario",
+      "definition": "Los ataques que se realizan contra un sistema de inteligencia artificial, se consideran ataques adversarios. En relación con el nivel de conocimiento que el atacante los ataques adversarios puede ser:\n- Caja Blanca: Acceso la arquitectura del modelo, datos de entrenamiento, parámetros e hiper parámetros.\n- Caja Negra: entradas y salidas.\n- Caja gris: una mezcla de ambas.\nEn relación con el modo de operación los ataques pueden ser (consultar en detalle las definiciones en el glosario):\n- Envenenamiento.\n- Evasión, que en ocasiones se consideran directamente de manera genérica los ataques adversarios, aunque realmente se trata de un tipo específico de los mismos.\n- Extracción.\n- Inversión."
+    },
+    {
+      "term": "Ataque evasión",
+      "definition": "Un tipo de ataque que se producen durante la fase de inferencia con el sistema de IA en producción. El atacante no tiene acceso a los datos de entrenamiento, solo se comunica con el sistema vía interfaz (física, visual o tipo API). En general este tipo de ataques busca que una predicción del modelo sea errónea."
+    },
+    {
+      "term": "Ataque extracción",
+      "definition": "Tipo de ataque durante la fase de inferencia con el sistema de IA en producción. Sin acceso a los datos de entrenamiento, solo se comunica con el sistema vía interfaz (física, visual o tipo API). El atacante mediante el acceso al modelo proporciona inputs a éste, y registras los outputs, para inferir una réplica total o parcial del modelo a través de sus respuestas."
+    },
+    {
+      "term": "Ataque inversión",
+      "definition": "Es un tipo de ataque que se produce durante la fase inferencia con el sistema de IA en producción. En estos ataques el usuario no tiene acceso directo a los datos, pero si puede tener acceso al modelo a través de su interfaz (ya sea esta física, visual o tipo API). Los ataques de inversión como objetivo la obtención de conocimiento de los datos del modelo. Como se ha indicado en la guía pueden ser:\n- Membership Inference Attack para conocer si una muestra pertenece a los datos de entrenamiento.\n- Property Inference Attack, que busca conocer los datos utilizados por el modelo durante en el entrenamiento para realizar las predicciones.\n- Existe un tercer tipo que es reconstrucción, que es más complicado de ejecutar, porque su intención es reconstruir todos los datos de entrada."
+    },
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures (CVE) es una lista de vulnerabilidades y exposiciones de seguridad de la información divulgadas públicamente. Existe una lista accesible en https://www.cve.org/"
+    },
+    {
+      "term": "CWE",
+      "definition": "Common Weakness Enumeration (CWE) es un sistema de categorías para las debilidades y vulnerabilidades del software. Se puede consultar en https://cwe.mitre.org/"
+    },
+    {
+      "term": "Defensive Distillation",
+      "definition": "La destilación defensiva es una técnica de entrenamiento adversarial que añade flexibilidad al proceso de clasificación de un algoritmo para que el modelo sea menos susceptible de ser explotado. En el entrenamiento de destilación, un modelo se entrena para predecir las probabilidades de salida de otro modelo que fue entrenado en un estándar de referencia anterior para enfatizar la precisión.\nEl primer modelo se entrena con etiquetas \"duras\" para lograr la máxima precisión, por ejemplo, exigiendo un umbral de probabilidad del 100%. Si un atacante aprende qué características y parámetros busca el sistema, puede enviar unos datos de entrada sólo con las características relevantes, lo que genera una coincidencia falsa positiva.\nEl primer modelo proporciona entonces etiquetas \"blandas\" con una probabilidad del 95%. Esta incertidumbre se utiliza para entrenar al segundo modelo para que actúe como un filtro adicional. Como ahora hay un elemento de aleatoriedad para conseguir una coincidencia perfecta, el segundo algoritmo o \"destilado\" es mucho más robusto y puede detectar más fácilmente los intentos de suplantación."
+    },
+    {
+      "term": "DLP (herramientas)",
+      "definition": "Son herramientas destinadas a evitar la pérdida de datos. Su relación con la ciberseguridad para inteligencia artificial viene dictada por la necesidad de control, estabilidad y seguimiento de los conjuntos de datos de entrenamiento. De esta manera el control que establecen estas herramientas permite añadir un control de seguridad sobre los ataques de envenenamiento de datos. Existen varias herramientas de mercado y soluciones opensource."
+    },
+    {
+      "term": "Envenenamiento (poisoning)",
+      "definition": "El envenenamiento es un tipo de ataque, en la fase de diseño y entrenamiento, que trata de manipular el conjunto de datos de entrenamiento, con el objetivo de controlar las predicciones del sistema de inteligencia artificial de tal manera que el modelo transforme, en la fase de inferencia una vez desplegado en producción, entradas maliciosas en resultados correctos."
+    },
+    {
+      "term": "Feature Squeezing",
+      "definition": "Esta técnica puede utilizarse para proteger los modelos mediante la detección de ejemplos adversos. En la reducción (squeezing) de características disminuye el espacio de búsqueda disponible para un adversario al fusionar muestras que corresponden a muchos vectores de características diferentes en el espacio original en una sola muestra. Al comparar la predicción de un modelo DNN sobre la entrada original con la de la entrada comprimida, esta técnica detecta los ejemplos adversarios con gran precisión y pocos falsos positivos. Si los ejemplos originales y comprimidos producen resultados sustancialmente diferentes del modelo, es probable que la entrada sea adversa. Los autores de esta técnica han publicado sus resultados en https://evademl.org/squeezing/"
+    },
+    {
+      "term": "GPAI (general purpose AI)",
+      "definition": "De acuerdo con Reglamento Europeo de Inteligencia Artificial, en el Artículo 3 Definiciones (1b):\n\"un sistema de IA que -independientemente de cómo se comercialice o se ponga en servicio, incluso como software de código abierto- está destinado por el proveedor a realizar funciones de aplicación general, como el reconocimiento de imágenes y del habla, la generación de audio y vídeo, la detección de patrones, la respuesta a preguntas, la traducción y otras; un sistema de IA de propósito general puede utilizarse en una pluralidad de contextos e integrarse en una pluralidad de otros sistemas de IA\".\nDado que la utilización de este tipo de sistemas en el desarrollo de un sistema de inteligencia artificial, puede ser posible, cabe aclarar aquí, y añadido a la definición indicada un extracto del considerando 12c siguiente:\n\"[...] los proveedores de sistemas de inteligencia artificial de propósito general, independientemente de que puedan ser utilizados como sistemas de inteligencia artificial de alto riesgo como tales por otros proveedores o como componentes de sistemas de inteligencia artificial de alto riesgo, deben cooperar, según proceda, con los proveedores finales de los respectivos sistemas de inteligencia artificial de alto riesgo para permitir su cumplimiento de las obligaciones pertinentes en virtud del presente Reglamento y con las autoridades competentes establecidas en virtud del mismo\"."
+    },
+    {
+      "term": "OoD Data (Out of Domain Data)",
+      "definition": "Se trata de datos de entrada, recibidos por el sistema en fase de inferencia una vez puesto el sistema de IA en producción, que no se encuentran dentro del dominio establecido de entrenamiento y relacionado con la finalidad prevista del sistema. Se trata de un indicador de posible ataque adversarial, y pertenece a las técnicas de control de los parámetros de entrada. En el caso de datos estructurados y tabulados, o datos numéricos, series discretas etc., es relativamente sencillo detectar aquellos valores que no se encuentran dentro del dominio y restringir o prohibir su entrada al sistema de inteligencia artificial. En lo referente a sistemas basados en procesamiento del lenguaje natural, es especialmente importante detectar aquellos elementos que no son parte del dominio (ver https://arxiv.org/pdf/1909.03862.pdf)."
+    },
+    {
+      "term": "Privacidad diferencial",
+      "definition": "La privacidad diferencial busca proteger los valores de los datos personales mediante la incorporación de \"ruido\" estadístico al proceso de análisis. Los cálculos necesarios para formar ruido son complejos, pero el principio es bastante intuitivo: el ruido garantiza que las agregaciones de datos permanezcan estadísticamente coherentes con los valores de datos reales, lo que permite una variación aleatoria, pero dificulta trabajar con los valores individuales de los datos agregados. Además, el ruido es diferente para cada análisis, por lo que los resultados son no deterministas; en otras palabras, dos análisis que realizan la misma agregación pueden generar resultados ligeramente diferentes.\nhttps://becominghuman.ai/what-is-differential-privacy-1fd7bf507049\nhttps://learn.microsoft.com/es-es/training/modules/explore-differential-privacy/2-understand-differential-privacy"
+    },
+    {
+      "term": "STRIP",
+      "definition": "La técnica STRIP está destinada a poder mitigar los ataques de envenenamiento de datos que generan, o permiten la creación de una puerta trasera en una red neuronal profunda. Generalmente estos ataques disponen de un disparador en los datos que permite activar la respuesta del modelo con los que se ha envenenado éste y generar una clasificación errónea. STRIP es la abreviatura de STRong Intentional Perturbation, esta técnica para detectar estas respuestas y está enfocada en sistemas de visión artificial. La técnica ha sido desarrollada en el siguiente paper que puede encontrase aquí https://arxiv.org/abs/1902.06531"
+    },
+    {
+      "term": "Transferencia de ataques adversarios",
+      "definition": "Esta vulnerabilidad representa la exposición del sistema de inteligencia artificial a recibir ataques adversarios para otros sistemas, dada la similitud que pueda tener con estos estos. Este tipo de ataque se puede realizar una vez que se ha identificado en mayor o menor medida el sistema atacado y puedan utilizarse ataques conocidos para el tipo o familia de modelo."
+    }
+  ]
+}

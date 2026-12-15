@@ -1,0 +1,220 @@
+{
+  "id": "13",
+  "title": "Guía vigilancia poscomercialización",
+  "summary": "Esta guía aborda el artículo 72 del Reglamento, que obliga a los proveedores a establecer y documentar un sistema de vigilancia poscomercialización proporcionado a la naturaleza de la tecnología y a los riesgos. El sistema recopila, documenta y analiza de forma activa y sistemática datos sobre el funcionamiento del sistema de IA durante toda su vida útil para evaluar el cumplimiento continuo de los requisitos. La guía propone, a título ilustrativo y no vinculante, cómo diseñar el plan de vigilancia, los indicadores y los procesos de análisis. Tras el Ómnibus Digital, la Comisión ofrecerá orientaciones de contenido mínimo para el plan, sin carácter vinculante en formato ni contenido.",
+  "contentIndex": [
+    {
+      "title": "Introducción y conceptos básicos de la vigilancia poscomercialización",
+      "content": "El artículo 72 obliga a los proveedores de sistemas de IA de alto riesgo a establecer y documentar un **sistema de vigilancia poscomercialización**, proporcionado a la naturaleza de la tecnología y a los riesgos, basado en un **plan de vigilancia** que forma parte de la documentación técnica. El responsable del despliegue colabora notificando al proveedor los incidentes y comportamientos anómalos.\n\nEl plan es un conjunto de actividades para recolectar y evaluar la experiencia obtenida de los sistemas de alto riesgo puestos en el mercado e identificar la necesidad de tomar cualquier acción, por ejemplo si el riesgo continuado del sistema empieza a pesar más que su beneficio. Incluye la recolección de datos sobre rendimiento y seguridad, la evaluación de las causas de los problemas detectados, la implementación de soluciones y la comunicación de resultados y recomendaciones a las partes interesadas.\n\n### 🔧 Componentes principales\n\nEl sistema de vigilancia funciona mediante cuatro subsistemas:\n\n1.  **Sistemas de captación de indicadores:** procesos que recopilan datos del rendimiento del sistema inteligente, su infraestructura, las interacciones de usuarios y la seguridad.\n2.  **Sistemas de registro de indicadores:** servicios de almacenamiento de dichos registros conforme a la Guía de Registros.\n3.  **Sistema de alertas automatizadas:** vigila los cambios en los indicadores según sus escalas preestablecidas para alertar sobre posibles escenarios de riesgo.\n4.  **Interfaces de análisis:** punto de acceso para que los encargados de la vigilancia analicen los indicadores (aplicación web, listado de datos en bruto u otra herramienta).\n\n> 🆕 **Novedad del Ómnibus Digital (art. 72.3)**\n> Frente a la versión 1.0 de la guía, ya no se prevé un acto de ejecución con un modelo de plan antes del 2 de febrero de 2026: la Comisión ofrecerá orientaciones de contenido mínimo para el plan, sin carácter vinculante en términos de formato y contenido, y cada entidad elige el formato de su plan.",
+      "componentId": "PostMarketProcess"
+    },
+    {
+      "title": "Fases para la implementación del sistema de vigilancia",
+      "content": "La guía propone, a modo de orientación, que el proveedor diseñe, despliegue y valide los componentes del sistema en cuatro pasos, más una fase de pruebas:\n\n*   **Paso 1: Selección de indicadores:** establecer los indicadores más relevantes (anexo A de la guía). La selección puede basarse en el sistema de gestión de riesgos, y el sistema inteligente genera registros con esa información.\n*   **Paso 2: Sistemas de captación y envío:** recogen los datos de los archivos *log* y los envían al sistema de registro. Deberían prestar especial atención a la seguridad en el envío.\n*   **Paso 3: Sistema de registro de indicadores:** conviene implementar una base de datos estructurada o no estructurada, con políticas de control de acceso, retención y eliminación según la Guía de Registros.\n*   **Paso 4: Alertas e interfaz de análisis:** se recomienda un sistema de alerta temprana para los supervisores y una interfaz que muestre en tiempo real los indicadores fuera de escala y permita explorar los registros.\n*   **Pruebas:** se recomienda que todos los componentes tengan tests de unidad y de integración. Si es posible, es valorable una evaluación independiente, por ejemplo un sello o una certificación de una entidad acreditada.\n\nAntes del diseño, se debería establecer el plan de vigilancia, en el que se aconseja incluir: vigilancia continua, vigilancia periódica, informes de incidentes, comunicación transparente, capacitación y flexibilidad."
+    },
+    {
+      "title": "Vigilancia continua, pruebas del sistema y capacitación del personal",
+      "content": "### 🔭 Vigilancia continua\n\nMonitorizar el rendimiento y el comportamiento del sistema en producción a partir de los indicadores seleccionados en la evaluación de riesgos:\n\n1.  **Indicadores del sistema inteligente:** errores, desviaciones y tendencias del rendimiento.\n2.  **Acciones de los usuarios:** comandos, consultas y respuestas, para detectar problemas de usabilidad.\n3.  **Infraestructura:** estado de la CPU, la memoria y el almacenamiento.\n4.  **Seguridad:** brechas como ataques de *phishing*, fuerza bruta y *malware*.\n5.  **Alertas:** reglas o umbrales para detectar eventos anómalos.\n\n### 🧪 Vigilancia periódica\n\nEvaluaciones regulares cuya periodicidad depende del sistema. Estas medidas sirven como ejemplo y no tienen que aplicarse necesariamente:\n\n*   **Pruebas de rendimiento (de estrés):** miden el tiempo de respuesta y la capacidad de manejar grandes cantidades de datos llevando el sistema al límite en un entorno de prueba.\n*   **Pruebas de precisión:** con las métricas y niveles de precisión seleccionados (Guía de Precisión).\n*   **Histórico de resultados:** permite detectar a tiempo tendencias de pérdida de rendimiento.\n\n### 🧑‍💻 Capacitación y comunicación\n\n*   Conviene dar a los supervisores una formación básica sobre el funcionamiento del sistema (algoritmos, datos y toma de decisiones) y ejemplos de funcionamiento anómalo.\n*   La comunicación debería adaptarse al receptor. Como medida destacada, aunque no obligatoria, se recomienda ofrecer información clara sobre rendimiento y seguridad a responsables del despliegue, reguladores y otros interesados (informes periódicos, paneles o un sitio web)."
+    },
+    {
+      "title": "Indicadores de vigilancia y conexiones con el ecosistema regulatorio",
+      "content": "El catálogo de indicadores mínimos (anexo A de la guía) se divide en cuatro categorías:\n\n1.  **Del sistema inteligente:** predicciones por unidad de tiempo, tasa de errores de predicción, precisión, *Recall* y *F1 Score*.\n2.  **De infraestructura:** uso de CPU, memoria RAM, ancho de banda y temperatura del sistema.\n3.  **De acciones de los usuarios:** inicios de sesión, interacciones por usuario, tiempo entre interacciones o número de orígenes de sesión diferentes.\n4.  **De seguridad:** por ejemplo, intentos fallidos de inicio de sesión, tráfico de datos o número de conexiones de red. Son ejemplos que pueden ampliarse y combinarse con análisis manuales de los registros.\n\n### 🔗 Ecosistema y documentación\n\n*   Se nutre de la **Guía de Gestión de riesgos** (qué peligros vigilar para diseñar los indicadores) y de la **Guía de Registros** (almacenamiento y retención).\n*   Se coordina con las guías de supervisión humana, precisión, solidez, ciberseguridad y evaluación de la conformidad.\n\nEl plan de vigilancia forma parte de la **documentación técnica** (art. 72.3 y anexo IV), que debe describir el sistema de vigilancia (indicadores, captación, registro, alertas e interfaz) y las medidas del plan. La Comisión ofrecerá orientaciones de contenido mínimo, no vinculantes en formato ni contenido. Los proveedores del anexo I, sección A, y las entidades financieras del anexo III, punto 5, pueden integrar estos elementos en los sistemas y planes que ya exige su legislación (art. 72.4)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué es el plan de vigilancia poscomercialización?",
+      "back": "Es un conjunto de actividades llevadas a cabo para recolectar y evaluar de forma continua la experiencia obtenida de los sistemas de IA de alto riesgo que han sido puestos en el mercado."
+    },
+    {
+      "front": "¿Cuáles son los cuatro componentes clave de un sistema de vigilancia poscomercialización?",
+      "back": "1) Sistemas de captación de indicadores, 2) Sistemas de registro de indicadores, 3) Sistema de alertas automatizadas, 4) Interfaces de análisis para supervisores."
+    },
+    {
+      "front": "¿Cuál es la función del sistema de alertas automatizadas?",
+      "back": "Monitorear en tiempo real los cambios en los indicadores para alertar sobre posibles escenarios de riesgo, basándose en escalas o umbrales preestablecidos."
+    },
+    {
+      "front": "¿Cuáles son los primeros tres pasos para implementar el sistema de vigilancia?",
+      "back": "1. Selección de indicadores, 2. Desarrollo de los sistemas de captación y envío de indicadores, 3. Sistema de registro de indicadores."
+    },
+    {
+      "front": "¿Qué debe permitir el plan si el riesgo continuado de un sistema de IA empieza a pesar más que su beneficio?",
+      "back": "El plan de vigilancia debe permitir identificar la necesidad de tomar acciones cuando el riesgo continuado del sistema empiece a pesar más que su beneficio."
+    },
+    {
+      "front": "¿Qué indicadores propone la guía vigilar sobre el sistema inteligente?",
+      "back": "Predicciones por unidad de tiempo, tasa de errores de predicción, precisión del modelo, Recall (Exhaustividad) y F1 Score."
+    },
+    {
+      "front": "¿Qué papel juegan las pruebas de estrés en la vigilancia periódica?",
+      "back": "Son pruebas de rendimiento que miden el tiempo de respuesta y la capacidad del sistema para manejar grandes cantidades de datos, llevándolo al límite en un entorno de prueba."
+    },
+    {
+      "front": "¿Por qué se recomienda capacitar a los responsables de supervisión?",
+      "back": "Para asegurar que comprendan la lógica del algoritmo, sepan interpretar las métricas y alertas, y conozcan el protocolo de actuación ante comportamientos anómalos del sistema."
+    },
+    {
+      "front": "¿Qué relación tiene la vigilancia poscomercialización con la Guía de Gestión de riesgos?",
+      "back": "La evaluación de riesgos previa determina qué información, peligros y datos se necesitan recabar para poder diseñar los indicadores de vigilancia adecuados."
+    },
+    {
+      "front": "¿Qué datos recaban los indicadores de infraestructura tecnológica?",
+      "back": "Monitorean el estado físico o virtual del entorno, incluyendo el uso de CPU, la memoria RAM, el ancho de banda consumido y la temperatura del sistema."
+    },
+    {
+      "front": "¿Qué prevé el art. 72.3, tras el Ómnibus Digital, sobre el modelo de plan de vigilancia?",
+      "back": "Ya no prevé un acto de ejecución con un modelo (antes, a más tardar el 2 de febrero de 2026). La Comisión ofrecerá orientaciones de contenido mínimo, sin carácter vinculante en formato ni contenido, y las entidades eligen el formato."
+    },
+    {
+      "front": "¿Qué artículo del Reglamento de IA (AI Act) obliga a documentar e implementar el plan de vigilancia poscomercialización?",
+      "back": "El Artículo 72 (y el Anexo IV referente a la inclusión de dicho plan en la Documentación Técnica)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Cuál es el objetivo principal del plan de vigilancia poscomercialización?",
+      "options": [
+        "Recolectar y evaluar experiencia del uso del sistema en el mercado para identificar riesgos y tomar acciones correctivas.",
+        "Generar únicamente campañas de marketing basadas en el rendimiento del software.",
+        "Automatizar las ventas de los sistemas de inteligencia artificial de bajo riesgo.",
+        "Sustituir por completo la intervención humana en la toma de decisiones algorítmicas."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Tras el Ómnibus Digital, ¿qué prevé el artículo 72.3 sobre el plan de vigilancia poscomercialización?",
+      "options": [
+        "Un acto de ejecución con un modelo obligatorio, a más tardar el 2 de febrero de 2026",
+        "Un formulario simplificado obligatorio solo para pymes",
+        "Orientaciones de contenido mínimo de la Comisión, sin carácter vinculante en formato ni contenido",
+        "Que cada autoridad nacional apruebe previamente el plan"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Cuál es el primer paso metodológico para implementar un sistema de vigilancia poscomercialización?",
+      "options": [
+        "Selección de indicadores basados en los riesgos.",
+        "Contratación de un equipo externo de ciberseguridad.",
+        "Desarrollo de las interfaces gráficas.",
+        "Pruebas y validación en un entorno simulado."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué métrica es considerada un indicador de rendimiento propio del \"sistema inteligente\"?",
+      "options": [
+        "Consumo de Memoria RAM.",
+        "Temperatura del sistema de servidores.",
+        "Intentos fallidos de inicio de sesión.",
+        "F1 Score del modelo y Tasa de errores de predicción."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Según la guía, ¿qué tipo de prueba somete al sistema a condiciones de carga extrema o procesamiento inusual?",
+      "options": [
+        "Pruebas de precisión.",
+        "Pruebas de sesgo demográfico.",
+        "Pruebas de estrés.",
+        "Pruebas unitarias de código."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿A qué artículo del Reglamento de IA (AI Act) hace referencia principal la vigilancia poscomercialización?",
+      "options": [
+        "Artículo 9.",
+        "Artículo 72.",
+        "Artículo 15.",
+        "Artículo 12."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Dentro de qué categoría de indicadores se sitúa el \"Número de intentos fallidos de inicio de sesión\"?",
+      "options": [
+        "Indicadores sobre la infraestructura.",
+        "Indicadores sobre el rendimiento del sistema inteligente.",
+        "Indicadores financieros.",
+        "Indicadores de seguridad."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Con qué guía está estrechamente relacionada la vigilancia para definir CÓMO almacenar la información recabada de forma segura?",
+      "options": [
+        "Guía de Transparencia.",
+        "Guía de Conservación de Registros.",
+        "Guía de Alfabetización en IA.",
+        "Guía de Precisión."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según el artículo 72.4, además de los proveedores del anexo I, sección A, ¿qué entidades pueden integrar la vigilancia en sus sistemas y planes ya existentes?",
+      "options": [
+        "Las plataformas de streaming.",
+        "Las universidades públicas.",
+        "Las entidades financieras.",
+        "Las asociaciones deportivas."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Cuál es la utilidad principal de las \"interfaces de análisis\" en el plan de vigilancia?",
+      "options": [
+        "Procesar los cálculos de las redes neuronales en tiempo real.",
+        "Servir de punto de acceso para que los supervisores analicen los indicadores y gestionen las alertas.",
+        "Captar los datos brutos del hardware y sensores sin intervención humana.",
+        "Almacenar las copias de seguridad de la infraestructura a largo plazo."
+      ],
+      "correctAnswer": 1
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/13-guia-vigilancia-poscomercializacion.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Vigilancia poscomercialización",
+      "definition": "Conjunto de actividades conducidas por proveedores o responsables para recolectar y evaluar experiencia de sistemas de IA de alto riesgo tras su puesta en el mercado, identificando la necesidad de acciones correctivas."
+    },
+    {
+      "term": "Sistema de captación de indicadores",
+      "definition": "Conjunto de procesos tecnológicos diseñados para recopilar sistemáticamente datos de rendimiento del sistema de IA, infraestructura y acciones de usuarios para su posterior análisis."
+    },
+    {
+      "term": "Indicador de vigilancia",
+      "definition": "Dato cuantitativo o cualitativo evaluado dentro de una escala o rango de normalidad que permite medir un comportamiento específico del sistema frente a un riesgo identificado."
+    },
+    {
+      "term": "Sistema de alertas automatizadas",
+      "definition": "Mecanismo informático que monitorea los indicadores en tiempo real y envía notificaciones cuando los valores superan los umbrales críticos de normalidad preestablecidos."
+    },
+    {
+      "term": "Pruebas de estrés",
+      "definition": "Evaluaciones técnicas en las que se somete al sistema de IA a condiciones extremas de carga o volumen de datos para comprobar su estabilidad, disponibilidad y respuesta frente a fallos."
+    },
+    {
+      "term": "Tasa de errores de predicción",
+      "definition": "Porcentaje de predicciones o resultados incorrectos generados por el modelo de IA en relación con el total de predicciones realizadas en un periodo de tiempo."
+    },
+    {
+      "term": "Recall (Exhaustividad)",
+      "definition": "Métrica que indica el porcentaje de casos positivos reales (verdaderos positivos y falsos negativos) que el sistema de IA es capaz de identificar correctamente; es crucial en conjuntos de datos desbalanceados."
+    },
+    {
+      "term": "Pruebas de robustez",
+      "definition": "Procedimientos de evaluación que buscan verificar la capacidad del sistema de IA para mantener su precisión y rendimiento ante entradas ruidosas, datos imprevistos o intentos de alteración."
+    },
+    {
+      "term": "Plan de contingencia",
+      "definition": "Conjunto de medidas y procedimientos predefinidos que se deben ejecutar inmediatamente en caso de producirse un incidente grave, fallo crítico o desviación inaceptable en el sistema de IA."
+    },
+    {
+      "term": "Latencia del sistema",
+      "definition": "Tiempo de respuesta del sistema de inteligencia artificial, medido habitualmente desde que recibe una petición o dato de entrada hasta que emite el resultado o predicción."
+    }
+  ]
+}

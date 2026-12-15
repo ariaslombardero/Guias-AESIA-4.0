@@ -40,18 +40,21 @@ export const dictionaries: Record<Language, Dictionary> = {
             adventureTitle: "Modo aventura",
             adventureDesc: "Explora 16 mundos temáticos, completa misiones y conquista la regulación.",
             pasapalabraTitle: "El rosco regulador",
-            pasapalabraDesc: "Pon a prueba tu vocabulario. 27 conceptos clave contrarreloj.",
+            pasapalabraDesc: "Pon a prueba tu vocabulario: un concepto clave por cada letra, contrarreloj.",
             escapeRoomTitle: "Sala de escape digital",
-            escapeRoomDesc: "Resuelve incidentes críticos de IA antes de que se agote el tiempo."
+            escapeRoomDesc: "Resuelve incidentes críticos de IA antes de que se agote el tiempo.",
+            calendarTitle: "Reto calendario RIA",
+            calendarDesc: "Ordena las fechas de aplicación del Reglamento tras el Ómnibus Digital.",
+            calendarStats: "8 HITOS"
         },
         guides: {
             title: "Guías técnicas",
             count: "guías",
-            description: "Biblioteca oficial de recursos. Domina el RGPD y la Ley de IA desde los fundamentos hasta la implementación técnica.",
+            description: "Biblioteca oficial de recursos. Domina el Reglamento europeo de IA desde los fundamentos hasta la implementación técnica.",
             viewAll: "Ver todas las guías",
             viewLess: "Mostrar menos",
             introTitle: "Sobre estas guías",
-            introText: "La Agencia Española de Supervisión de la Inteligencia Artificial (AESIA) ha elaborado 16 guías técnicas en el marco del piloto español de sandbox regulatorio de IA. Estas guías apoyan la implementación práctica del Reglamento Europeo de IA y el RGPD, con especial atención a los sistemas de alto riesgo. Aunque no son vinculantes, constituyen la referencia de buenas prácticas más completa disponible en España.",
+            introText: "La Agencia Española de Supervisión de la Inteligencia Artificial (AESIA) ha elaborado 16 guías técnicas en el marco del piloto español de sandbox regulatorio de IA. Estas guías apoyan la implementación práctica del Reglamento europeo de IA, con especial atención a los sistemas de alto riesgo, y se actualizaron en 2026 para recoger los cambios del Ómnibus Digital. Aunque no son vinculantes, ofrecen recomendaciones prácticas alineadas con los requisitos regulatorios a la espera de que se aprueben las normas armonizadas.",
             introOrg: "Se organizan en: Guías introductorias (01-02), Guías técnicas (03-15) y Manual de checklist (16).",
             introMore: "Más información",
             introLess: "Ocultar",
@@ -134,18 +137,21 @@ export const dictionaries: Record<Language, Dictionary> = {
             adventureTitle: "Modo aventura",
             adventureDesc: "Explora 16 mundos temáticos, completa misións e conquista a regulación.",
             pasapalabraTitle: "O rosco regulador",
-            pasapalabraDesc: "Pon a proba o teu vocabulario. 27 conceptos clave contrarreloxo.",
+            pasapalabraDesc: "Pon a proba o teu vocabulario: un concepto clave por cada letra, contrarreloxo.",
             escapeRoomTitle: "Sala de escape dixital",
-            escapeRoomDesc: "Resolve incidentes críticos de IA antes de que se esgote o tempo."
+            escapeRoomDesc: "Resolve incidentes críticos de IA antes de que se esgote o tempo.",
+            calendarTitle: "Reto calendario RIA",
+            calendarDesc: "Ordena as datas de aplicación do Regulamento tras o Ómnibus Dixital.",
+            calendarStats: "8 FITOS"
         },
         guides: {
             title: "Guías técnicas",
             count: "guías",
-            description: "Biblioteca oficial de recursos. Domina o RXPD e a Lei de IA dende os fundamentos ata a implementación técnica.",
+            description: "Biblioteca oficial de recursos. Domina o Regulamento europeo de IA desde os fundamentos ata a implementación técnica.",
             viewAll: "Ver todas as guías",
             viewLess: "Mostrar menos",
             introTitle: "Sobre estas guías",
-            introText: "Estas guías foron desenvolvidas no marco do piloto español de sandbox regulatorio de IA para apoiar a implementación da normativa europea de Intelixencia Artificial. Non teñen carácter vinculante, pero proporcionan recomendacións prácticas aliñadas cos requisitos regulatorios.",
+            introText: "A Axencia Española de Supervisión da Intelixencia Artificial (AESIA) elaborou 16 guías técnicas no marco do piloto español de sandbox regulatorio de IA. Estas guías apoian a implementación práctica do Regulamento europeo de IA, con especial atención aos sistemas de alto risco, e actualizáronse en 2026 para recoller os cambios do Ómnibus Dixital. Aínda que non son vinculantes, ofrecen recomendacións prácticas aliñadas cos requisitos regulatorios á espera de que se aproben as normas harmonizadas. As guías orixinais están en castelán; esta é unha tradución non oficial.",
             introOrg: "Organízanse en: Guías introdutorias (01-02), Guías técnicas (03-15) e Manual de checklist (16).",
             introMore: "Máis información",
             introLess: "Ocultar",
@@ -230,7 +236,10 @@ export const dictionaries: Record<Language, Dictionary> = {
             pasapalabraTitle: "El rosco regulador",
             pasapalabraDesc: "Posa a prova el teu vocabulari. 27 conceptes clau contrarellotge.",
             escapeRoomTitle: "Sala d'escape digital",
-            escapeRoomDesc: "Resol incidents crítics d'IA abans que s'esgoti el temps."
+            escapeRoomDesc: "Resol incidents crítics d'IA abans que s'esgoti el temps.",
+            calendarTitle: "Repte calendari RIA",
+            calendarDesc: "Ordena les dates d'aplicació del Reglament després de l'Òmnibus Digital.",
+            calendarStats: "8 FITES"
         },
         guides: {
             title: "Guies tècniques",
@@ -324,7 +333,10 @@ export const dictionaries: Record<Language, Dictionary> = {
             pasapalabraTitle: "Errosko erregulatzailea",
             pasapalabraDesc: "Probatu zure hiztegia. 27 funtsezko kontzeptu erlojuaren aurka.",
             escapeRoomTitle: "Ihes-gela digitala",
-            escapeRoomDesc: "Ebatzi IA intzidente kritikoak denbora agortu baino lehen."
+            escapeRoomDesc: "Ebatzi IA intzidente kritikoak denbora agortu baino lehen.",
+            calendarTitle: "IA Erregelamenduaren egutegi-erronka",
+            calendarDesc: "Ordenatu Erregelamenduaren aplikazio-datak Omnibus Digitalaren ondoren.",
+            calendarStats: "8 MUGARRI"
         },
         guides: {
             title: "Gida teknikoak",

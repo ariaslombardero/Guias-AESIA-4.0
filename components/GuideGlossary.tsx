@@ -8,6 +8,7 @@ import { ArrowLeft, Search, Book, X } from "lucide-react";
 import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
 
 export function GuideGlossary({ id }: { id: string }) {
     const { t, language } = useLanguage();
@@ -20,7 +21,7 @@ export function GuideGlossary({ id }: { id: string }) {
                 <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
                     <div className="text-center">
                         <h1 className="text-2xl font-bold mb-4">{t.glossary.noResults}</h1>
-                        <p className="mb-6 text-slate-600 dark:text-slate-400">Esta guía aún no tiene términos definidos.</p>
+                        <p className="mb-6 text-slate-600 dark:text-slate-400">{pick(language, { es: "Esta guía aún no tiene términos definidos.", gl: "Esta guía aínda non ten termos definidos." })}</p>
                         <Link href={`/guides/${id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
                             {t.glossary.backToGuide}
                         </Link>
@@ -66,12 +67,12 @@ export function GuideGlossary({ id }: { id: string }) {
                         {guide.glossaryType === 'official' ? (
                             <div className="hidden sm:flex items-center px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider">
                                 <Book className="w-3 h-3 mr-2" />
-                                Glosario oficial
+                                {pick(language, { es: "Glosario oficial", gl: "Glosario oficial (tradución)" })}
                             </div>
                         ) : (
                             <div className="hidden sm:flex items-center px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
                                 <Book className="w-3 h-3 mr-2" />
-                                Glosario didáctico
+                                {pick(language, { es: "Glosario didáctico", gl: "Glosario didáctico" })}
                             </div>
                         )}
                     </div>
@@ -95,11 +96,21 @@ export function GuideGlossary({ id }: { id: string }) {
                     <div className="max-w-3xl mx-auto mb-10 rounded-xl border border-amber-300 dark:border-amber-600/40 bg-amber-50 dark:bg-amber-900/20 px-6 py-4 flex items-start gap-4">
                         <div className="mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-800/50 flex items-center justify-center text-amber-600 dark:text-amber-400 font-black text-lg">!</div>
                         <div>
-                            <p className="text-sm font-bold text-amber-800 dark:text-amber-300 mb-1">Glosario didáctico</p>
+                            <p className="text-sm font-bold text-amber-800 dark:text-amber-300 mb-1">{pick(language, { es: "Glosario didáctico", gl: "Glosario didáctico" })}</p>
                             <p className="text-sm text-amber-700 dark:text-amber-400/90 leading-relaxed">
-                                Esta guía no incluye un anexo de glosario oficial en su PDF. Los términos y definiciones mostrados han sido generados con apoyo de inteligencia artificial para facilitar la comprensión del contenido, y han sido revisados técnicamente para garantizar su exactitud. No constituyen el texto legal del Reglamento.
+                                {pick(language, {
+                                    es: "Esta guía no incluye un anexo de glosario oficial en su PDF. Los términos y definiciones mostrados han sido generados con apoyo de inteligencia artificial para facilitar la comprensión del contenido, y han sido revisados técnicamente para garantizar su exactitud. No constituyen el texto legal del Reglamento.",
+                                    gl: "Esta guía non inclúe un anexo de glosario oficial no seu PDF. Os termos e definicións mostrados xeráronse con apoio de intelixencia artificial para facilitar a comprensión do contido e revisáronse tecnicamente para garantir a súa exactitude. Non constitúen o texto legal do Regulamento.",
+                                })}
                             </p>
                         </div>
+                    </div>
+                )}
+
+                {/* Aviso de tradución non oficial do glosario oficial */}
+                {guide.glossaryType === 'official' && language === 'gl' && (
+                    <div className="max-w-3xl mx-auto mb-10 rounded-xl border border-indigo-300 dark:border-indigo-600/40 bg-indigo-50 dark:bg-indigo-900/20 px-6 py-4 text-sm text-indigo-800 dark:text-indigo-200 leading-relaxed">
+                        Tradución non oficial ao galego do anexo de glosario da guía. O texto de referencia é a versión en castelán publicada pola AESIA.
                     </div>
                 )}
 
@@ -132,7 +143,7 @@ export function GuideGlossary({ id }: { id: string }) {
                                 <Search className="w-8 h-8 text-slate-400 dark:text-slate-700" />
                             </div>
                             <h3 className="text-xl font-bold text-slate-900 dark:text-slate-300">{t.glossary.noResults}</h3>
-                            <p className="text-slate-600 dark:text-slate-500">Prueba con otra búsqueda.</p>
+                            <p className="text-slate-600 dark:text-slate-500">{pick(language, { es: "Prueba con otra búsqueda.", gl: "Proba con outra busca." })}</p>
                         </div>
                     ) : (
                         sortedLetters.map((letter) => (

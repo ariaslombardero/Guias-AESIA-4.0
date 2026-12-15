@@ -1,0 +1,273 @@
+{
+  "id": "01",
+  "title": "Guía introductoria al reglamento de IA",
+  "summary": "Esta guía ofrece una visión general del Reglamento Europeo de IA, definiendo su alcance y obligaciones principales. Explica los niveles de riesgo (prohibidos, alto riesgo, obligaciones de transparencia y resto de sistemas), la gobernanza de supervisión y los roles de los operadores, como proveedores y responsables del despliegue. Detalla las obligaciones de los sistemas de alto riesgo y las de transparencia. La versión 2.0 (17/07/2026) incorpora los cambios del Ómnibus Digital: calendario actualizado (Anexo III: diciembre 2027; Anexo I: agosto 2028), alfabetización como medida de fomento y particularidades para pymes y pequeñas empresas de mediana capitalización (SMC).",
+  "contentIndex": [
+    {
+      "title": "1. Preámbulo",
+      "content": "Este apartado establece el **propósito fundamental** del documento: ofrecer una comprensión general del Reglamento Europeo de Inteligencia Artificial (Reglamento de IA) a quien se inicia en la materia.\n\n### Objetivos principales\n*   **Facilitar la comprensión:** Ofrecer una visión clara de su alcance normativo, su ámbito de aplicación y las principales obligaciones que de él se derivan.\n*   **Contextualizar:** Presentar el contexto normativo del Reglamento, su finalidad dentro del marco jurídico europeo y sus implicaciones para los distintos actores.\n*   **Resumir obligaciones:** Ofrecer un resumen de las obligaciones más relevantes según el nivel de riesgo del sistema.\n\n> **Nota importante:** Esta guía **no tiene carácter vinculante** ni sustituye ni desarrolla la normativa aplicable. Ofrece recomendaciones prácticas alineadas con los requisitos regulatorios a la espera de que se aprueben las normas armonizadas.\n\n> **Versión 2.0 (17/07/2026):** La guía ha sido actualizada conforme al Ómnibus Digital que modifica el Reglamento de IA.\n\nSe complementa con guías técnicas especializadas, que contienen recomendaciones no vinculantes para aplicar los requisitos de los sistemas de alto riesgo, y con la Guía práctica y ejemplos para entender el Reglamento de IA. Toma como referencia el Reglamento (UE) 2024/1689, de 13 de junio de 2024."
+    },
+    {
+      "title": "2. Introducción",
+      "content": "El Reglamento Europeo de IA busca crear un ecosistema de confianza sustentado en un marco jurídico que fomente la innovación responsable y proteja la salud, la seguridad y los derechos fundamentales de las personas.\n\n### Objetivos del Reglamento\n*   Garantizar que los sistemas de IA comercializados o puestos en funcionamiento en la UE sean seguros y respeten la legislación vigente y los valores de la UE.\n*   Proporcionar seguridad jurídica para favorecer la inversión y la innovación.\n*   Mejorar la gobernanza y la aplicación efectiva de la normativa sobre derechos fundamentales y seguridad en el uso de la IA.\n*   Definir un mercado único para la IA, evitando la fragmentación regulatoria.\n\n### Exclusiones del ámbito de aplicación (art. 2)\n1.  **Investigación y desarrollo (I+D):** Sistemas o modelos desarrollados con fines únicos de investigación científica, y actividades de investigación, prueba o desarrollo previas a su introducción en el mercado. Las pruebas en condiciones reales no están cubiertas por esta exclusión.\n2.  **Militar, defensa o seguridad nacional:** Sistemas utilizados exclusivamente con estos fines.\n3.  **Software de código abierto:** Salvo que se comercialice o se ponga en servicio como sistema de IA de alto riesgo o como modelo de IA de uso general. Tampoco puede utilizarse para los fines que el Reglamento prohíbe.\n4.  **Uso personal no profesional:** Personas físicas que utilicen sistemas de IA en una actividad puramente personal.\n\n### Gobernanza de supervisión\nCada Estado miembro designa sus **autoridades nacionales competentes**:\n*   **Autoridades de vigilancia del mercado (AVM):** Controlan, inspeccionan y supervisan el cumplimiento del Reglamento y pueden imponer medidas correctivas o sancionadoras.\n*   **Autoridades notificantes (AN):** Evalúan, designan, notifican y supervisan a los organismos de evaluación de la conformidad.\n*   **Organismos notificados (ON):** No son autoridades, sino organismos independientes que verifican la conformidad de los sistemas de alto riesgo cuando es necesaria la participación de un tercero (Anexo VII).\n\n### Enfoque basado en el riesgo\nEl Reglamento no regula la tecnología en sí misma, sino el uso que se hace de ella: a mayor riesgo, mayor control.",
+      "componentId": "RiskTrafficLight"
+    },
+    {
+      "title": "2.3 Niveles de riesgo del Reglamento Europeo de IA",
+      "content": "*   🔴 **Sistemas prohibidos:** Usos que suponen una amenaza para la seguridad, la vida o los derechos fundamentales. Por ejemplo:\n    *   Manipulación subliminal del comportamiento de una persona que pueda causarle daños físicos o psicológicos.\n    *   Explotación de vulnerabilidades de grupos sociales para manipular su comportamiento.\n    *   Evaluación o clasificación de personas por su comportamiento social (*social scoring*) que pueda perjudicarlas de forma desproporcionada.\n    *   Identificación biométrica remota en tiempo real en espacios de acceso público con fines de garantía del cumplimiento del Derecho, salvo casos tasados y mediando autorización.\n*   🟠 **Alto riesgo:** Permitidos, pero concentran la mayoría de requisitos y obligaciones. Hay dos tipos:\n    *   **Anexo I:** Componentes de seguridad de productos regulados por la legislación de armonización (juguetes, ascensores, equipos radioeléctricos, equipos a presión, productos sanitarios, automoción, aviación…) o productos que deben someterse a una evaluación de terceros.\n    *   **Anexo III:** Finalidades de alto riesgo: biometría, infraestructuras críticas, educación y formación profesional, empleo, servicios esenciales, garantía del cumplimiento del Derecho, migración y control fronterizo, y administración de justicia y procesos democráticos.\n*   🟡 **Obligaciones de transparencia:** Chatbots y sistemas de creación de ultrafalsificaciones (*deep fakes*), entre otros. Hay que informar de que se interactúa con una IA y etiquetar el contenido sintético.\n*   🟢 **Resto de sistemas:** Solo obligaciones básicas, como la formación en IA de los usuarios (alfabetización). Por ejemplo, videojuegos o filtros de spam.\n*   ⚪ **Sistemas no considerados IA:** Algoritmos clásicos basados en reglas o heurísticas, a los que no se aplica el Reglamento.\n\n### Modelos de IA de uso general (GPAI)\nModelos entrenados con un gran volumen de datos y capaces de realizar de forma competente una gran variedad de tareas. Se distingue entre modelos de IA de uso general y modelos de IA de uso general de **riesgo sistémico**, con obligaciones diferenciadas que van desde la transparencia y la documentación técnica hasta la evaluación del modelo, la mitigación de riesgos y la comunicación de incidentes graves. La Comisión ha publicado un código de práctica con tres capítulos: transparencia, propiedad intelectual y seguridad.",
+      "componentId": "RiskClassifier"
+    },
+    {
+      "title": "2.4 Operadores en el marco del Reglamento Europeo de IA",
+      "content": "### Definiciones de los operadores\n*   **Proveedor:** Persona física o jurídica, autoridad pública, agencia u otro organismo que desarrolle o haga desarrollar un sistema de IA o un modelo de IA de uso general y lo introduzca en el mercado o lo ponga en servicio bajo su propio nombre o marca, a título oneroso o gratuito.\n*   **Responsable del despliegue:** Persona física o jurídica, autoridad pública, organismo u otra entidad que utilice un sistema de IA bajo su autoridad, salvo en una actividad personal de carácter no profesional.\n*   **Representante autorizado:** Persona establecida en la Unión que ha recibido y aceptado el mandato por escrito de un proveedor para cumplir sus obligaciones en su nombre.\n*   **Importador:** Persona establecida en la Unión que introduce en el mercado un sistema de IA con el nombre o la marca de una persona establecida fuera de la Unión.\n*   **Distribuidor:** Persona de la cadena de suministro, distinta del proveedor o el importador, que comercializa un sistema de IA en el mercado de la Unión.\n\n### ¿Cuándo se asumen las obligaciones del proveedor?\nCualquier distribuidor, importador, responsable del despliegue o tercero se considera proveedor de un sistema de alto riesgo si:\n*   Pone su nombre o marca en un sistema de alto riesgo ya introducido en el mercado o puesto en servicio.\n*   Realiza una modificación sustancial de un sistema de alto riesgo.\n*   Modifica la finalidad prevista de un sistema de IA, **incluido un sistema de IA de uso general**, que no era de alto riesgo, de manera que se convierte en uno de alto riesgo.\n\n### Sector público: evaluación de impacto relativa a los derechos fundamentales (EIDF)\nAntes del despliegue de un sistema de alto riesgo deben realizarla los responsables del despliegue que sean:\n*   Organismos de Derecho público.\n*   Entidades privadas que prestan servicios públicos.\n*   Quienes usen sistemas de alto riesgo para evaluar la solvencia o establecer la calificación crediticia (Anexo III, punto 5.b).\n*   Quienes los usen para la evaluación de riesgos y la fijación de precios en seguros de vida y de salud (Anexo III, punto 5.c).\n\nExcepción: infraestructuras críticas. La EIDF complementa la evaluación de impacto de protección de datos (EIPD) y se notifica a la AESIA.\n\n### PYME, empresas emergentes y pequeñas empresas de mediana capitalización (SMC)\nEl Reglamento presta atención especial a las pymes y empresas emergentes y prevé medidas de apoyo para las **pequeñas empresas de mediana capitalización (SMC)**: empresas que, sin ser pyme, tienen menos de 750 empleados y un volumen de negocios anual de hasta 150 millones EUR o un balance general anual de hasta 129 millones EUR. Sus particularidades son:\n*   Multas por la **menor** de las cuantías (importe o porcentaje del volumen de negocios).\n*   Acceso prioritario a sandboxes.\n*   Canales específicos de asesoramiento y consultas.\n*   Modelos normalizados para el cumplimiento del Reglamento.\n*   Reducción de carga documental técnica y de tasas durante la evaluación de conformidad.\n*   Sistemas de gestión de calidad adaptados proporcionalmente al tamaño de la empresa."
+    },
+    {
+      "title": "2.5 Espacios controlados de pruebas para la IA",
+      "content": "El artículo 57 regula los **espacios controlados de pruebas (sandbox)**: entornos supervisados por las autoridades competentes que fomentan la innovación y facilitan el desarrollo, el entrenamiento, la prueba y la validación de sistemas innovadores de IA durante un período limitado antes de su introducción en el mercado o puesta en servicio.\n\n*   Se desarrollan conforme a un **plan específico** acordado entre el proveedor y la autoridad competente, que incluye las salvaguardas adecuadas y, cuando proceda, integra el plan de pruebas en condiciones reales en un único documento.\n*   A petición del proveedor, la autoridad emite un **informe de salida** con las actividades realizadas y sus resultados.\n*   Las AVM y los organismos notificados tendrán en cuenta positivamente esos informes para acelerar los procedimientos, sin que ello suponga una exención de obligaciones ni sustituya la evaluación de la conformidad."
+    },
+    {
+      "title": "3. Principales obligaciones",
+      "content": "Las obligaciones varían según el rol y el nivel de riesgo del sistema.\n\n### Alfabetización en IA (art. 4)\nTras el Ómnibus Digital se configura como una **medida de fomento**: la Comisión y los Estados miembros fomentarán que proveedores y responsables del despliegue adopten medidas para mejorar la alfabetización en IA de su personal, teniendo en cuenta sus conocimientos técnicos, experiencia, educación y formación, así como el contexto de uso de los sistemas. La Comisión emitirá orientaciones sobre su aplicación práctica.\n\n### Obligaciones de transparencia (art. 50)\n1.  **Interacción:** Informar de que se está interactuando con un sistema de IA.\n2.  **Contenido sintético de un sistema de IA de uso general:** Marcarlo en un formato legible por máquina que permita detectar que se ha generado o manipulado artificialmente.\n3.  **Ultrafalsificaciones (*deep fakes*):** Los responsables del despliegue harán público que el contenido se ha generado o manipulado artificialmente.\n4.  **Textos de interés público:** Los responsables del despliegue divulgarán que el texto se ha generado o manipulado artificialmente.\n5.  **Reconocimiento emocional o categorización biométrica:** Indicar el uso de un sistema de IA.\n\n### Obligaciones de los sistemas de alto riesgo (proveedores)\n1.  **Sistema de gestión de riesgos (art. 9):** Identificar, analizar, evaluar y mitigar riesgos para la salud, la seguridad y los derechos fundamentales durante todo el ciclo de vida.\n2.  **Datos y gobernanza de datos (art. 10):** Datos de entrenamiento, validación y prueba adecuados, pertinentes, suficientemente representativos y de calidad.\n3.  **Documentación técnica (art. 11):** Documentación comprensible que permita la trazabilidad y la evaluación de la conformidad. Los sistemas del Anexo III se registran en una base de datos de la UE (art. 49), salvo los de infraestructuras críticas, que van a un registro nacional.\n4.  **Conservación de registros (art. 12):** Registros del comportamiento del sistema para la trazabilidad y la detección de errores o sesgos.\n5.  **Transparencia (art. 13):** Diseño comprensible e instrucciones de uso claras para los responsables del despliegue.\n6.  **Supervisión humana (art. 14):** Herramientas para que las personas vigilen el sistema, con especial atención a la identificación biométrica remota.\n7.  **Precisión, solidez y ciberseguridad (art. 15):** Rendimiento consistente, resiliencia ante errores y protección frente a ataques.\n8.  **Sistema de gestión de la calidad (art. 17):** Documentado y proporcional al tamaño del proveedor.\n9.  **Evaluación de la conformidad (art. 43):** Control interno (Anexo VI) para los puntos 2 a 8 del Anexo III. Los del punto 1 (biometría) pueden usar el control interno, pero requieren organismo notificado en los supuestos previstos en el artículo 43 y el Anexo VII.\n10. **Vigilancia poscomercialización (art. 72)** y **notificación de incidentes graves (art. 73)**.\n\n### Calendario de aplicación (tras el Ómnibus Digital)\n\n| Tipo de sistema | Introducción en el mercado o puesta en servicio | Cumplimiento |\n| :--- | :--- | :--- |\n| Prohibidos | — | Febrero 2025 |\n| Alto riesgo, Anexo I | Antes del 2 de agosto de 2026 | Solo si hay cambios significativos (agosto 2028) |\n| Alto riesgo, Anexo I | Después del 2 de agosto de 2026 | Agosto 2028 |\n| Alto riesgo, Anexo III | Antes del 2 de agosto de 2026 | Solo si hay cambios significativos (diciembre 2027) |\n| Alto riesgo, Anexo III | Después del 2 de agosto de 2026 | Diciembre 2027 |\n| Alto riesgo utilizado por autoridades públicas | Antes del 2 de agosto de 2026 | Agosto 2030 |\n| Transparencia del proveedor, art. 50(2) | Antes del 2 de agosto de 2026 | Diciembre 2026 |\n| Transparencia del proveedor, art. 50(2) | Después del 2 de agosto de 2026 | Agosto 2026 |\n| Resto de obligaciones de transparencia | Antes o después del 2 de agosto de 2026 | Agosto 2026 |\n| Modelos de IA de uso general (GPAI) | Antes del 2 de agosto de 2025 | Agosto 2027 |\n| Modelos de IA de uso general (GPAI) | Después del 2 de agosto de 2025 | Agosto 2026 |\n\n> La guía considera modificación de un GPAI la que supone más de 1/3 del entrenamiento sobre un modelo base publicado antes de agosto de 2025."
+    },
+    {
+      "title": "4. ANEXO I. Evaluación de la conformidad de los sistemas de IA de alto riesgo y autoridades de vigilancia del mercado",
+      "content": "Este anexo clarifica quién supervisa y cómo se evalúan los sistemas de alto riesgo. Las autoridades indicadas siguen el **Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial**: su designación definitiva dependerá de su aprobación y entrada en vigor.\n\n| Tipo de sistema | Ejemplos | Autoridad de vigilancia (España) | Evaluación de conformidad |\n| :--- | :--- | :--- | :--- |\n| **Anexo I (productos)** | Juguetes, ascensores, equipos a presión, equipos radioeléctricos, embarcaciones de recreo, productos sanitarios. | **Sectorial**: Ministerio de Industria, AESIA con la Secretaría de Estado de Telecomunicaciones, Consumo, Marina Mercante, Agencia Española del Medicamento. | Procedimiento según la legislación del producto. |\n| **Anexo III (finalidad)** | Infraestructuras críticas, educación, empleo, acceso a servicios públicos, servicios de emergencia. | **AESIA** | Autoevaluación. |\n| **Identificación biométrica limitada** | Biometría (Anexo III, punto 1). | **AESIA** | Autoevaluación u organismo notificado, según se apliquen o no normas armonizadas o especificaciones comunes. |\n| **Scoring crediticio y primas de seguros** | Solvencia, seguros. | **BCE y CNMV** / **DG de Seguros y Fondos de Pensiones** | Autoevaluación. |\n| **Aplicación de la ley y fronteras** | Identificación biométrica policial y de fronteras. | **AEPD** | Biometría: autoevaluación u organismo notificado. Resto: autoevaluación. |\n| **Administración de Justicia** | Sistemas judiciales. | **CGPJ** | Biometría: autoevaluación u organismo notificado. Resto: autoevaluación. |\n| **Procesos democráticos o electorales** | Fines electorales. | **AESIA** | Biometría: autoevaluación u organismo notificado. Resto: autoevaluación. |"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sistemas de alto riesgo",
+      "back": "Sistemas de IA permitidos pero sujetos a requisitos estrictos, como gestión de riesgos y calidad de datos, antes de su comercialización. Incluyen los productos del Anexo I y las finalidades del Anexo III."
+    },
+    {
+      "front": "Obligaciones de transparencia",
+      "back": "Requisito de informar a las personas cuando interactúan con un sistema de IA o cuando se genera contenido sintético, como las ultrafalsificaciones (deep fakes)."
+    },
+    {
+      "front": "Alfabetización en IA",
+      "back": "Tras el Ómnibus Digital es una medida de fomento (art. 4): la Comisión y los Estados miembros alentarán que el personal que opera y usa los sistemas de IA tenga un conocimiento suficiente en IA, según su formación y el contexto de uso."
+    },
+    {
+      "front": "Sandbox regulatorio",
+      "back": "Espacio controlado de pruebas supervisado por autoridades competentes para desarrollar, probar y validar sistemas innovadores de IA antes de su comercialización, conforme a un plan específico acordado con la autoridad."
+    },
+    {
+      "front": "AESIA",
+      "back": "Agencia Española de Supervisión de la Inteligencia Artificial. Según el Proyecto de Ley Orgánica, sería la autoridad de vigilancia del mercado de la mayoría de sistemas del Anexo III, junto a autoridades sectoriales como la AEPD, el CGPJ o el BCE y la CNMV."
+    },
+    {
+      "front": "Riesgo limitado (transparencia)",
+      "back": "Categoría de sistemas de IA (como chatbots o generadores de ultrafalsificaciones) sujetos a obligaciones específicas de transparencia, como informar al usuario de que interactúa con una IA."
+    },
+    {
+      "front": "Riesgo mínimo",
+      "back": "Categoría que engloba la mayoría de sistemas de IA (ej. videojuegos, filtros de spam). Solo se contemplan obligaciones básicas, como la alfabetización en IA."
+    },
+    {
+      "front": "Proveedor (provider)",
+      "back": "Persona física o jurídica, autoridad pública u organismo que desarrolla o hace desarrollar un sistema de IA o un modelo de IA de uso general y lo introduce en el mercado o lo pone en servicio bajo su propio nombre o marca."
+    },
+    {
+      "front": "Responsable del despliegue (deployer)",
+      "back": "Persona o entidad que utiliza un sistema de IA bajo su propia autoridad, salvo en una actividad personal de carácter no profesional."
+    },
+    {
+      "front": "Pequeñas empresas de mediana capitalización (SMC)",
+      "back": "Empresas que, sin ser pyme, tienen menos de 750 empleados y un volumen de negocios anual de hasta 150 millones EUR o un balance de hasta 129 millones EUR. Tras el Ómnibus Digital se benefician de particularidades de las pymes, como multas por la menor cuantía."
+    },
+    {
+      "front": "Evaluación de conformidad",
+      "back": "Proceso obligatorio para sistemas de alto riesgo que verifica si cumplen los requisitos del Reglamento antes de su comercialización, mediante control interno o con un organismo notificado."
+    },
+    {
+      "front": "Calendario del alto riesgo tras el Ómnibus",
+      "back": "Sistemas del Anexo III: diciembre 2027. Sistemas del Anexo I: agosto 2028. Los usados por autoridades públicas e introducidos antes del 2 de agosto de 2026: agosto 2030."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué sistemas de IA están prohibidos según el Reglamento?",
+      "options": [
+        "Los chatbots de atención al cliente",
+        "Los sistemas que manipulan de forma subliminal el comportamiento de una persona y pueden causarle daños",
+        "Los sistemas de recomendación de películas",
+        "Los filtros de spam"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué obligación tienen los responsables del despliegue de sistemas que generan ultrafalsificaciones (deep fakes)?",
+      "options": [
+        "No tienen ninguna obligación",
+        "Deben obtener una licencia especial",
+        "Deben hacer público que el contenido ha sido generado o manipulado artificialmente",
+        "Deben ser aprobados por un juez"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿A qué categoría pertenecen los sistemas de identificación biométrica remota en tiempo real en espacios de acceso público con fines de garantía del cumplimiento del Derecho?",
+      "options": [
+        "Riesgo mínimo",
+        "Alto riesgo",
+        "Riesgo limitado",
+        "Prácticas prohibidas (salvo excepciones)"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Según el Reglamento, ¿quién se considera 'Proveedor'?",
+      "options": [
+        "Quien usa la IA para fines profesionales.",
+        "Quien desarrolla o introduce el sistema en el mercado bajo su nombre o marca.",
+        "El distribuidor que vende el software.",
+        "El usuario final."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Cuál es una práctica prohibida por riesgo inaceptable?",
+      "options": [
+        "Chatbots sin supervisión.",
+        "Sistemas de priorización de emergencias.",
+        "Manipulación subliminal del comportamiento con riesgo de daño.",
+        "Gestión de tráfico con IA."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Cuándo asume el Responsable del despliegue las obligaciones del Proveedor?",
+      "options": [
+        "Al usar el sistema en varios países.",
+        "Si realiza una modificación sustancial del sistema.",
+        "Si lo usa para fines militares.",
+        "Si no actualiza el software."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué es un 'Sandbox regulatorio'?",
+      "options": [
+        "Un entorno controlado para pruebas e innovación supervisado por autoridades.",
+        "Un mecanismo de sanción.",
+        "Una base de datos de sistemas de alto riesgo.",
+        "Un software de código abierto."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Cuándo comienzan a aplicarse las prohibiciones de prácticas de riesgo inaceptable?",
+      "options": [
+        "Agosto 2026",
+        "Febrero 2025 (6 meses después de entrada en vigor)",
+        "Agosto 2030",
+        "Inmediatamente"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Tras el Ómnibus Digital, ¿cómo se configura la alfabetización en IA del artículo 4?",
+      "options": [
+        "Como una obligación sancionable para todo usuario final.",
+        "Como un requisito exclusivo de los modelos de IA de uso general.",
+        "Ha sido eliminada sin sustituirla.",
+        "Como una medida de fomento: la Comisión y los Estados miembros alentarán la formación del personal."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Según la versión 2.0 de la guía, ¿cuándo deben cumplir las obligaciones los sistemas de alto riesgo del Anexo III introducidos después del 2 de agosto de 2026?",
+      "options": [
+        "Diciembre 2027",
+        "Agosto 2026",
+        "Agosto 2028",
+        "Agosto 2030"
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Afectado",
+      "definition": "Toda persona física o jurídica que se encuentra bajo la influencia o es destinataria de un sistema de IA. Es un concepto distinto al de 'usuario final' o 'responsable del despliegue'."
+    },
+    {
+      "term": "Autoridad nacional competente",
+      "definition": "Organismo encargado de supervisar la aplicación y ejecución del Reglamento en cada Estado miembro: autoridades de vigilancia del mercado y autoridades notificantes. En España, su designación depende del Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA, que atribuye a la AESIA la mayoría de sistemas del Anexo III."
+    },
+    {
+      "term": "Ciclo de vida de la IA",
+      "definition": "Período completo de existencia del sistema, que abarca desde la fase de diseño inicial y recopilación de datos, hasta su retirada definitiva del mercado o puesta fuera de servicio."
+    },
+    {
+      "term": "Datos de entrenamiento",
+      "definition": "Conjunto de datos utilizados para ajustar los parámetros internos de un modelo de IA mediante técnicas de aprendizaje automático, permitiendo que el sistema aprenda patrones."
+    },
+    {
+      "term": "Datos de validación",
+      "definition": "Conjunto de datos distinto al de entrenamiento, utilizado para proporcionar una evaluación imparcial del modelo durante su desarrollo y ajustar hiperparámetros, evitando el sobreajuste."
+    },
+    {
+      "term": "Distribuidor",
+      "definition": "Cualquier persona física o jurídica de la cadena de suministro, distinta del proveedor o el importador, que comercializa un sistema de IA en el mercado de la Unión."
+    },
+    {
+      "term": "Entorno real",
+      "definition": "Contexto de uso cotidiano del sistema de IA fuera de las condiciones controladas de laboratorio o pruebas (sandbox), donde interactúa con usuarios y datos reales."
+    },
+    {
+      "term": "Exactitud (Accuracy)",
+      "definition": "Métrica que mide la capacidad del sistema para proporcionar resultados correctos o predecibles. Es un requisito clave en la documentación técnica de sistemas de alto riesgo."
+    },
+    {
+      "term": "Fabricante del producto",
+      "definition": "Entidad que integra un sistema de IA en un producto físico o software bajo su propio nombre o marca (ej. en juguetes, ascensores o productos sanitarios)."
+    },
+    {
+      "term": "IA de uso general (GPAI)",
+      "definition": "Modelo de IA entrenado con un gran volumen de datos, capaz de realizar de manera competente una gran variedad de tareas distintas y de adaptarse a ellas mediante configuración o entrenamiento posterior."
+    },
+    {
+      "term": "Identificación biométrica",
+      "definition": "Tratamiento automatizado de características físicas, fisiológicas o conductuales de una persona física para permitir su identificación única o autenticación."
+    },
+    {
+      "term": "Importador",
+      "definition": "Persona física o jurídica establecida en la UE que introduce en el mercado de la Unión un sistema de IA que lleva el nombre o marca de una persona física o jurídica de un tercer país."
+    },
+    {
+      "term": "Instrucciones de uso",
+      "definition": "Información obligatoria que acompaña al sistema de IA para informar al responsable del despliegue sobre su finalidad prevista, capacidades, limitaciones de rendimiento y medidas de supervisión humana."
+    },
+    {
+      "term": "Logs (Registros automáticos)",
+      "definition": "Capacidad técnica del sistema para grabar eventos durante su funcionamiento. Son esenciales para garantizar la trazabilidad de las decisiones y el funcionamiento del sistema post-comercialización."
+    },
+    {
+      "term": "Norma armonizada",
+      "definition": "Especificación técnica europea adoptada por organismos de normalización cuyo cumplimiento voluntario presupone la conformidad con los requisitos esenciales del Reglamento de IA."
+    },
+    {
+      "term": "Pequeña empresa de mediana capitalización (SMC)",
+      "definition": "Empresa que, sin ser pyme, tiene menos de 750 empleados y un volumen de negocios anual que no excede de 150 millones EUR o un balance general anual que no excede de 129 millones EUR. Tras el Ómnibus Digital se beneficia de la mayoría de particularidades de las pymes."
+    },
+    {
+      "term": "Plan de vigilancia poscomercialización",
+      "definition": "Sistema documentado que detalla cómo el proveedor recopilará y analizará activamente datos sobre el rendimiento del sistema de IA una vez este se encuentre en el mercado."
+    },
+    {
+      "term": "Representante autorizado",
+      "definition": "Persona física o jurídica establecida en la UE que ha sido designada por escrito por un proveedor de fuera de la UE para cumplir en su nombre las obligaciones establecidas en el Reglamento."
+    },
+    {
+      "term": "Sesgo algorítmico",
+      "definition": "Desviación sistemática y repetible en los resultados de un sistema de IA que crea resultados injustos, como privilegiar a un grupo de usuarios sobre otros de manera arbitraria."
+    },
+    {
+      "term": "Sistema de IA",
+      "definition": "Definición legal: Sistema basado en máquinas diseñado para funcionar con autonomía y que puede, para objetivos explícitos o implícitos, generar salidas como predicciones, recomendaciones o decisiones que influyan en entornos físicos o virtuales."
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/01-guia-introductoria-al-reglamento-de-ia.pdf",
+  "glossaryType": "didactic"
+}

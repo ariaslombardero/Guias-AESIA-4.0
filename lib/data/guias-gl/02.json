@@ -1,0 +1,252 @@
+{
+  "id": "02",
+  "title": "Guía práctica e exemplos para entender o regulamento de IA",
+  "summary": "A Guía 02 destaca a importancia de comprender o Regulamento europeo de IA desde un enfoque práctico. Proporciona ás pemes e startups un apoio para aclarar as esixencias normativas, usando 'casos de uso' transversais como fío condutor. A versión 2.0 (17/07/2026) incorpora as definicións do Ómnibus Dixital, como infracción xeneralizada e proba en condicións reais.",
+  "contentIndex": [
+    {
+      "title": "1. Preámbulo",
+      "content": "O Preámbulo e a Introdución ás guías técnicas da **Guía 02** destacan a importancia de comprender o Regulamento europeo de intelixencia artificial (RIA) desde un enfoque eminentemente práctico e didáctico.\n\nEsta guía foi concibida no marco do desenvolvemento do piloto español de \"sandbox\" regulatorio de IA, un contorno de probas controlado liderado pola Secretaría de Estado de Dixitalización e Intelixencia Artificial (SEDIA), co apoio continuo da Comisión Europea.\n\n### 🎯 Obxectivos principais\n\n*   **Apoio tanxible:** Proporcionar ás organizacións, con especial énfase nas pemes e startups, un apoio instrutivo que aclare as esixencias normativas.\n*   **Ponte estrutural:** Establecer unha conexión entre as guías introdutorias e o amplo catálogo de guías técnicas (como ciberseguridade, precisión e solidez).\n*   **Casos de uso transversais:** Utilizar exemplos prácticos como fío condutor para que os conceptos abstractos (avaliación de riscos, gobernanza de datos) sexan accesibles.\n*   **Madurez empresarial:** Lograr que o tecido empresarial desenvolva sistemas intrinsecamente seguros e fiables.\n\n> **Versión 2.0 (17/07/2026):** A guía foi actualizada conforme ao Ómnibus Dixital. Os exemplos son ilustrativos e non vinculantes."
+    },
+    {
+      "title": "2. Exemplos de sistemas de IA",
+      "content": "A Guía 02 selecciona cinco exemplos representativos de sistemas de intelixencia artificial de alto risco que ilustran de forma transversal a aplicación do Regulamento ao longo das distintas guías técnicas elaboradas no contorno do sandbox:\n\n1.  👁️ **Identificación biométrica no traballo** (Anexo III, apartado 1.a: identificación biométrica remota): Controla a asistencia dos empregados mediante cámaras, sen a súa participación activa. Se só verificase a identidade un a un para o acceso (verificación biométrica), non sería de alto risco.\n2.  📈 **Xestión de persoal (promoción)** (Anexo III, apartado 4.b): Deseñado para avaliar o rendemento histórico e actual dos traballadores e recomendar ascensos. Inflúe substancialmente nas retribucións e nas carreiras.\n3.  🏦 **Predición de risco de exclusión social** (Anexo III, apartado 5.a): Utilizado por administracións públicas para avaliar a admisibilidade a prestacións esenciais de asistencia pública e conceder, reducir ou retirar axudas, con impacto nas poboacións vulnerables.\n4.  💉 **Bomba de insulina intelixente** (Anexo I - Produtos sanitarios): Analiza constantemente a glicosa e administra insulina de forma automática. Un fallo técnico resulta crítico para o paciente.\n5.  🚨 **Detección de denuncias falsas** (Anexo III, apartado 6.c: garantía do cumprimento do Dereito): Axuda as autoridades garantes do cumprimento do Dereito a avaliar a fiabilidade das probas durante a investigación ou o axuizamento de delitos.",
+      "componentId": "HighRiskExplorer"
+    },
+    {
+      "title": "3. Definicións con exemplos (i)",
+      "content": "Para interpretar correctamente as obrigas do Regulamento europeo de IA, é imprescindible dominar as súas definicións legais (art. 3), incluídas as novas definicións introducidas polo Ómnibus Dixital. Os exemplos que as acompañan son ilustrativos e non vinculantes.\n\n### 🧠 Conceptos fundamentais\n\n*   **Sistema de intelixencia artificial:** Sistema baseado nunha máquina deseñado para funcionar con distintos niveis de autonomía, que infire a partir das entradas como xerar resultados (predicións, recomendacións ou decisións) que inflúen en contornos físicos ou virtuais.\n*   **Finalidade prevista:** O uso específico para o cal o provedor deseñou o sistema, definindo así o seu nivel de risco e o contexto permitido.\n\n### 🛒 Fases comerciais\n\n1.  **Introdución no mercado:** Primeira comercialización do sistema na Unión Europea.\n2.  **Comercialización:** Calquera tipo de subministración posterior, a título oneroso ou gratuíto.\n\n### ⚙️ Arquitectura física\n\n*   **Compoñente de seguridade:** Compoñente que cumpre unha función de seguridade (a súa finalidade prevista é previr ou mitigar riscos para a saúde e a seguridade das persoas ou dos bens) ou cuxo fallo pon en perigo a saúde e a seguridade das persoas ou dos bens (exemplo: sensor que avisa do fallo dunha bomba de insulina)."
+    },
+    {
+      "title": "3. Definicións con exemplos (ii)",
+      "content": "No desenvolvemento e na validación técnica, a xestión de datos e os aspectos de recoñecemento biométrico requiren unha atención especial.\n\n### 📊 Categorías de datos\n\nO Regulamento categoriza os datos en tres fases operativas:\n\n1.  **Datos de adestramento:** Usados para axustar os parámetros adestrables do modelo algorítmico inicial.\n2.  **Datos de validación:** Empregados para avaliar o modelo adestrado e axustar os seus hiperparámetros de forma iterativa.\n3.  **Datos de proba:** Aplicados ao final do ciclo para lograr unha avaliación independente do rendemento.\n\n### 🎭 Conceptos avanzados\n\n*   **Ultrafalsificación (deep fake):** Contido de imaxe, audio ou vídeo xerado ou manipulado por unha IA que se asemella a persoas, obxectos, lugares, entidades ou sucesos reais e que pode inducir a pensar que é auténtico.\n*   **Modelo de IA de uso xeral (GPAI):** Modelo adestrado cun gran volume de datos mediante autosupervisión a grande escala, capaz de realizar de forma competente unha gran variedade de tarefas (ex.: LLaMA ou GPT-4). Criterio indicativo: cálculo de adestramento superior a 10^23 FLOPs e que poida xerar linguaxe (texto ou audio) e converter texto en imaxe ou texto en vídeo.\n    *   ⚠️ **Risco sistémico:** Risco específico das capacidades de grande impacto dos modelos de uso xeral, con repercusións considerables no mercado da Unión. Presúmese se o adestramento supera os 10^25 FLOPs.\n\n### 🧬 Biometría\n*   **Identificación biométrica:** Comparación dos datos biométricos dunha persoa cos dunha base de datos para determinar a súa identidade.\n*   **Verificación biométrica:** Comparación un a un para autenticar que unha persoa é quen di ser. O exemplo de acceso ao traballo por verificación non é de alto risco.\n\n### 🆕 Novas definicións do Ómnibus Dixital\n*   **Infracción xeneralizada:** Acto ou omisión contrario ao Dereito da Unión que prexudica intereses colectivos de persoas de polo menos dous Estados membros distintos daquel onde se orixinou, ou cometido simultaneamente polo mesmo operador en polo menos tres Estados membros.\n*   **Proba en condicións reais:** Proba temporal dun sistema de IA para a súa finalidade prevista fóra dun laboratorio ou contorno simulado, para recadar datos fiables e comprobar a súa conformidade co Regulamento."
+    },
+    {
+      "title": "4. Introdución ás guías técnicas",
+      "content": "As guías técnicas nacen no **piloto de sandbox de IA español**, cuxo obxectivo é aclarar as obrigas do Regulamento para startups e pemes mediante a validación práctica das guías técnicas, concibidas como instrumentos orientativos e non vinculantes, e facilitar a transferencia de coñecemento ao ecosistema español de IA.\n\n### 👥 Operadores da cadea de valor\n\nO Regulamento impón distintas obrigas segundo o rol que se ocupe:\n\n*   **Provedor:** Entidade que desenvolve o sistema e o introduce no mercado baixo o seu propio nome.\n    *   Asume as cargas regulatorias máis esixentes (Sección 2).\n    *   Debe documentalo tecnicamente, establecer a gobernanza de datos e riscos, garantir a ciberseguridade, a solidez e a precisión e realizar a *avaliación da conformidade*.\n*   **Responsable do despregamento:** Persoa ou organización que utiliza activamente un sistema no seu propio contorno profesional.\n    *   Ten a obriga ineludible de asegurar unha correcta supervisión humana.\n    *   Debe conservar dilixentemente os arquivos de rexistros (logs).\n    *   Debe informar inmediatamente da existencia de incidentes graves que poñan en perigo os dereitos ou a saúde das persoas."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sistema de intelixencia artificial",
+      "back": "Sistema baseado nunha máquina deseñado para funcionar con distintos niveis de autonomía, que infire da información de entrada como xerar resultados de saída que inflúen en contornos físicos ou virtuais."
+    },
+    {
+      "front": "Introdución no mercado",
+      "back": "A primeira comercialización no mercado da Unión Europea dun sistema de IA ou dun modelo de IA de uso xeral."
+    },
+    {
+      "front": "Comercialización",
+      "back": "Toda subministración dun sistema de IA ou dun modelo de IA de uso xeral para a súa distribución ou utilización no mercado da Unión no transcurso dunha actividade comercial, a título oneroso ou gratuíto."
+    },
+    {
+      "front": "Finalidade prevista",
+      "back": "O uso para o que un provedor concibe un sistema de IA, incluídos o contexto e as condicións de uso concretos, segundo a información facilitada polo devandito provedor."
+    },
+    {
+      "front": "Compoñente de seguridade",
+      "back": "Compoñente dun produto ou sistema de IA que cumpre unha función de seguridade (previr ou mitigar riscos para a saúde e a seguridade das persoas ou dos bens) ou cuxo fallo pon en perigo a devandita saúde e seguridade."
+    },
+    {
+      "front": "Datos de adestramento",
+      "back": "Os datos usados para adestrar un sistema de intelixencia artificial mediante o axuste dos seus parámetros adestrables."
+    },
+    {
+      "front": "Ultrafalsificación (deep fake)",
+      "back": "Contido de imaxe, audio ou vídeo xerado ou manipulado por unha IA que se asemella a persoas, obxectos ou sucesos reais, inducindo a pensar erroneamente que son auténticos."
+    },
+    {
+      "front": "Modelo de IA de uso xeral (GPAI)",
+      "back": "Modelo de IA adestrado cun gran volume de datos utilizando autosupervisión a grande escala, que presenta un grao considerable de xeneralidade e é capaz de realizar múltiples tarefas distintas. Criterio indicativo: máis de 10^23 FLOPs de adestramento e capacidade de xerar linguaxe e converter texto en imaxe ou texto en vídeo."
+    },
+    {
+      "front": "Risco sistémico",
+      "back": "Risco específico das capacidades de grande impacto dos modelos de IA de uso xeral, con repercusións considerables no mercado da Unión. Asóciase a modelos cun custo computacional de adestramento superior a 10^25 FLOPs."
+    },
+    {
+      "front": "Ciclo de vida dun sistema de IA",
+      "back": "Secuencia estruturada das etapas polas que pasa o software, desde a definición dos requisitos iniciais ata a súa retirada, incluíndo deseño, validación, despregamento e operación. O Regulamento non o define, polo que esta descrición é orientativa."
+    },
+    {
+      "front": "Infracción xeneralizada",
+      "back": "Acto ou omisión contrario ao Dereito da Unión que prexudica intereses colectivos de persoas residentes en polo menos dous Estados membros distintos daquel en que se orixinou, ou cometido simultaneamente polo mesmo operador en polo menos tres Estados membros."
+    },
+    {
+      "front": "Incidente grave",
+      "back": "Evento no que o uso dun sistema de IA de alto risco provoca a morte ou danos graves para a saúde, alteracións graves en infraestruturas críticas ou vulneracións de dereitos fundamentais."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que diferenza existe normativamente entre 'Introdución no mercado' e 'Comercialización' segundo o Regulamento de IA?",
+      "options": [
+        "A comercialización é só para software libre, e a introdución no mercado para software de pagamento.",
+        "A introdución no mercado é a primeira vez que se ofrece na UE, mentres que a comercialización abrangue calquera subministración posterior.",
+        "A comercialización só se aplica aos responsables do despregamento, e a introdución aos distribuidores.",
+        "Non existe diferenza: ambos os termos son sinónimos exactos no Regulamento."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Cal dos seguintes sistemas é un exemplo de sistema de IA de alto risco contemplado na lexislación de harmonización (Anexo I)?",
+      "options": [
+        "Filtro de spam para correo electrónico.",
+        "Chatbot de atención á clientela dunha tenda de roupa.",
+        "Bomba de insulina intelixente (produto sanitario).",
+        "Videoxogo con intelixencia artificial xerativa."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "De acordo coa Guía 02, cal é o obxectivo primordial do piloto español de sandbox de IA?",
+      "options": [
+        "Multar as empresas que desenvolvan IA sen autorización previa.",
+        "Aclarar as obrigas do Regulamento para startups e pemes mediante a validación práctica das guías técnicas, orientativas e non vinculantes.",
+        "Substituír a lexislación europea de intelixencia artificial por normas puramente nacionais.",
+        "Prohibir o uso de modelos de intelixencia artificial de uso xeral (GPAI) en España."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que limiar de custo computacional define, como presunción xeral, que un modelo GPAI ten 'risco sistémico'?",
+      "options": [
+        "Superior a 10^12 FLOPs.",
+        "Superior a 10^21 FLOPs.",
+        "Superior a 10^23 FLOPs.",
+        "Superior a 10^25 FLOPs."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "No contexto da xestión de persoal, por que un sistema de IA que recomende promocións se considera de alto risco (Anexo III)?",
+      "options": [
+        "Porque pode predicir o futuro financeiro da empresa e afundir o mercado bolsista.",
+        "Porque inflúe de forma determinante nas relacións laborais, afectando a asignación de tarefas e as retribucións dos empregados.",
+        "Porque é un compoñente de seguridade física dun ascensor corporativo.",
+        "Porque utiliza tecnoloxía de código aberto."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo a versión 2.0 da Guía 02, un sistema que compara un a un os datos biométricos dun traballador cos que facilitou previamente para darlle acceso á empresa é:",
+      "options": [
+        "Un sistema de identificación biométrica remota de alto risco",
+        "Un sistema de verificación biométrica non incluído na categoría de alto risco",
+        "Unha práctica prohibida",
+        "Un sistema de categorización biométrica"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que nova definición incorpora a Guía 02 polo Ómnibus Dixital para actos que prexudican intereses colectivos en varios Estados membros?",
+      "options": [
+        "Risco sistémico",
+        "Infracción xeneralizada",
+        "Modificación substancial",
+        "Incidente grave"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que termo describe o contido audiovisual manipulado por IA que induce erroneamente a pensar que é auténtico (p. ex. un vídeo falso dun político)?",
+      "options": [
+        "Verificación biométrica.",
+        "Datos de entrada anómalos.",
+        "Ultrafalsificación (deep fake).",
+        "Redundancia algorítmica."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "A partir do concepto de 'Finalidade prevista', quen é o principal responsable de definila e concibila?",
+      "options": [
+        "O provedor do sistema de IA.",
+        "O responsable do despregamento (usuario final).",
+        "O organismo notificado que realiza a auditoría.",
+        "O comité de expertos da Comisión Europea."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "No caso de uso sobre a 'Predición de risco de exclusión social e acceso a axudas', a que categoría de risco e anexo pertence?",
+      "options": [
+        "Risco mínimo (sistemas con obrigas de transparencia lixeiras).",
+        "Sistemas prohibidos (art. 5).",
+        "Alto risco, Anexo III (acceso e goce de servizos públicos e privados esenciais).",
+        "Alto risco, Anexo I (compoñentes de seguridade de vehículos)."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Sistema de intelixencia artificial (IA)",
+      "definition": "Sistema baseado nunha máquina, deseñado para funcionar con autonomía, que infire da información de entrada como xerar predicións, decisións ou contidos que inflúen no contorno."
+    },
+    {
+      "term": "Introdución no mercado",
+      "definition": "A primeira comercialización no mercado da Unión dun sistema de IA ou dun modelo de IA de uso xeral."
+    },
+    {
+      "term": "Comercialización",
+      "definition": "Toda subministración dun sistema de IA para a súa distribución ou utilización no mercado da Unión, a título oneroso ou gratuíto."
+    },
+    {
+      "term": "Finalidade prevista",
+      "definition": "Uso para o que o provedor concibe un sistema de IA, segundo a información facilitada nas instrucións ou no material técnico."
+    },
+    {
+      "term": "Compoñente de seguridade",
+      "definition": "Elemento dun produto ou sistema de IA que cumpre unha función de seguridade (previr ou mitigar riscos para a saúde e a seguridade) ou cuxo fallo pon en perigo a saúde e a seguridade das persoas ou dos bens."
+    },
+    {
+      "term": "Datos de adestramento",
+      "definition": "Conxunto de datos utilizados na fase de desenvolvemento para adestrar un sistema de IA mediante o axuste iterativo dos seus parámetros adestrables."
+    },
+    {
+      "term": "Datos de validación",
+      "definition": "Datos usados durante o adestramento para avaliar o desempeño temporal do modelo e axustar os seus hiperparámetros non adestrables."
+    },
+    {
+      "term": "Datos de proba",
+      "definition": "Conxunto de datos independentes utilizados para proporcionar unha avaliación final e obxectiva do rendemento do sistema adestrado."
+    },
+    {
+      "term": "Ultrafalsificación (deep fake)",
+      "definition": "Contido de imaxe, audio ou vídeo xerado ou manipulado que se asemella a eventos reais con gran fidelidade, inducindo a engano sobre a súa autenticidade."
+    },
+    {
+      "term": "Modelo de IA de uso xeral (GPAI)",
+      "definition": "Modelo adestrado cun gran volume de datos mediante autosupervisión a grande escala, cun grao considerable de xeneralidade e capaz de realizar de maneira competente unha gran variedade de tarefas distintas."
+    },
+    {
+      "term": "Risco sistémico",
+      "definition": "Risco específico das capacidades de grande impacto dos modelos de IA de uso xeral, con repercusións considerables no mercado da Unión; asóciase a un custo de adestramento superior a 10^25 FLOPs."
+    },
+    {
+      "term": "Ciclo de vida dun sistema de IA",
+      "definition": "Secuencia temporal desde a definición dos requisitos de deseño iniciais do software ata a súa retirada ou desmantelamento definitivo. Termo non definido no Regulamento; descrición orientativa."
+    },
+    {
+      "term": "Identificación biométrica",
+      "definition": "Recoñecemento automatizado de características físicas, fisiolóxicas ou condutuais para establecer a identidade comparando cunha base de datos (1 a moitos)."
+    },
+    {
+      "term": "Verificación biométrica",
+      "definition": "Proceso de comprobación automatizada que asegura que unha persoa física é realmente a persoa que afirma ser (comparación 1 a 1)."
+    },
+    {
+      "term": "Provedor",
+      "definition": "Persoa ou entidade que desenvolve ou manda desenvolver un sistema de IA para introducilo no mercado baixo a súa propia marca ou nome."
+    },
+    {
+      "term": "Infracción xeneralizada",
+      "definition": "Acto ou omisión contrario ao Dereito da Unión que prexudica intereses colectivos de persoas residentes en polo menos dous Estados membros distintos daquel en que se orixinou, ou cometido simultaneamente polo mesmo operador en polo menos tres Estados membros."
+    },
+    {
+      "term": "Proba en condicións reais",
+      "definition": "Proba temporal dun sistema de IA para a súa finalidade prevista en condicións reais, fóra dun laboratorio ou contorno de simulación, para recadar datos fiables e comprobar a súa conformidade co Regulamento."
+    }
+  ]
+}

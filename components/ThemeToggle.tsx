@@ -1,18 +1,24 @@
 "use client";
 
 import { useTheme } from "@/components/ThemeProvider";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
 import { Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function ThemeToggle() {
     const { theme, toggleTheme } = useTheme();
     const isDark = theme === "dark";
+    const { language } = useLanguage();
+    const label = isDark
+        ? pick(language, { es: "Activar modo claro", gl: "Activar o modo claro" })
+        : pick(language, { es: "Activar modo oscuro", gl: "Activar o modo escuro" });
 
     return (
         <button
             onClick={toggleTheme}
-            aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
-            title={isDark ? "Activar modo claro" : "Activar modo oscuro"}
+            aria-label={label}
+            title={label}
             className="flex shrink-0 items-center justify-center w-9 h-9 rounded-full border backdrop-blur-xl shadow-sm transition-colors bg-white/90 dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white"
         >
             <AnimatePresence mode="wait" initial={false}>

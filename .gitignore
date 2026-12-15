@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Solo en local (no se suben a GitHub): configuración de Claude y documentos de trabajo
+.claude/
+docs/

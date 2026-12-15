@@ -2,40 +2,69 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, X, ArrowRight } from "lucide-react";
+import { Check, X } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
 
-const examples = [
-    { text: "Un filtro de spam (correo electrónico)", category: "Mínimo" },
-    { text: "Un chatbot de atención al cliente", category: "Limitado" },
-    { text: "Un sistema de puntuación social (social scoring)", category: "Inaceptable (Prohibido)" },
-    { text: "Un software para selección de CV en una empresa", category: "Alto" },
-    { text: "Generador de deepfakes", category: "Limitado" },
-    { text: "Categorización biométrica sensible", category: "Inaceptable (Prohibido)" },
+type Category = "prohibited" | "high" | "transparency" | "rest";
+
+// Ejemplos y categorías según la Guía 01 de la AESIA, v2.0, apartado 2.3.
+const EXAMPLES: { category: Category; es: string; gl: string }[] = [
+    { category: "rest", es: "Un filtro de spam para el correo electrónico", gl: "Un filtro de spam para o correo electrónico" },
+    { category: "transparency", es: "Un chatbot de atención al cliente", gl: "Un chatbot de atención á clientela" },
+    { category: "prohibited", es: "Un sistema de puntuación social que perjudica a personas en ámbitos ajenos al observado", gl: "Un sistema de puntuación social que prexudica persoas en ámbitos alleos ao observado" },
+    { category: "high", es: "Un software para seleccionar currículos en una empresa", gl: "Un software para seleccionar currículos nunha empresa" },
+    { category: "transparency", es: "Un generador de ultrafalsificaciones (deep fakes)", gl: "Un xerador de ultrafalsificacións (deep fakes)" },
+    { category: "high", es: "Un sistema de IA que es componente de seguridad de un ascensor", gl: "Un sistema de IA que é compoñente de seguridade dun ascensor" },
+    { category: "prohibited", es: "Un sistema que manipula de forma subliminal el comportamiento y puede causar daños", gl: "Un sistema que manipula de forma subliminal o comportamento e pode causar danos" },
+    { category: "rest", es: "La IA de un videojuego", gl: "A IA dun videoxogo" },
 ];
 
-const levels = [
-    { name: "Prohibido", color: "bg-red-100 hover:bg-red-200 text-red-700 font-bold", border: "border-red-400" },
-    { name: "Alto", color: "bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold", border: "border-orange-400" },
-    { name: "Limitado", color: "bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-bold", border: "border-yellow-400" },
-    { name: "Mínimo", color: "bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold", border: "border-emerald-400" },
+const LEVELS: { id: Category; color: string; border: string }[] = [
+    { id: "prohibited", color: "bg-red-100 hover:bg-red-200 text-red-700 font-bold", border: "border-red-400" },
+    { id: "high", color: "bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold", border: "border-orange-400" },
+    { id: "transparency", color: "bg-yellow-100 hover:bg-yellow-200 text-yellow-700 font-bold", border: "border-yellow-400" },
+    { id: "rest", color: "bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold", border: "border-emerald-400" },
 ];
+
+const TEXT = {
+    es: {
+        labels: { prohibited: "Prohibido", high: "Alto", transparency: "Transparencia", rest: "Resto" } as Record<Category, string>,
+        done: "🏆 ¡Actividad completada!",
+        identified: "Has conseguido identificar:",
+        source: "Fuente: Guía 01 de la AESIA, v2.0, apartado 2.3",
+        restart: "Reiniciar",
+        heading: "Clasificador de riesgos",
+        correct: "¡Correcto!",
+        incorrect: "Incorrecto",
+    },
+    gl: {
+        labels: { prohibited: "Prohibido", high: "Alto", transparency: "Transparencia", rest: "Resto" } as Record<Category, string>,
+        done: "🏆 Actividade completada!",
+        identified: "Conseguiches identificar:",
+        source: "Fonte: Guía 01 da AESIA, v2.0, apartado 2.3",
+        restart: "Reiniciar",
+        heading: "Clasificador de riscos",
+        correct: "Correcto!",
+        incorrect: "Incorrecto",
+    },
+};
 
 export function RiskClassifier() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const examples = EXAMPLES.map(e => ({ category: e.category, text: pick(language, e) }));
     const [currentExample, setCurrentExample] = useState(0);
     const [status, setStatus] = useState<"pending" | "correct" | "incorrect">("pending");
     const [score, setScore] = useState(0);
     const [finished, setFinished] = useState(false);
 
-    const handleAnswer = (level: string) => {
+    const handleAnswer = (level: Category) => {
         if (finished) return;
 
         const correctCategory = examples[currentExample].category;
 
-        let isCorrect = false;
-        if (level === "Prohibido" && correctCategory === "Inaceptable (Prohibido)") isCorrect = true;
-        if (level === "Alto" && correctCategory === "Alto") isCorrect = true;
-        if (level === "Limitado" && correctCategory === "Limitado") isCorrect = true;
-        if (level === "Mínimo" && correctCategory === "Mínimo") isCorrect = true;
+        const isCorrect = level === correctCategory;
 
         if (isCorrect) {
             setStatus("correct");
@@ -57,12 +86,12 @@ export function RiskClassifier() {
     if (finished) {
         return (
             <div className="my-8 max-w-lg mx-auto p-8 bg-blue-50 text-center rounded-xl border border-blue-200 shadow-md">
-                <h3 className="text-2xl font-bold text-blue-900 mb-4">🏆 ¡Actividad Completada!</h3>
+                <h3 className="text-2xl font-bold text-blue-900 mb-4">{tx.done}</h3>
                 <p className="text-lg text-blue-700 mb-2 font-medium">
-                    Has conseguido identificar:
+                    {tx.identified}
                 </p>
                 <div className="text-5xl font-black text-blue-600 mb-4">{score} / {examples.length}</div>
-                <p className="text-sm text-blue-500 italic">"¡Dominas los niveles de riesgo!"</p>
+                <p className="text-sm text-blue-500 italic">{tx.source}</p>
                 <button
                     onClick={() => {
                         setScore(0);
@@ -71,7 +100,7 @@ export function RiskClassifier() {
                     }}
                     className="mt-6 px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
                 >
-                    Reiniciar
+                    {tx.restart}
                 </button>
             </div>
         );
@@ -89,7 +118,7 @@ export function RiskClassifier() {
 
             <div className="p-8 pb-4">
                 <h3 className="text-sm uppercase tracking-wider text-slate-400 font-bold mb-2 text-center">
-                    Clasificador de Riesgos
+                    {tx.heading}
                 </h3>
                 <div className="h-24 flex items-center justify-center">
                     <AnimatePresence mode="wait">
@@ -100,7 +129,7 @@ export function RiskClassifier() {
                             exit={{ opacity: 0, y: -10 }}
                             className="text-xl font-bold text-slate-800 text-center leading-snug"
                         >
-                            "{examples[currentExample].text}"
+                            «{examples[currentExample].text}»
                         </motion.h4>
                     </AnimatePresence>
                 </div>
@@ -108,26 +137,26 @@ export function RiskClassifier() {
                 <div className="flex justify-center mt-2 mb-6 h-6">
                     {status === "correct" && (
                         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center text-emerald-600 font-bold bg-emerald-50 px-3 py-1 rounded-full text-sm">
-                            <Check className="w-4 h-4 mr-1" /> ¡Correcto!
+                            <Check className="w-4 h-4 mr-1" /> {tx.correct}
                         </motion.span>
                     )}
                     {status === "incorrect" && (
                         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center text-red-600 font-bold bg-red-50 px-3 py-1 rounded-full text-sm">
-                            <X className="w-4 h-4 mr-1" /> Incorrecto ({examples[currentExample].category})
+                            <X className="w-4 h-4 mr-1" /> {tx.incorrect} ({tx.labels[examples[currentExample].category]})
                         </motion.span>
                     )}
                 </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 p-6 bg-slate-50 border-t border-slate-100">
-                {levels.map((level) => (
+                {LEVELS.map((level) => (
                     <button
-                        key={level.name}
-                        onClick={() => handleAnswer(level.name)}
+                        key={level.id}
+                        onClick={() => handleAnswer(level.id)}
                         disabled={status !== "pending"}
                         className={`py-3 px-4 rounded-lg border-2 ${level.border} ${level.color} transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none shadow-sm`}
                     >
-                        {level.name}
+                        {tx.labels[level.id]}
                     </button>
                 ))}
             </div>

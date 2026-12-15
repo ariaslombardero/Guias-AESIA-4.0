@@ -1,0 +1,184 @@
+{
+  "id": "06",
+  "title": "Guía de supervisión humana",
+  "summary": "Esta guía propón, de maneira orientativa, posibles medidas para garantir unha supervisión humana efectiva nos sistemas de IA de alto risco, conforme ao artigo 14 do Regulamento. Aborda o deseño de interfaces humano-máquina adecuadas, o establecemento de modelos de gobernanza e a capacitación das persoas encargadas da supervisión. O seu obxectivo é asegurar que estas persoas poidan interpretar correctamente os resultados, detectar o nesgo de automatización (a confianza excesiva no sistema) e teñan a capacidade e a autoridade para interviren ou deteren o sistema se se detectan riscos para a saúde, a seguridade ou os dereitos fundamentais. A versión 2.0 (xullo de 2026) adopta o termo «supervisión humana» e adáptase ao Ómnibus dixital.",
+  "contentIndex": [
+    {
+      "title": "Introdución e concepto de supervisión humana na intelixencia artificial",
+      "content": "A supervisión humana na intelixencia artificial (IA) concíbese como un conxunto fundamental de medidas e capacidades que deben integrarse nos sistemas de IA de alto risco (HRAIS).\n\n### 🛡️ Obxectivo da supervisión\n\nO obxectivo primordial destas medidas é **previr e minimizar os riscos asociados á tecnoloxía**, protexendo así a saúde, a seguridade e os dereitos fundamentais das persoas físicas.\n\nO Regulamento europeo de intelixencia artificial dedica o **artigo 14** integramente a regular esta supervisión humana, establecendo as bases para que os sistemas *non operen de forma completamente autónoma sen control*.\n\n### 🧠 A falibilidade da IA e o 'nesgo de automatización'\n\nA necesidade desta supervisión radica en que a IA non é infalible e as súas decisións poden ter impactos drásticos. Un sistema pode cometer erros que unha persoa podería identificar grazas á súa comprensión do contexto e ao sentido común.\n\n*   **O risco do nesgo de automatización:** O ser humano tende a confiar en exceso nos sistemas automatizados, asumindo que a máquina sempre ten razón e perdendo a capacidade crítica para detectar fallos.\n\nPor iso, resulta vital que a supervisión non sexa unha mera formalidade, senón unha **supervisión activa, informada e crítica** que actúe como última barreira de defensa fronte a comportamentos anómalos ou discriminatorios xerados por algoritmos.\n\n> 📌 **Versión 2.0 (17 de xullo de 2026):** a guía pasa a titularse «Supervisión humana», en lugar de «Vixilancia humana», e presenta as súas medidas como *posibles medidas* de carácter orientativo. Foi actualizada conforme ao Ómnibus dixital que modifica o Regulamento de IA."
+    },
+    {
+      "title": "Requisitos do regulamento de intelixencia artificial (artigo 14)",
+      "content": "O artigo 14 do Regulamento europeo de IA detalla de forma exhaustiva os requisitos que deben cumprir os sistemas de alto risco para garantir unha supervisión humana efectiva.\n\n### ⚙️ Deseño e clasificación de medidas\n\n1.  **Deseño eficaz:** Os sistemas deben ser deseñados e desenvolvidos para que, durante o seu uso, poidan ser vixiados de maneira eficaz por persoas físicas.\n2.  **Clasificación das medidas de supervisión:**\n    *   Aquelas que o *provedor* debe integrar directamente no sistema desde a súa concepción.\n    *   Aquelas que o *responsable do despregamento* debe implantar no seu contorno operativo.\n\n### 🧑‍💻 Requisitos para as persoas encargadas\n\nUn aspecto crucial é o entendemento e a autonomía das persoas encargadas da supervisión. Estas deben:\n\n*   **Comprender:** As capacidades e limitacións do sistema.\n*   **Interpretar:** Correctamente os resultados de saída utilizando as ferramentas de interpretación dispoñibles.\n*   **Ser conscientes:** Do risco do *nesgo de automatización* para non dependeren cegamente da máquina.\n\n### 🛑 Autonomía de decisión e identificación biométrica\n\nDébeselles outorgar a **autonomía necesaria** para:\n*   Decidir non utilizar o sistema nunha situación concreta.\n*   Ignorar ou reverter os resultados.\n*   Interromper o funcionamento do sistema mediante un **'botón de parada'** que o deteña de forma segura.\n\n> 🔍 **Sistemas de identificación biométrica remota:** Teñen un requisito moi estrito. O seu uso non pode dar lugar a accións que afecten ás persoas sen que *polo menos dúas persoas físicas competentes* verificasen e confirmasen a identificación por separado. Este requisito non se aplica aos sistemas utilizados con fins de garantía do cumprimento do Dereito, migración, control fronteirizo ou asilo cando o Dereito nacional ou da Unión o considere desproporcionado.\n\n### 🪪 Identificación fronte a verificación biométrica (novidade v2.0)\n\n*   **Identificación biométrica (1:N):** determina a identidade dunha persoa sen que esta a declare previamente, comparando os seus datos biométricos cunha base de datos de referencias (por exemplo, control fronteirizo).\n*   **Verificación biométrica (1:1):** confirma que unha persoa é quen afirma ser comparando a captura cos datos que ela mesma achegou antes (por exemplo, a alta dixital bancaria con selfie e DNI, con proba de vida).\n*   O requisito do artigo 14.5 refírese aos sistemas de **identificación biométrica remota** (anexo III, punto 1, letra a)."
+    },
+    {
+      "title": "Medidas aplicables para a supervisión humana: gobernanza e interface (HMI)",
+      "content": "Para levar á práctica os requisitos normativos, a guía propón, de maneira orientativa, unha serie de posibles medidas operativas e de deseño.\n\n### 🏢 Modelo de gobernanza\n\nO modelo de gobernanza establece unha *estrutura organizativa, procedementos claros e un plan de formación continua* para o uso adecuado do sistema.\n\n*   Convén dispoñer dun marco de xestión de riscos e realizar avaliacións periódicas dos riscos e do impacto do sistema ao longo de todo o seu ciclo de vida, especialmente cando está en uso.\n*   **Roles:** O *provedor* terá un modelo de gobernanza durante a construción e o uso do sistema e proporcionará as directrices de gobernanza; o *responsable do despregamento* adaptaraas á súa estrutura organizativa e aos seus procedementos.\n\n### 🖥️ Interface humano-máquina (HMI)\n\nOutra medida esencial é habilitar unha interface humano-máquina (HMI) adecuada. A información debe reflectirse en interfaces comprensibles que permitan monitorizar o comportamento da IA.\n\n*   **Adaptabilidade aos perfís:** A HMI debe estar deseñada considerando os distintos niveis de interlocución.\n    *   *Perfís técnicos:* Monitorizan as métricas do modelo (perspectiva de rendemento).\n    *   *Usuarios de negocio / perfís médicos:* Toman a decisión final (linguaxe natural para o cumprimento de políticas).\n*   **Documentación:** Todas as medidas técnicas de supervisión deben estar documentadas para facilitar a súa avaliación."
+    },
+    {
+      "title": "Concienciación, graos de autonomía e documentación técnica",
+      "content": "### 🚩 Concienciación mediante erro forzado\n\nPara combater o *nesgo de automatización*, a guía propón que o sistema poida incluír un modo de **erro forzado** que xere de maneira controlada e deliberada algunhas saídas erróneas.\n*   **Obxectivo:** Avaliar o criterio e o posible exceso de confianza das persoas que utilizarán o sistema e, así, a súa capacidade de supervisión.\n*   **Onde:** Só en contornos de probas ou como actividade de formación antes da saída a produción; activalo en produción induciría a un erro real.\n\n### 🤖 Graos de autonomía ('Human in/on the loop')\n\nO nivel de autonomía do sistema defínese no modelo de gobernanza. A guía distingue tres niveis:\n\n1.  **Human in Command (HIC):** O nivel máis global, que ha de terse sempre en conta: un ser humano é o responsable último e toma as decisións críticas no funcionamento do sistema de IA.\n2.  **Human in the Loop (HITL):** Supervisión *ex ante*: unha persoa intervén en cada acción do sistema, que queda parcialmente automatizada. É o nivel que adoita recomendarse nos casos de alto risco (por exemplo, o médico valida ou axusta cada dose que propón a bomba de insulina).\n3.  **Human on the Loop (HOTL):** Supervisión *ex post*: a acción está totalmente automatizada e a intervención humana prodúcese a posteriori, coa posibilidade de revertela. Non é especialmente recomendable en alto risco, polo seu impacto dificilmente reversible sobre os dereitos fundamentais.\n\nCon independencia do nivel, o sistema **pode** dispoñer dun mecanismo de desactivación inmediata, sen prexuízo dun plan de continuidade do negocio (na versión 1.0 a guía dicía «debe»). Isto non substitúe o requisito do artigo 14.4.e: poder intervir ou interromper o sistema mediante un botón de parada ou un procedemento similar. O sistema rexistra tanto a acción proposta ou executada polo sistema como a executada finalmente pola persoa responsable (guía de rexistros).\n\n### 📄 Documentación técnica (artigo 11)\n\nAs medidas de supervisión humana deben reflectirse na documentación técnica do sistema: manuais de usuario e técnicos cos mecanismos de supervisión, o nivel de autonomía definido e os procedementos do modelo de gobernanza. Esta documentación demostra ante as autoridades competentes como cumpre o sistema o artigo 14.\n\n> 📌 As pemes, incluídas as empresas emerxentes, e, tras o Ómnibus, as pequenas empresas de mediana capitalización poden facilitar a documentación técnica do anexo IV de forma simplificada.",
+      "componentId": "HumanOversightLevels"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Cal é o obxectivo principal da supervisión humana nos sistemas de IA de alto risco?",
+      "back": "Previr e minimizar os riscos para a saúde, a seguridade e os dereitos fundamentais das persoas que poidan derivarse do uso da IA."
+    },
+    {
+      "front": "Que artigo do Regulamento europeo de IA (AI Act) regula especificamente a supervisión humana?",
+      "back": "O artigo 14 do Regulamento europeo de intelixencia artificial."
+    },
+    {
+      "front": "Que se entende por 'nesgo de automatización' no contexto da IA?",
+      "back": "É a tendencia humana a confiar en exceso no sistema de IA, asumindo que sempre ten razón, o que diminúe a capacidade crítica do supervisor."
+    },
+    {
+      "front": "Que é a medida de 'erro forzado' proposta na guía?",
+      "back": "Consiste en xerar de maneira controlada saídas erróneas do sistema, só en contornos de proba ou formación, para avaliar o criterio e o posible exceso de confianza de quen o supervisa."
+    },
+    {
+      "front": "Que requisito excepcional esixe o Regulamento para os sistemas de identificación biométrica remota?",
+      "back": "Non se pode tomar ningunha acción baseada na IA sen que polo menos dúas persoas físicas competentes verificasen e confirmasen a identificación por separado."
+    },
+    {
+      "front": "En que consiste o nivel de autonomía 'Human in the Loop' (HITL)?",
+      "back": "É a supervisión ex ante: unha persoa intervén en cada acción do sistema e valida a decisión antes de executala. É o nivel que adoita recomendarse en alto risco."
+    },
+    {
+      "front": "Que diferenza o 'Human on the Loop' (HOTL) do HITL?",
+      "back": "En HOTL a acción está totalmente automatizada e a intervención humana prodúcese a posteriori (ex post), coa posibilidade de revertela; en HITL unha persoa valida cada acción antes (ex ante)."
+    },
+    {
+      "front": "Que significa 'Human in Command' (HIC)?",
+      "back": "É o nivel máis global de supervisión: un ser humano é o responsable último e toma as decisións críticas no funcionamento do sistema de IA."
+    },
+    {
+      "front": "Que papel xoga a interface humano-máquina (HMI) na supervisión humana?",
+      "back": "Permite que os usuarios (técnicos e non técnicos) poidan comprender, monitorizar e supervisar as métricas e decisións do sistema de IA a través dunha linguaxe adaptada."
+    },
+    {
+      "front": "Que capacidade crítica debe proporcionar obrigatoriamente un sistema de IA de alto risco ao supervisor humano?",
+      "back": "A capacidade de intervir no sistema ou de interromper o seu funcionamento de forma segura (por exemplo, mediante un 'botón de parada')."
+    },
+    {
+      "front": "Que diferenza hai entre identificación biométrica e verificación biométrica segundo a guía 06 (v2.0)?",
+      "back": "A identificación é unha procura un a varios (1:N) para determinar quen é unha persoa sen que o declare; a verificación é unha comparación un a un (1:1) para confirmar que é quen afirma ser (por exemplo, alta bancaria con selfie e DNI)."
+    },
+    {
+      "front": "Que é o 'modelo de gobernanza' dun sistema de IA?",
+      "back": "Unha estrutura organizativa que inclúe procedementos, responsabilidades, xestión de riscos e plans formativos para as persoas que interactúan co sistema."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A que aspecto fundamental está dedicado o artigo 14 do Regulamento de intelixencia artificial?",
+      "options": [
+        "Ciberseguridade e cifraxe de datos",
+        "Xeración e conservación de rexistros",
+        "Supervisión humana",
+        "Creación de modelos de uso xeral"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cal é un dos principais motivos polos que a IA require supervisión humana segundo a Guía 06?",
+      "options": [
+        "Porque a IA non require bases de datos para funcionar",
+        "Porque a intelixencia artificial non é infalible e carece do sentido común humano",
+        "Para acelerar a velocidade de procesamento dos algoritmos",
+        "Para reducir o custo enerxético dos servidores na nube"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que nome recibe o fenómeno polo cal unha persoa asume que a máquina sempre ten razón, perdendo a súa capacidade crítica?",
+      "options": [
+        "Nesgo de confirmación",
+        "Nesgo de datos",
+        "Nesgo algorítmico",
+        "Nesgo de automatización"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Cantas persoas físicas deben verificar por separado un resultado de identificación biométrica remota antes de tomar unha acción?",
+      "options": [
+        "Polo menos unha persoa",
+        "Polo menos dúas persoas",
+        "Depende do comité de dirección",
+        "Non require verificación humana, é automático"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que medida se utiliza para combater o nesgo de automatización xerando equivocacións controladas durante as probas?",
+      "options": [
+        "Modelo de gobernanza",
+        "Human in the loop",
+        "Erro forzado",
+        "Auditoría técnica"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Como se denomina o nivel no que a acción do sistema está totalmente automatizada e a intervención humana se realiza a posteriori, podendo revertela?",
+      "options": [
+        "Human on the Loop (HOTL)",
+        "Human in the Loop (HITL)",
+        "Human in Command (HIC)",
+        "Human Automation (HA)"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que acción específica esixe o Regulamento que o supervisor humano poida levar a cabo en caso de emerxencia?",
+      "options": [
+        "Desinstalar o software",
+        "Interromper o sistema premendo un 'botón de parada' ou procedemento similar",
+        "Reescribir o código fonte do algoritmo",
+        "Borrar todos os datos de adestramento"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo a versión 2.0 da guía 06, o mecanismo de desactivación inmediata do sistema (sen prexuízo do botón de parada do artigo 14.4.e):",
+      "options": [
+        "É obrigatorio en todos os sistemas de IA de alto risco.",
+        "Está prohibido nos sistemas con nivel Human-in-the-loop.",
+        "Só se lles esixe aos sistemas de identificación biométrica remota.",
+        "É unha medida que o sistema pode incorporar, xunto a un plan de continuidade do negocio."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que debe facer a persoa encargada da supervisión ante calquera situación concreta se detecta anomalías?",
+      "options": [
+        "Ignorar a máquina e continuar",
+        "Decidir non utilizar o sistema, ou descartar, invalidar ou reverter os resultados",
+        "Notificar exclusivamente ao fabricante sen deter a IA",
+        "Agardar á seguinte actualización de software"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Para asegurar que as persoas sen perfil técnico poidan supervisar correctamente o sistema, que elemento debe habilitarse de forma adecuada?",
+      "options": [
+        "Unha interface humano-máquina (HMI) adaptada ao seu nivel de interlocución",
+        "Acceso directo á base de datos SQL",
+        "Permisos para editar os hiperparámetros do modelo",
+        "Acceso ao código fonte aberto (open source)"
+      ],
+      "correctAnswer": 0
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/06-guia-vigilancia-humana.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Ciclo de vida",
+      "definition": "O ciclo de vida dun sistema de IA son as fases polas que pasa o devandito sistema desde a súa concepción ata que é retirado. Os estándares [ISO/IEC 22989] e [ISO/IEC 5338] definen en profundidade cales son, desde o punto de vista normativo, as fases do ciclo de vida dun sistema baseado en IA. Por exemplo, na [ISO/IEC 22989:2022, cláusula 6.1] defínense fundamentalmente os seguintes estadios na vida dun sistema baseado en IA: concepción; deseño e desenvolvemento; verificación e validación do produto ou servizo; despregamento; funcionamento e supervisión; reavaliación; retirada ou desmantelamento. Fonte: ISO.org"
+    }
+  ]
+}

@@ -5,39 +5,87 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Bug, EyeOff, Lock, Unlock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const threats = [
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+const threats_ES = [
     {
         id: "poisoning",
         title: "Envenenamiento (Data Poisoning)",
         icon: Bug,
         color: "text-green-400",
-        description: "El atacante inyecta datos maliciosos en el conjunto de entrenamiento para corromper el aprendizaje del modelo.",
-        defense: "Validación estricta de datos, limpieza y detección de anomalías antes del entrenamiento."
+        description: "El atacante introduce datos maliciosos o manipulados en el conjunto de entrenamiento para alterar el aprendizaje del modelo o insertar puertas traseras.",
+        defense: "Control de versiones de las fuentes de datos, saneado de datos para detectar outliers (Z-score, Local Outlier Factor, Isolation Forest) y técnica STRIP para identificar posibles envenenamientos."
     },
     {
         id: "evasion",
         title: "Evasión (Adversarial Attack)",
         icon: EyeOff,
         color: "text-purple-400",
-        description: "El atacante manipula sutilmente la entrada (ej. una imagen) para engañar al modelo y provocar un error.",
-        defense: "Entrenamiento adversarial (usar ejemplos de ataque para robustecer el modelo) y filtrado de entradas."
+        description: "En la fase de inferencia, el atacante manipula la información de entrada (por ejemplo, una imagen) para que el modelo cometa un error.",
+        defense: "Incluir en el entrenamiento ejemplos adversarios conocidos, controlar las entradas y detectar datos fuera de dominio (OoD)."
     },
     {
         id: "theft",
-        title: "Robo de Modelo",
+        title: "Extracción del modelo",
         icon: Unlock,
         color: "text-red-400",
-        description: "El atacante realiza múltiples consultas para reconstruir o copiar la funcionalidad del modelo propietario.",
-        defense: "Limitación de tasas (rate limiting), monitoreo de patrones de consulta y marcas de agua digitales."
+        description: "El atacante envía consultas al modelo y registra sus respuestas para inferir una réplica total o parcial del mismo.",
+        defense: "Límite de consultas por origen (IP, usuario, dispositivo), alarmas y bloqueo de orígenes, control de la información que devuelve el sistema (redondeos o ruido estadístico en la salida) y validación de todas las entradas."
     }
 ];
 
+const threats_GL = [
+    {
+        id: "poisoning",
+        title: "Envelenamento (data poisoning)",
+        icon: Bug,
+        color: "text-green-400",
+        description: "O atacante introduce datos maliciosos ou manipulados no conxunto de adestramento para alterar a aprendizaxe do modelo ou inserir portas traseiras.",
+        defense: "Control de versións das fontes de datos, saneamento de datos para detectar outliers (Z-score, Local Outlier Factor, Isolation Forest) e técnica STRIP para identificar posibles envelenamentos."
+    },
+    {
+        id: "evasion",
+        title: "Evasión (adversarial attack)",
+        icon: EyeOff,
+        color: "text-purple-400",
+        description: "Na fase de inferencia, o atacante manipula a información de entrada (por exemplo, unha imaxe) para que o modelo cometa un erro.",
+        defense: "Incluír no adestramento exemplos adversarios coñecidos, controlar as entradas e detectar datos fóra de dominio (OoD)."
+    },
+    {
+        id: "theft",
+        title: "Extracción do modelo",
+        icon: Unlock,
+        color: "text-red-400",
+        description: "O atacante envía consultas ao modelo e rexistra as súas respostas para inferir unha réplica total ou parcial del.",
+        defense: "Límite de consultas por orixe (IP, usuario, dispositivo), alarmas e bloqueo de orixes, control da información que devolve o sistema (redondeos ou ruído estatístico na saída) e validación de todas as entradas."
+    }
+];
+
+const TEXT = {
+    "es": {
+        "heading": "Amenazas y defensas en IA",
+        "threat": "La amenaza",
+        "defense": "La defensa",
+        "hint": "Haz clic para ver detalles de ataque y defensa..."
+    },
+    "gl": {
+        "heading": "Ameazas e defensas en IA",
+        "threat": "A ameaza",
+        "defense": "A defensa",
+        "hint": "Fai clic para ver detalles de ataque e defensa..."
+    }
+};
+
 export function CyberDefense() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const threats = pick(language, { es: threats_ES, gl: threats_GL });
     const [activeThreat, setActiveThreat] = useState<string | null>(null);
 
     return (
         <div className="w-full py-10 grid gap-6">
-            <h3 className="text-xl font-bold text-center text-white mb-4">Amenazas y Defensas en IA</h3>
+            <h3 className="text-xl font-bold text-center text-white mb-4">{tx.heading}</h3>
 
             <div className="grid md:grid-cols-3 gap-4">
                 {threats.map((threat) => {
@@ -75,7 +123,7 @@ export function CyberDefense() {
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="bg-red-500/10 p-4 rounded-lg border border-red-500/20">
                                                 <h5 className="text-red-400 font-bold mb-2 text-sm uppercase tracking-wide flex items-center gap-2">
-                                                    <Bug className="w-4 h-4" /> La Amenaza
+                                                    <Bug className="w-4 h-4" /> {tx.threat}
                                                 </h5>
                                                 <p className="text-slate-300 text-sm leading-relaxed">
                                                     {threat.description}
@@ -84,7 +132,7 @@ export function CyberDefense() {
 
                                             <div className="bg-emerald-500/10 p-4 rounded-lg border border-emerald-500/20">
                                                 <h5 className="text-emerald-400 font-bold mb-2 text-sm uppercase tracking-wide flex items-center gap-2">
-                                                    <ShieldCheck className="w-4 h-4" /> La Defensa
+                                                    <ShieldCheck className="w-4 h-4" /> {tx.defense}
                                                 </h5>
                                                 <p className="text-slate-300 text-sm leading-relaxed">
                                                     {threat.defense}
@@ -97,7 +145,7 @@ export function CyberDefense() {
 
                             {!isActive && (
                                 <p className="text-slate-500 text-xs mt-2 line-clamp-2">
-                                    Click para ver detalles de ataque y defensa...
+                                    {tx.hint}
                                 </p>
                             )}
                         </motion.div>

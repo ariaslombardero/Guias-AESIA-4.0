@@ -15,7 +15,6 @@ import { QualityCycle } from "./QualityCycle";
 import { RiskMatrix } from "./RiskMatrix";
 import { HumanOversightLevels } from "./HumanOversightLevels";
 
-import { RiskLevels } from "./RiskLevels";
 import { DataGovernance } from "./DataGovernance";
 import { TransparencyInfo } from "./TransparencyInfo";
 import { AccuracyMetrics } from "./AccuracyMetrics";
@@ -27,13 +26,14 @@ import { IncidentTimeline } from "./IncidentTimeline";
 import { TechnicalFileDocs } from "./TechnicalFileDocs";
 import { MaturityScale } from "./MaturityScale";
 
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
 interface GuideContentProps {
     content: ContentSection[];
 }
 
 const WidgetMap: Record<string, React.FC<any>> = {
     'RiskTrafficLight': RiskTrafficLight,
-    'RiskLevels': RiskLevels,
     'RiskClassifier': RiskClassifier,
     'HighRiskExplorer': HighRiskExplorer,
     'ConformityRoadmap': ConformityRoadmap,
@@ -103,6 +103,7 @@ function toSpanishSentenceCase(text: string): string {
 }
 
 export function GuideContent({ content }: GuideContentProps) {
+    const { language } = useLanguage();
     const [openSectionIndex, setOpenSectionIndex] = useState<number | null>(null);
 
     const toggleSection = (index: number) => {
@@ -115,7 +116,7 @@ export function GuideContent({ content }: GuideContentProps) {
         <div className="space-y-4 w-full max-w-4xl mx-auto mt-8">
             <div className="flex items-center space-x-2 mb-6">
                 <Layers className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">Índice de contenidos</h2>
+                <h2 className="text-xl font-bold text-slate-800 dark:text-white">{pick(language, { es: "Índice de contenidos", gl: "Índice de contidos" })}</h2>
             </div>
 
             <div className="grid gap-3">
@@ -243,10 +244,12 @@ export function GuideContent({ content }: GuideContentProps) {
 
                                                 {/* Dynamic Widget Integration */}
                                                 {section.componentId && WidgetMap[section.componentId] && (
-                                                    <div className="mt-8 not-prose">
+                                                    // Los componentes visuales están diseñados sobre fondo oscuro:
+                                                    // este panel los mantiene legibles también en modo claro.
+                                                    <div className="mt-8 not-prose rounded-2xl bg-slate-950 p-2 sm:p-6 text-slate-100">
                                                         {section.componentId === 'RiskClassifier' && (
                                                             <h4 className="text-center text-slate-400 text-sm font-semibold uppercase tracking-widest mb-4">
-                                                                Ponte a prueba
+                                                                {pick(language, { es: "Ponte a prueba", gl: "Ponte a proba" })}
                                                             </h4>
                                                         )}
                                                         {React.createElement(WidgetMap[section.componentId], section.componentProps || {})}

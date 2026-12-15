@@ -1,0 +1,228 @@
+{
+  "id": "14",
+  "title": "Guía de notificación de incidentes graves",
+  "summary": "Esta guía explica o procedemento do artigo 73 para a notificación de incidentes graves relacionados con sistemas de IA de alto risco. Define que constitúe un incidente grave (morte, danos graves á saúde, á propiedade, ao medio ambiente ou aos dereitos fundamentais) e establece os prazos estritos para a súa comunicación ás autoridades de vixilancia do mercado: 15 días para incidentes graves en xeral, 10 días en caso de falecemento (art. 73.4) e 2 días para infraestruturas críticas ou infracción xeneralizada (art. 73.3). Tamén detalla o fluxo de investigación e as excepcións para certos sectores. A versión 2.0 (17/07/2026) incorpora o punto de entrada único xestionado pola ENISA e a obriga do responsable do despregamento de informar o provedor, o importador ou distribuidor e a AVM.",
+  "contentIndex": [
+    {
+      "title": "2. Introdución",
+      "content": "A Guía 14 da AESIA está dedicada á notificación de incidentes graves dos sistemas de IA de alto risco, que regula o artigo 73 do Regulamento. Un **«incidente grave»** é un incidente ou defecto de funcionamento dun sistema de IA que, directa ou indirectamente, teña algunha destas consecuencias (art. 3.49):\n\n*   Falecemento dunha persoa ou un prexuízo grave para a súa saúde.\n*   Alteración grave e irreversible da xestión ou do funcionamento de infraestruturas críticas.\n*   Incumprimento de obrigas do Dereito da Unión destinadas a protexer os dereitos fundamentais.\n*   Danos graves á propiedade ou ao medio ambiente.\n\n> **Versión 2.0 (17/07/2026):** A guía actualizouse conforme ao Ómnibus Dixital. As medidas que propón son orientativas.\n\n### ⏱️ Proceso de xestión\n\nA xestión de incidentes é un **proceso continuo** que implica:\n1.  Monitorización constante tras a súa comercialización.\n2.  Detección da anomalía.\n3.  Establecemento do vínculo causal (sistema-incidente).\n4.  Notificación inmediata e cooperación constante nas investigacións posteriores."
+    },
+    {
+      "title": "3. Regulamento de intelixencia artificial",
+      "content": "O artigo 73 establece directrices estritas para os provedores. A regra xeral dita que todo incidente grave debe notificarse **inmediatamente** despois de que o provedor logre establecer un vínculo causal (ou unha posibilidade razoable). En ningún caso se excederán os **15 días** desde o coñecemento inicial do incidente (artigo 73.2).\n\n### 🚨 Prazos estritos por severidade (artigo 73)\n\n*   **Prazo xeral — resto de incidentes graves (art. 73.2):** Notificación nun prazo máximo de **15 días** desde o coñecemento do incidente. Aplícase tamén ás vulneracións de **dereitos fundamentais**.\n*   **Falecemento dunha persoa (art. 73.4):** O prazo acúrtase a un máximo de **10 días** desde o coñecemento do incidente. A notificación debe ser inmediata en canto se sospeite ou estableza a relación causal.\n*   **Infracción xeneralizada ou incidente en infraestruturas críticas (art. 73.3):** O prazo máis breve é de **2 días**, dado o carácter urxente e de alta afectación destes casos.\n\n### ⚖️ Excepcións (art. 73.9 e 73.10)\n\nNos sistemas do anexo III de provedores suxeitos a lexislación da Unión con obrigas de notificación equivalentes, e nos produtos sanitarios (Regulamentos (UE) 2017/745 e 2017/746), só se notifican os incidentes que supoñan un incumprimento de obrigas destinadas a protexer os dereitos fundamentais (art. 3.49.c).\n\nSe é necesario para notificar a tempo, pódese presentar primeiro unha notificación incompleta e despois a completa (art. 73.5). O provedor investigará sen demora, cooperará coas autoridades e non alterará o sistema de forma que poida afectar á avaliación posterior das causas sen informar antes as autoridades (art. 73.6).\n\n### 📮 Orientacións da Comisión\nEstaba previsto que a Comisión publicase orientacións como moi tarde o 2 de agosto de 2025. Finalmente publicou o 26 de setembro de 2025 un borrador de orientacións e un modelo de notificación de incidentes graves.",
+      "componentId": "IncidentTimeline"
+    },
+    {
+      "title": "4. Como abordar os requisitos?",
+      "content": "Para abordar a notificación de forma efectiva, a guía propón, a modo orientativo, algunhas medidas para provedores e responsables do despregamento.\n\n### 🔄 Sistema de xestión da calidade (SXC)\n\nEnmarcar a notificación de incidentes dentro do SXC da organización. Deben existir protocolos de actuación, así como cadeas de responsabilidade para actuar con rapidez e eficacia fronte a calquera continxencia.\n\n### 📞 Comunicación bidireccional áxil\n\nÉ indispensable asegurar un contacto fluído e directo:\n\n*   O responsable do despregamento que detecte un incidente grave debe informar inmediatamente, en primeiro lugar, o provedor e, a continuación, o importador ou distribuidor e a autoridade de vixilancia do mercado (art. 26.5). Se non consegue contactar co provedor, o art. 73 aplícaselle coas adaptacións necesarias (*mutatis mutandis*).\n*   O coñecemento e a asignación do **punto de contacto oficial** da autoridade de vixilancia do mercado (AVM) debe ser prioritario.\n\n### 🌐 Punto de entrada único\n\nUnha vez recibida a notificación, a AVM comunícaa de inmediato ao punto de entrada único (novo art. 23a da NIS2, operado pola ENISA) e dispón de 7 días para adoptar medidas, como a retirada temporal ou a prohibición do sistema (art. 19 do Regulamento (UE) 2019/1020). Este punto permite reutilizar unha soa notificación para a NIS2, o RXPD, o DORA, a Directiva CER, o eIDAS e o Regulamento de ciberresiliencia.\n\n### 🛡️ Nivel de categorización\n\nResulta imprescindible coñecer a categorización exacta do sistema de IA segundo os anexos do RIA, dos que dependen as notificacións aplicables e as súas exencións. Os responsables tamén deben avaliar o grao potencial de afectación sobre os dereitos fundamentais."
+    },
+    {
+      "title": "5. Documentación técnica",
+      "content": "O cumprimento de todas as responsabilidades do sistema debe quedar reflectido de maneira exhaustiva na **documentación técnica** esixida no artigo 11 e no anexo IV. Debe manterse viva e actualizada.\n\n### 📝 Contidos documentais críticos\n\nA documentación no contexto da xestión de incidentes debe incluír:\n\n*   **Procedementos operativos:** Regras e fluxos de notificación fortemente integrados no sistema de xestión da calidade.\n*   **Manuais de usuario:** Información detallada das canles de comunicación cara aos responsables para un soporte rápido.\n*   **Información e anexos institucionais:** Contacto oficial coa autoridade de vixilancia do mercado e documento que explique a categoría do sistema de IA segundo as definidas no Regulamento.\n*   **Avaliación e concienciación xeral:** Documentos corporativos que avalen a formación e a concienciación sobre os dereitos fundamentais da UE no seo da entidade para o manexo crítico de incidentes."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Cal é o obxectivo principal da Guía 14 da AESIA?",
+      "back": "Servir de apoio para a xestión e a notificación de incidentes graves dos sistemas de intelixencia artificial de alto risco (art. 73)."
+    },
+    {
+      "front": "Como define o Regulamento de IA un 'incidente grave'?",
+      "back": "Un incidente ou defecto de funcionamento que, directa ou indirectamente, cause o falecemento ou un prexuízo grave para a saúde, unha alteración grave e irreversible de infraestruturas críticas, o incumprimento de obrigas de protección de dereitos fundamentais ou danos graves á propiedade ou ao medio ambiente."
+    },
+    {
+      "front": "Cal é o prazo xeral para notificar un incidente grave á AVM?",
+      "back": "Inmediatamente despois de establecer un vínculo causal (ou a súa probabilidade razoable) e, como máximo, 15 días despois de ter coñecemento do incidente grave (art. 73.2)."
+    },
+    {
+      "front": "Que prazo se aplica se un incidente grave ten como resultado o falecemento dunha persoa (art. 73.4)?",
+      "back": "Debe notificarse inmediatamente, cun prazo máximo de 10 días desde que o provedor teña coñecemento do incidente."
+    },
+    {
+      "front": "Cal é o prazo de notificación se o incidente vulnera dereitos fundamentais (art. 73.2)?",
+      "back": "Aplícase o prazo xeral de máximo 15 días. O prazo de 2 días é exclusivamente para infraestruturas críticas ou infracción xeneralizada (art. 73.3)."
+    },
+    {
+      "front": "Sobre quen recae principalmente a obriga legal de notificar o incidente á AVM?",
+      "back": "Sobre o provedor do sistema de intelixencia artificial de alto risco."
+    },
+    {
+      "front": "Que obriga ten o responsable do despregamento fronte a un incidente?",
+      "back": "Informar inmediatamente, en primeiro lugar, o provedor e, a continuación, o importador ou distribuidor e a AVM (art. 26.5). Se non logra contactar co provedor, asume a notificación do art. 73 coas adaptacións necesarias."
+    },
+    {
+      "front": "En que sistema organizativo deben integrarse os procedementos de notificación de incidentes?",
+      "back": "No sistema de xestión da calidade (SXC)."
+    },
+    {
+      "front": "Que publicou a Comisión o 26 de setembro de 2025?",
+      "back": "Un borrador de orientacións e un modelo de notificación de incidentes graves (o art. 73.7 prevía orientacións como moi tarde o 2 de agosto de 2025)."
+    },
+    {
+      "front": "Que prazo se aplica a unha infracción xeneralizada ou a un incidente en infraestruturas críticas (art. 73.3)?",
+      "back": "Notificación inmediata e, como máximo, 2 días despois de ter coñecemento do incidente."
+    },
+    {
+      "front": "Que debe conter a documentación técnica respecto ao contacto institucional?",
+      "back": "Debe conter o documento co contacto responsable da autoridade de vixilancia do mercado correspondente."
+    },
+    {
+      "front": "Que medida proactiva en formación esixe a Guía 14 para a xestión de incidentes?",
+      "back": "Documentar e certificar o coñecemento dos responsables sobre os dereitos fundamentais da Unión Europea."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que artigo do Regulamento europeo de IA (AI Act) regula especificamente a notificación de incidentes graves?",
+      "options": [
+        "Artigo 9",
+        "Artigo 12",
+        "Artigo 15",
+        "Artigo 73"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Cal é o prazo máximo xeral establecido polo Regulamento para notificar un incidente grave ás autoridades?",
+      "options": [
+        "2 días",
+        "10 días",
+        "15 días",
+        "30 días"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "No suposto de que un incidente grave teña como resultado o falecemento dunha persoa (art. 73.4), cal é o prazo máximo para realizar a notificación?",
+      "options": [
+        "24 horas",
+        "2 días",
+        "10 días",
+        "15 días"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Se se produce unha vulneración de dereitos fundamentais por causa do sistema de IA, o prazo de notificación á AVM segundo o artigo 73.2 é dun máximo de:",
+      "options": [
+        "2 días",
+        "5 días",
+        "10 días",
+        "15 días"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que debe facer o responsable do despregamento (usuario profesional) se detecta un incidente grave na súa operativa?",
+      "options": [
+        "Apagar o sistema para sempre e borrar os logs.",
+        "Notificar directamente á Comisión Europea.",
+        "Avisar inmediatamente o provedor e, a continuación, o importador ou distribuidor e a autoridade de vixilancia do mercado.",
+        "Modificar o código fonte para solucionar o problema."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Se o responsable do despregamento identifica un incidente grave pero non logra contactar co provedor, como debe proceder?",
+      "options": [
+        "Ignorar o incidente ata que o provedor responda.",
+        "Asumir a notificación á autoridade de vixilancia do mercado (AVM) conforme ao art. 73.",
+        "Informar os usuarios finais a través de redes sociais.",
+        "Contratar un terceiro para auditar o sistema."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Dentro de que sistema organizativo obrigatorio deben enmarcarse os procedementos de xestión e notificación de incidentes graves?",
+      "options": [
+        "Sistema de xestión da calidade (SXC)",
+        "Sistema de prevención de riscos laborais",
+        "Sistema de vendas e márketing",
+        "Sistema de logs abertos"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Segundo a versión 2.0 da Guía 14, a quen notifica inmediatamente a AVM un incidente grave recibido?",
+      "options": [
+        "Ao punto de entrada único (novo art. 23a da NIS2, operado pola ENISA)",
+        "Ao Tribunal de Xustiza da UE",
+        "Ao responsable do despregamento",
+        "A ningunha autoridade: só adopta medidas internas"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "De acordo coa Guía 14, a documentación técnica xerada sobre incidentes debe estar respaldada e conectada directamente con:",
+      "options": [
+        "A páxina web promocional do provedor.",
+        "As medidas descritas no anexo IV do Regulamento de IA.",
+        "O código fonte dispoñible en repositorios públicos.",
+        "O libro de reclamacións físico da empresa."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Ademais do contacto coa AVM e do protocolo de notificación, a Guía 14 esixe documentar explicitamente o coñecemento dos operadores sobre:",
+      "options": [
+        "As linguaxes de programación de IA.",
+        "Os algoritmos de aprendizaxe profunda non supervisada.",
+        "Os dereitos fundamentais da Unión Europea.",
+        "As regras de mercado internacionais."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/14-guia-gestion-de-incidentes.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Incidente grave",
+      "definition": "Incidente ou defecto de funcionamento dun sistema de IA que, directa ou indirectamente, causa o falecemento ou un prexuízo grave para a saúde, unha alteración grave e irreversible de infraestruturas críticas, o incumprimento de obrigas de protección de dereitos fundamentais ou danos graves á propiedade ou ao medio ambiente."
+    },
+    {
+      "term": "AVM",
+      "definition": "Autoridade de vixilancia do mercado, entidade nacional encargada de supervisar o cumprimento da normativa dos produtos e de investigar os incidentes notificados."
+    },
+    {
+      "term": "Provedor",
+      "definition": "Entidade ou persoa que desenvolve un sistema de IA de alto risco, ou en cuxo nome se comercializa e se pon en servizo, e sobre a que recae a obriga principal de notificación."
+    },
+    {
+      "term": "Responsable do despregamento",
+      "definition": "Entidade ou persoa que usa profesionalmente o sistema de IA e que, se detecta un incidente grave, debe informar inmediatamente o provedor, o importador ou distribuidor e a AVM."
+    },
+    {
+      "term": "Vínculo causal",
+      "definition": "Relación de causa e efecto demostrada ou razoablemente posible entre o comportamento do sistema de intelixencia artificial e o incidente grave ocorrido."
+    },
+    {
+      "term": "SXC",
+      "definition": "Sistema de xestión da calidade, marco organizativo que documenta e integra, entre outras políticas, os procedementos estándar de notificación de incidentes graves."
+    },
+    {
+      "term": "Dereitos fundamentais",
+      "definition": "Conxunto de dereitos recoñecidos na Carta dos Dereitos Fundamentais da UE. O incumprimento de obrigas do Dereito da Unión destinadas a protexelos constitúe un incidente grave (art. 3.49.c)."
+    },
+    {
+      "term": "Documentación técnica",
+      "definition": "Conxunto de documentos requiridos polo anexo IV do AI Act que detallan o deseño, os contactos da AVM e os procedementos ante incidentes, asegurando a conformidade do sistema."
+    },
+    {
+      "term": "Infraestrutura crítica",
+      "definition": "Instalacións, sistemas ou redes esenciais para a sociedade. Unha alteración grave e irreversible da súa xestión ou do seu funcionamento é un incidente grave que debe notificarse nun máximo de 2 días."
+    },
+    {
+      "term": "Regulamento europeo de IA (AI Act)",
+      "definition": "Marco lexislativo da Unión Europea que establece obrigas harmonizadas de seguridade, calidade, supervisión e notificación de incidentes para os sistemas de intelixencia artificial."
+    },
+    {
+      "term": "Infracción xeneralizada",
+      "definition": "Acto ou omisión contrario ao Dereito da Unión que prexudica intereses colectivos de persoas de varios Estados membros; notifícase nun máximo de 2 días."
+    },
+    {
+      "term": "Punto de entrada único",
+      "definition": "Canle operada pola ENISA (novo art. 23a da NIS2) á que a AVM comunica os incidentes graves e que permite reutilizar unha notificación para varios réximes (NIS2, RXPD, DORA, CER, eIDAS, CRA)."
+    }
+  ]
+}

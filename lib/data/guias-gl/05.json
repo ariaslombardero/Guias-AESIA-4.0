@@ -1,0 +1,216 @@
+{
+  "id": "05",
+  "title": "Guía de xestión de riscos",
+  "summary": "Propón, a título ilustrativo e non vinculante, como implantar o sistema de xestión de riscos do artigo 9, entendido como un proceso iterativo continuo durante todo o ciclo de vida do sistema. Céntrase en identificar e mitigar riscos para a saúde, a seguridade e os dereitos fundamentais. Describe pasos como a definición do apetito polo risco, a análise do contexto, a identificación de ameazas (ex. envelenamento de datos), a avaliación de riscos e a resposta ao risco (mitigar, aceptar, evitar ou transferir). A versión 2.0 (xullo de 2026) adáptase ao Ómnibus dixital: incorpora as probas en condicións reais do artigo 60 bis e a avaliación do risco de uso para xerar material íntimo non consentido ou de abuso sexual infantil, con especial atención aos menores.",
+  "contentIndex": [
+    {
+      "title": "Introdución e obrigas do regulamento de IA (artigo 9)",
+      "content": "O artigo 9 do Regulamento europeo de intelixencia artificial (RIA) establece a obriga principal para os provedores de sistemas de intelixencia artificial de alto risco (HRAIS) de establecer, implantar, documentar e manter un **sistema de xestión de riscos**.\n\n### 🔄 Proceso iterativo continuo\n\nEste sistema non é unha actividade puntual, senón que se entende como un proceso planificado e executado durante todo o ciclo de vida do sistema, que require revisións e actualizacións sistemáticas. As etapas inclúen:\n\n1.  **Determinación e análise pormenorizada:** Abrangue os riscos coñecidos e previsibles que o sistema poida supoñer para a saúde, a seguridade ou os dereitos fundamentais.\n2.  **Estimación do uso indebido:** Avaliar os riscos que poderían xurdir do uso indebido *razoablemente previsible* por parte dos usuarios.\n3.  **Avaliación de riscos emerxentes:** Analizar os datos recollidos co sistema de vixilancia poscomercialización.\n\n### 🛡️ Medidas de xestión e colectivos vulnerables\n\nA partir destas avaliacións, o provedor debe adoptar medidas para facer fronte aos riscos detectados de forma proporcionada.\n*   *Nota:* Os riscos referidos son unicamente aqueles que poden mitigarse ou eliminarse razoablemente mediante o desenvolvemento, o deseño ou a subministración de información técnica adecuada.\n\nAdemais, a normativa establece un mandato claro de protección cara ás poboacións máis sensibles, obrigando a prestar especial atención a posibles afectacións negativas sobre **menores de dezaoito anos e outros colectivos vulnerables**.\n\n> 📌 **Versión 2.0 (17 de xullo de 2026):** a guía presenta as súas medidas *a título ilustrativo e non vinculante* e foi actualizada conforme ao Ómnibus dixital que modifica o Regulamento de IA. Por iso a maioría dos seus pasos formúlanse como recomendacións («recoméndase», «convén», «podemos»)."
+    },
+    {
+      "title": "Determinación do apetito polo risco e contexto do sistema",
+      "content": "A determinación do apetito polo risco e a comprensión do contexto son os piares iniciais sobre os que se asenta calquera sistema de xestión de riscos eficaz.\n\n### 📊 Apetito polo risco\n\nO apetito polo risco defínese como o **nivel de risco que unha organización está disposta a asumir ou aceptar** fronte ás posibles afectacións sobre a saúde, a seguridade e os dereitos fundamentais que provoque o seu sistema.\n*   **Matriz de riscos:** Para cuantificalo obxectivamente, as organizacións adoitan cruzar a *probabilidade de ocorrencia* dun evento adverso co seu *impacto/gravidade*.\n*   A guía propón, por exemplo, unha escala de probabilidade do 1 ao 3 e de impacto do 1 ao 5, de modo que o risco máximo vale 15 (probabilidade × impacto).\n*   O apetito polo risco fixa un limiar a partir do cal a organización non está disposta a asumir o risco e debe decidir unha resposta (normalmente, implantar controis que o reduzan por debaixo do limiar).\n\n### 🌍 Contexto do sistema\n\nA definición do contexto implica analizar de maneira exhaustiva tanto o contorno externo como o interno no que o sistema será deseñado, desenvolvido e utilizado.\n\n*   Pode incluír factores como os **económicos e regulatorios**, o **contexto tecnolóxico** da organización, o nivel de madurez dos seus sistemas de IA ou a **cultura arredor do dato** (Anexo A.I).\n*   A guía aconsella inventariar estes elementos nun documento (por exemplo, unha folla Excel).\n*   **Carta dos Dereitos Fundamentais da UE:** É un elemento contextual indispensable. Os sistemas deben respectar dereitos clave como a non discriminación e a protección dos datos persoais.\n\n> 💡 Unha comprensión profunda deste contorno e contexto é a base esencial para identificar ameazas. Unha avaliación inadecuada nesta fase inicial daría lugar irremediablemente a unha identificación incompleta de riscos."
+    },
+    {
+      "title": "Identificación, análise e avaliación de riscos",
+      "content": "O núcleo operativo da xestión de riscos está composto por fases consecutivas:\n\n### 🔍 1. Identificación de riscos\n\nÉ o proceso de descubrimento, recoñecemento e documentación de diferentes perigos.\n*   **Inventario de compoñentes:** Recoméndase comezar identificando actores principais (científicos de datos), datos (sen procesar, adestramento, proba), contornos, ferramentas e procesos.\n*   **Ameazas asociadas:** Baseándose no contexto previo, identifícanse ameazas que poderían explotar vulnerabilidades, como a discriminación por *nesgos algorítmicos* ou a *filtración de información confidencial*.\n\n### 📈 2. Análise e avaliación\n\nDetermina a criticidade asignando un valor cualitativo ou numérico de **probabilidade de ocorrencia e nivel de impacto** a cada risco.\n\n1.  **Risco inherente:** O resultado do cálculo inicial (antes de aplicar mitigacións).\n2.  **Comparación:** O risco inherente compárase co apetito polo risco da organización.\n3.  **Resposta:** Se o risco avaliado supera o limiar, a organización decide que resposta aplicar (evitar, transferir, mitigar ou aceptar); o habitual é mitigalo con medidas de control ata situalo por debaixo do apetito polo risco.\n\n> 💡 **Exemplo da guía:** o risco de revelación de datos persoais dos empregados ten probabilidade 3 e impacto 4, é dicir, un valor de 12. Cun apetito polo risco de 4, non se está disposto a asumilo; tras implantar un control de accesos (RBAC), o risco baixa a 4."
+    },
+    {
+      "title": "Resposta ao risco e procedementos de proba",
+      "content": "Unha vez que os riscos se declaran inaceptables, éntrase na fase de **resposta ao risco**, na que se seleccionan opcións de tratamento (evitar, transferir, mitigar ou aceptar).\n\n### ⚖️ Prioridade de mitigación (Regulamento de IA)\n\nO Regulamento establece unha orde xerárquica para a adopción de medidas:\n\n1.  **Eliminar ou reducir** riscos mediante deseño técnico e desenvolvemento (seguridade desde o deseño).\n2.  **Mitigar e controlar** aqueles que non se poidan eliminar.\n3.  **Proporcionar información e formación** pertinente aos responsables do despregamento en última instancia.\n\nO risco que subsiste despois de aplicar estas medidas de control denomínase **risco residual**. A guía recomenda documentalo e informar del na documentación asociada ao sistema (artigo 9.5 e guía de transparencia).\n\n### 🧪 Procedementos de proba\n\nPara determinar as medidas de xestión de riscos máis adecuadas, o Regulamento esixe someter os sistemas a **procedementos de proba** (artigo 9.6).\n\n*   Poden incluír probas en condicións reais conforme ao artigo 60 (sistemas do anexo III ou regulados polos actos do anexo I, sección A) e/ou ao artigo 60 bis (sistemas regulados polos actos do anexo I, sección B).\n*   Destinadas a comprobar que o sistema é coherente coa súa finalidade prevista e coa normativa de xestión de riscos.\n*   **Momento:** Segundo o artigo 9.8, as probas realizaranse en calquera momento do proceso de desenvolvemento e, *en todo caso, antes* da súa introdución no mercado ou posta en servizo, utilizando parámetros e limiares de probabilidades previamente definidos. A guía considera boa práctica planificalas durante o deseño.\n\n### 🧪 Artigo 60 bis (novidade v2.0)\n\nPara os HRAIS integrados en produtos regulados polos actos do anexo I, sección B, os Estados membros poden permitir probas en condicións reais mediante marcos notificados á Comisión Europea. Estes marcos esixen un plan de probas acordado entre o provedor e a autoridade competente e mecanismos de gobernanza e rendición de contas.\n\n### 🧒 Menores e usos indebidos (novidade v2.0)\n\nAdemais de determinar se é probable que menores de 18 anos accedan ao sistema ou se vexan afectados, cando resulte razoablemente previsible pola finalidade, as capacidades ou o contexto de uso, debe avaliarse o risco de que o sistema se use para xerar ou manipular material íntimo non consentido (aplicacións de «nudificación») ou material de abuso sexual infantil, así como a eficacia das medidas para previlo.",
+      "componentId": "RiskMatrix"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Que é o apetito polo risco no contexto dun sistema de IA?",
+      "back": "É o nivel de risco que unha organización está disposta a aceptar en relación coa saúde, a seguridade e os dereitos fundamentais das persoas."
+    },
+    {
+      "front": "Segundo o artigo 9 do Regulamento de IA, que tipo de proceso é o sistema de xestión de riscos?",
+      "back": "É un proceso iterativo continuo planificado e executado durante todo o ciclo de vida dun sistema de IA de alto risco."
+    },
+    {
+      "front": "Que dúas dimensións se utilizan xeralmente para analizar e avaliar un risco identificado?",
+      "back": "A probabilidade de que ocorra a ameaza e o impacto que xeraría se se materializa."
+    },
+    {
+      "front": "A que se lle chama \"risco residual\" na xestión de sistemas de IA?",
+      "back": "É o risco que subsiste ou permanece no sistema despois de aplicar as medidas de tratamento ou os controis de seguridade."
+    },
+    {
+      "front": "Nomea as tres categorías priorizadas de medidas de xestión de riscos segundo o Regulamento de IA.",
+      "back": "1) Eliminar ou reducir riscos desde o deseño, 2) implantar medidas de mitigación/control, e 3) proporcionar información e formación aos responsables."
+    },
+    {
+      "front": "Que documento recomenda a guía ter en conta na análise de contexto para evitar vulneracións de dereitos na UE?",
+      "back": "A Carta dos Dereitos Fundamentais da Unión Europea, que inclúe dereitos como a non discriminación e a protección de datos."
+    },
+    {
+      "front": "Cal é o propósito principal dos procedementos de proba do sistema de IA segundo o Regulamento?",
+      "back": "Comprobar que o sistema funciona conforme á súa finalidade prevista e determinar cales son as medidas de xestión de riscos máis adecuadas."
+    },
+    {
+      "front": "En que momento deben realizarse obrigatoriamente as probas dos sistemas de IA de alto risco?",
+      "back": "En calquera momento do desenvolvemento e, en todo caso, antes da súa introdución no mercado ou posta en servizo."
+    },
+    {
+      "front": "Que é o risco inherente?",
+      "back": "É o risco intrínseco de cada actividade ou compoñente, avaliado sen ter en conta as medidas de control que poidan implantarse."
+    },
+    {
+      "front": "Nomea as catro categorías principais de compoñentes dun sistema de IA útiles para identificar riscos.",
+      "back": "Actores principais, datos, contornos e ferramentas, e procesos."
+    },
+    {
+      "front": "A que grupos demográficos deben prestar especial atención os provedores ao implantar o sistema de xestión de riscos?",
+      "back": "Ás persoas menores de dezaoito anos e, se é o caso, a outros colectivos vulnerables."
+    },
+    {
+      "front": "Segundo a versión 2.0 da guía, que uso indebido debe avaliarse cando sexa razoablemente previsible?",
+      "back": "O risco de que o sistema se use para xerar ou manipular material íntimo non consentido (aplicacións de «nudificación») ou material de abuso sexual infantil, e a eficacia das medidas para previlo."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Segundo o artigo 9 do Regulamento de IA, o sistema de xestión de riscos debe entenderse como:",
+      "options": [
+        "Un proceso que remata tras lanzar o produto ao mercado.",
+        "Un proceso iterativo continuo executado durante todo o ciclo de vida.",
+        "Un trámite meramente administrativo de carácter anual.",
+        "Unha revisión exclusiva correspondente á fase de deseño do sistema."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "No exemplo da guía, o risco calcúlase en 12 e o limiar de apetito polo risco é 4. Que resposta propón a guía?",
+      "options": [
+        "Ignorar o risco xa que o sistema está en desenvolvemento.",
+        "Aceptar o risco residual tal como está.",
+        "Implantar medidas de control e mitigación para reducilo.",
+        "Transferir automaticamente todo o risco aos usuarios finais."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cal das seguintes é unha medida prioritaria (a primeira na xerarquía) para a xestión de riscos segundo o Regulamento de IA?",
+      "options": [
+        "Impartir formación aos usuarios e responsables do despregamento.",
+        "Proporcionar avisos legais e manuais técnicos.",
+        "Transferir a responsabilidade a terceiros mediante contratos.",
+        "Eliminar ou reducir os riscos mediante un deseño e desenvolvemento adecuados."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "O nivel de risco que permanece no sistema despois de aplicar as medidas de control e mitigación denomínase:",
+      "options": [
+        "Risco inherente.",
+        "Risco residual.",
+        "Risco absoluto.",
+        "Risco catastrófico."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Que conxunto de dereitos son fundamentais para considerar na análise de contexto dunha IA de alto risco en Europa?",
+      "options": [
+        "Os dereitos de autor de bases de datos exclusivamente.",
+        "Os dereitos comerciais e de propiedade intelectual da empresa.",
+        "Os recollidos na Carta dos Dereitos Fundamentais da Unión Europea.",
+        "Os dereitos de exportación e libre comercio de software."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "As probas obrigatorias do sistema de IA de alto risco deben realizarse:",
+      "options": [
+        "Só se o usuario ou cliente o solicita expresamente.",
+        "Tras 10 anos de uso ininterrompido do sistema.",
+        "Exclusivamente na fase conceptual de ideación.",
+        "No desenvolvemento e, en todo caso, antes da súa introdución no mercado ou posta en servizo."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Que artigo, incorporado na versión 2.0 da guía, regula as probas en condicións reais dos HRAIS regulados polos actos lexislativos de harmonización do anexo I, sección B?",
+      "options": [
+        "Artigo 60 bis.",
+        "Artigo 72.",
+        "Artigo 9.8.",
+        "Artigo 57."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Como define o glosario da Guía 05 o 'ataque de fuzzing'?",
+      "options": [
+        "Unha vulnerabilidade intrínseca do hardware do sistema.",
+        "Unha medida de control técnico para verificar a solidez do sistema.",
+        "Unha técnica de proba automatizada mediante a que se introducen datos inválidos, aleatorios ou inesperados nun sistema informático.",
+        "Un proceso de avaliación do risco residual unha vez despregado o sistema."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Que recomenda a guía tras aplicar unha medida de resposta ou tratamento do risco?",
+      "options": [
+        "Eliminar o compoñente que causou o risco desde a raíz.",
+        "Avaliar a eficacia do tratamento para confirmar que o risco residual é aceptable.",
+        "Suspender permanentemente a comercialización do produto de IA.",
+        "Aumentar o límite de apetito polo risco da organización para que encaixe."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "O Regulamento de IA esixe que os provedores presten especial atención aos probables impactos negativos do sistema en:",
+      "options": [
+        "A infraestrutura física da nube que o aloxa.",
+        "A dispoñibilidade de código fonte aberto no mercado.",
+        "As persoas menores de dezaoito anos e outros colectivos vulnerables.",
+        "Os beneficios dos accionistas da empresa desenvolvedora."
+      ],
+      "correctAnswer": 2
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/05-guia-de-gestion-de-riesgos.pdf",
+  "glossaryType": "official",
+  "glossary": [
+    {
+      "term": "Ameaza",
+      "definition": "Perigos aos que está exposto o sistema que poden acabar materializándose nun risco. As ameazas dun sistema proveñen principalmente de ataques externos (como un ciberataque), de non cumprir as políticas de seguridade (conectar dispositivos non autorizados á rede ou utilizar contrasinais débiles) e de sucesos inesperados (como incendios ou roubos físicos, por exemplo)."
+    },
+    {
+      "term": "Vulnerabilidade",
+      "definition": "Debilidade propia dun sistema que permite que sexa atacado e reciba un dano. As vulnerabilidades prodúcense de forma habitual por unha baixa protección contra ataques externos."
+    },
+    {
+      "term": "Risco",
+      "definition": "Posibilidade de que un sistema sufra un incidente e de que unha ameaza se materialice causando danos. O risco é, polo tanto, a probabilidade de que a ameaza se materialice aproveitando unha vulnerabilidade existente."
+    },
+    {
+      "term": "Medidas de control",
+      "definition": "No contexto da xestión de riscos, son as medidas que deben tomarse para protexer o sistema das ameazas, facéndoo menos vulnerable e reducindo a probabilidade de que o risco se materialice ou, no seu lugar, reducindo o impacto que este tería no meu sistema."
+    },
+    {
+      "term": "Apetito polo risco",
+      "definition": "É o volume de risco que a nosa organización está disposta a aceptar na procura de lograr a súa misión."
+    },
+    {
+      "term": "Risco inherente",
+      "definition": "É o risco intrínseco de cada actividade, sen ter en conta as medidas de control que poidan implantarse."
+    },
+    {
+      "term": "Risco residual",
+      "definition": "É aquel risco que subsiste despois de implantar controis."
+    },
+    {
+      "term": "Ataque de fuzzing",
+      "definition": "Técnica de proba automatizada mediante a que se introducen datos inválidos, aleatorios ou inesperados nun sistema informático."
+    },
+    {
+      "term": "HRAIS",
+      "definition": "Os sistemas de alto risco baseados en intelixencia artificial son aqueles cun impacto significativo na vida das persoas e nos seus dereitos fundamentais. Estes sistemas utilízanse en áreas críticas como a biometría, a educación, o emprego, a aplicación da lei, a xestión de infraestruturas críticas e outros sectores onde o seu mal uso podería causar danos considerables. O regulamento, no artigo 6 e no anexo III, establece os requisitos para o desenvolvemento, implantación e supervisión para garantir a súa seguridade e fiabilidade."
+    }
+  ]
+}

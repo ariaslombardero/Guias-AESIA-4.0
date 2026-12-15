@@ -4,41 +4,88 @@ import { useState } from "react";
 import { Folder, FileText, CheckSquare, Layers, Database } from "lucide-react";
 import { motion } from "framer-motion";
 
-const folders = [
+import { useLanguage } from "@/components/LanguageProvider";
+import { pick } from "@/lib/i18n/pick";
+
+// Estructura de la documentación técnica según el anexo IV (Guía 15 v2.0, apartado 5)
+const folders_ES = [
     {
         id: "general",
-        title: "Descripción General",
+        title: "Descripción general (IV.1)",
         icon: FileText,
-        items: ["Finalidad prevista del sistema", "Versión del software", "Hardware necesario", "Instrucciones de uso"]
+        items: ["Finalidad prevista, proveedor y versión", "Interacción con hardware y software", "Formas de introducción en el mercado", "Instrucciones de uso"]
     },
     {
         id: "design",
-        title: "Diseño y Desarrollo",
+        title: "Elementos y desarrollo (IV.2)",
         icon: Layers,
-        items: ["Arquitectura del sistema", "Lógica algorítmica", "Diagramas de flujo", "Librerías utilizadas"]
-    },
-    {
-        id: "data",
-        title: "Datos (Entrenamiento)",
-        icon: Database,
-        items: ["Origen de los datos", "Técnicas de limpieza", "Medidas contra sesgos", "Datos de validación/prueba"]
+        items: ["Métodos y herramientas de terceros", "Especificaciones de diseño y arquitectura", "Fichas de datos", "Supervisión humana, validación y ciberseguridad"]
     },
     {
         id: "risk",
-        title: "Gestión de Riesgos",
+        title: "Funcionamiento y riesgos (IV.3 a IV.5)",
         icon: CheckSquare,
-        items: ["Lista de riesgos identificados", "Medidas de mitigación", "Pruebas de robustez", "Métricas de precisión"]
+        items: ["Capacidades, limitaciones y precisión", "Resultados no deseados y fuentes de riesgo", "Idoneidad de los parámetros de rendimiento", "Sistema de gestión de riesgos (art. 9)"]
+    },
+    {
+        id: "lifecycle",
+        title: "Ciclo de vida y conformidad (IV.6 a IV.9)",
+        icon: Database,
+        items: ["Cambios realizados", "Normas armonizadas aplicadas", "Copia de la declaración UE de conformidad", "Sistema de vigilancia poscomercialización (art. 72)"]
     }
 ];
 
+const folders_GL = [
+    {
+        id: "general",
+        title: "Descrición xeral (IV.1)",
+        icon: FileText,
+        items: ["Finalidade prevista, provedor e versión", "Interacción con hardware e software", "Formas de introdución no mercado", "Instrucións de uso"]
+    },
+    {
+        id: "design",
+        title: "Elementos e desenvolvemento (IV.2)",
+        icon: Layers,
+        items: ["Métodos e ferramentas de terceiros", "Especificacións de deseño e arquitectura", "Fichas de datos", "Supervisión humana, validación e ciberseguridade"]
+    },
+    {
+        id: "risk",
+        title: "Funcionamento e riscos (IV.3 a IV.5)",
+        icon: CheckSquare,
+        items: ["Capacidades, limitacións e precisión", "Resultados non desexados e fontes de risco", "Idoneidade dos parámetros de rendemento", "Sistema de xestión de riscos (art. 9)"]
+    },
+    {
+        id: "lifecycle",
+        title: "Ciclo de vida e conformidade (IV.6 a IV.9)",
+        icon: Database,
+        items: ["Cambios realizados", "Normas harmonizadas aplicadas", "Copia da declaración UE de conformidade", "Sistema de vixilancia poscomercialización (art. 72)"]
+    }
+];
+
+const TEXT = {
+    "es": {
+        "heading": "Documentación técnica (anexo IV)",
+        "open": "Haz clic para ver el contenido",
+        "sme": "Pymes, empresas emergentes y pequeñas empresas de mediana capitalización pueden facilitar estos elementos de manera simplificada, con el formulario de la Comisión (art. 11.1)."
+    },
+    "gl": {
+        "heading": "Documentación técnica (anexo IV)",
+        "open": "Fai clic para ver o contido",
+        "sme": "As pemes, as empresas emerxentes e as pequenas empresas de mediana capitalización poden facilitar estes elementos de maneira simplificada, co formulario da Comisión (art. 11.1)."
+    }
+};
+
 export function TechnicalFileDocs() {
+    const { language } = useLanguage();
+    const tx = pick(language, TEXT);
+    const folders = pick(language, { es: folders_ES, gl: folders_GL });
     const [openFolder, setOpenFolder] = useState<string | null>(null);
 
     return (
         <div className="w-full py-10 grid md:grid-cols-2 gap-6">
             <h3 className="text-xl font-bold text-white col-span-full mb-4 flex items-center gap-2">
                 <Folder className="w-6 h-6 text-indigo-400" />
-                Expediente Técnico (Anexo IV)
+                {tx.heading}
             </h3>
 
             {folders.map((folder) => {
@@ -69,10 +116,14 @@ export function TechnicalFileDocs() {
                             </motion.ul>
                         )}
 
-                        {!isOpen && <p className="text-xs text-slate-500 mt-1 pl-8">Click para ver contenido...</p>}
+                        {!isOpen && <p className="text-xs text-slate-500 mt-1 pl-8">{tx.open}</p>}
                     </motion.div>
                 );
             })}
+
+            <p className="col-span-full text-xs text-slate-400">
+                {tx.sme}
+            </p>
         </div>
     );
 }

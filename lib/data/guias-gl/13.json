@@ -1,0 +1,220 @@
+{
+  "id": "13",
+  "title": "Guía de vixilancia poscomercialización",
+  "summary": "Esta guía aborda o artigo 72 do Regulamento, que obriga os provedores a establecer e documentar un sistema de vixilancia poscomercialización proporcionado á natureza da tecnoloxía e aos riscos. O sistema recompila, documenta e analiza de forma activa e sistemática datos sobre o funcionamento do sistema de IA durante toda a súa vida útil para avaliar o cumprimento continuo dos requisitos. A guía propón, a título ilustrativo e non vinculante, como deseñar o plan de vixilancia, os indicadores e os procesos de análise. Tras o Ómnibus Dixital, a Comisión ofrecerá orientacións de contido mínimo para o plan, sen carácter vinculante en formato nin contido.",
+  "contentIndex": [
+    {
+      "title": "Introdución e conceptos básicos da vixilancia poscomercialización",
+      "content": "O artigo 72 obriga os provedores de sistemas de IA de alto risco a establecer e documentar un **sistema de vixilancia poscomercialización**, proporcionado á natureza da tecnoloxía e aos riscos, baseado nun **plan de vixilancia** que forma parte da documentación técnica. O responsable do despregamento colabora notificándolle ao provedor os incidentes e os comportamentos anómalos.\n\nO plan é un conxunto de actividades para recoller e avaliar a experiencia obtida dos sistemas de alto risco postos no mercado e identificar a necesidade de tomar calquera acción, por exemplo se o risco continuado do sistema empeza a pesar máis que o seu beneficio. Inclúe a recollida de datos sobre rendemento e seguridade, a avaliación das causas dos problemas detectados, a implantación de solucións e a comunicación de resultados e recomendacións ás partes interesadas.\n\n### 🔧 Compoñentes principais\n\nO sistema de vixilancia funciona mediante catro subsistemas:\n\n1.  **Sistemas de captación de indicadores:** procesos que recompilan datos do rendemento do sistema intelixente, a súa infraestrutura, as interaccións dos usuarios e a seguridade.\n2.  **Sistemas de rexistro de indicadores:** servizos de almacenamento deses rexistros conforme á Guía de rexistros.\n3.  **Sistema de alertas automatizadas:** vixía os cambios nos indicadores segundo as súas escalas preestablecidas para alertar sobre posibles escenarios de risco.\n4.  **Interfaces de análise:** punto de acceso para que os encargados da vixilancia analicen os indicadores (aplicación web, listaxe de datos en bruto ou outra ferramenta).\n\n> 🆕 **Novidade do Ómnibus Dixital (art. 72.3)**\n> Fronte á versión 1.0 da guía, xa non se prevé un acto de execución cun modelo de plan antes do 2 de febreiro de 2026: a Comisión ofrecerá orientacións de contido mínimo para o plan, sen carácter vinculante en termos de formato e contido, e cada entidade elixe o formato do seu plan.",
+      "componentId": "PostMarketProcess"
+    },
+    {
+      "title": "Fases para a implantación do sistema de vixilancia",
+      "content": "A guía propón, a modo de orientación, que o provedor deseñe, despregue e valide os compoñentes do sistema en catro pasos, máis unha fase de probas:\n\n*   **Paso 1: Selección de indicadores:** establecer os indicadores máis relevantes (anexo A da guía). A selección pode basearse no sistema de xestión de riscos, e o sistema intelixente xera rexistros con esa información.\n*   **Paso 2: Sistemas de captación e envío:** recollen os datos dos arquivos *log* e envíanos ao sistema de rexistro. Deberían prestar especial atención á seguridade no envío.\n*   **Paso 3: Sistema de rexistro de indicadores:** convén implantar unha base de datos estruturada ou non estruturada, con políticas de control de acceso, retención e eliminación segundo a Guía de rexistros.\n*   **Paso 4: Alertas e interface de análise:** recoméndase un sistema de alerta temperá para os supervisores e unha interface que mostre en tempo real os indicadores fóra de escala e permita explorar os rexistros.\n*   **Probas:** recoméndase que todos os compoñentes teñan tests de unidade e de integración. Se é posible, é valorable unha avaliación independente, por exemplo un selo ou unha certificación dunha entidade acreditada.\n\nAntes do deseño, debería establecerse o plan de vixilancia, no que se aconsella incluír: vixilancia continua, vixilancia periódica, informes de incidentes, comunicación transparente, capacitación e flexibilidade."
+    },
+    {
+      "title": "Vixilancia continua, probas do sistema e capacitación do persoal",
+      "content": "### 🔭 Vixilancia continua\n\nMonitorizar o rendemento e o comportamento do sistema en produción a partir dos indicadores seleccionados na avaliación de riscos:\n\n1.  **Indicadores do sistema intelixente:** erros, desviacións e tendencias do rendemento.\n2.  **Accións dos usuarios:** comandos, consultas e respostas, para detectar problemas de usabilidade.\n3.  **Infraestrutura:** estado da CPU, da memoria e do almacenamento.\n4.  **Seguridade:** brechas como ataques de *phishing*, forza bruta e *malware*.\n5.  **Alertas:** regras ou limiares para detectar eventos anómalos.\n\n### 🧪 Vixilancia periódica\n\nAvaliacións regulares cuxa periodicidade depende do sistema. Estas medidas serven como exemplo e non teñen que aplicarse necesariamente:\n\n*   **Probas de rendemento (de estrés):** miden o tempo de resposta e a capacidade de manexar grandes cantidades de datos levando o sistema ao límite nun contorno de proba.\n*   **Probas de precisión:** coas métricas e os niveis de precisión seleccionados (Guía de precisión).\n*   **Histórico de resultados:** permite detectar a tempo tendencias de perda de rendemento.\n\n### 🧑‍💻 Capacitación e comunicación\n\n*   Convén darlles aos supervisores unha formación básica sobre o funcionamento do sistema (algoritmos, datos e toma de decisións) e exemplos de funcionamento anómalo.\n*   A comunicación debería adaptarse ao receptor. Como medida destacada, aínda que non obrigatoria, recoméndase ofrecer información clara sobre rendemento e seguridade aos responsables do despregamento, reguladores e outros interesados (informes periódicos, paneis ou un sitio web)."
+    },
+    {
+      "title": "Indicadores de vixilancia e conexións co ecosistema regulatorio",
+      "content": "O catálogo de indicadores mínimos (anexo A da guía) divídese en catro categorías:\n\n1.  **Do sistema intelixente:** predicións por unidade de tempo, taxa de erros de predición, precisión, *Recall* e *F1 Score*.\n2.  **De infraestrutura:** uso de CPU, memoria RAM, largo de banda e temperatura do sistema.\n3.  **De accións dos usuarios:** inicios de sesión, interaccións por usuario, tempo entre interaccións ou número de orixes de sesión diferentes.\n4.  **De seguridade:** por exemplo, intentos fallidos de inicio de sesión, tráfico de datos ou número de conexións de rede. Son exemplos que poden ampliarse e combinarse con análises manuais dos rexistros.\n\n### 🔗 Ecosistema e documentación\n\n*   Nútrese da **Guía de xestión de riscos** (que perigos vixiar para deseñar os indicadores) e da **Guía de rexistros** (almacenamento e retención).\n*   Coordínase coas guías de supervisión humana, precisión, solidez, ciberseguridade e avaliación da conformidade.\n\nO plan de vixilancia forma parte da **documentación técnica** (art. 72.3 e anexo IV), que debe describir o sistema de vixilancia (indicadores, captación, rexistro, alertas e interface) e as medidas do plan. A Comisión ofrecerá orientacións de contido mínimo, non vinculantes en formato nin contido. Os provedores do anexo I, sección A, e as entidades financeiras do anexo III, punto 5, poden integrar estes elementos nos sistemas e plans que xa esixe a súa lexislación (art. 72.4)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Que é o plan de vixilancia poscomercialización?",
+      "back": "É un conxunto de actividades levadas a cabo para recoller e avaliar de forma continua a experiencia obtida dos sistemas de IA de alto risco que foron postos no mercado."
+    },
+    {
+      "front": "Cales son os catro compoñentes clave dun sistema de vixilancia poscomercialización?",
+      "back": "1) Sistemas de captación de indicadores, 2) Sistemas de rexistro de indicadores, 3) Sistema de alertas automatizadas, 4) Interfaces de análise para supervisores."
+    },
+    {
+      "front": "Cal é a función do sistema de alertas automatizadas?",
+      "back": "Monitorizar en tempo real os cambios nos indicadores para alertar sobre posibles escenarios de risco, baseándose en escalas ou limiares preestablecidos."
+    },
+    {
+      "front": "Cales son os tres primeiros pasos para implantar o sistema de vixilancia?",
+      "back": "1. Selección de indicadores, 2. Desenvolvemento dos sistemas de captación e envío de indicadores, 3. Sistema de rexistro de indicadores."
+    },
+    {
+      "front": "Que debe permitir o plan se o risco continuado dun sistema de IA empeza a pesar máis que o seu beneficio?",
+      "back": "O plan de vixilancia debe permitir identificar a necesidade de tomar accións cando o risco continuado do sistema empece a pesar máis que o seu beneficio."
+    },
+    {
+      "front": "Que indicadores propón a guía vixiar sobre o sistema intelixente?",
+      "back": "Predicións por unidade de tempo, taxa de erros de predición, precisión do modelo, Recall (exhaustividade) e F1 Score."
+    },
+    {
+      "front": "Que papel xogan as probas de estrés na vixilancia periódica?",
+      "back": "Son probas de rendemento que miden o tempo de resposta e a capacidade do sistema para manexar grandes cantidades de datos, levándoo ao límite nun contorno de proba."
+    },
+    {
+      "front": "Por que se recomenda capacitar os responsables de supervisión?",
+      "back": "Para asegurar que comprendan a lóxica do algoritmo, saiban interpretar as métricas e as alertas e coñezan o protocolo de actuación ante comportamentos anómalos do sistema."
+    },
+    {
+      "front": "Que relación ten a vixilancia poscomercialización coa Guía de xestión de riscos?",
+      "back": "A avaliación de riscos previa determina que información, perigos e datos se necesitan recadar para poder deseñar os indicadores de vixilancia adecuados."
+    },
+    {
+      "front": "Que datos recadan os indicadores de infraestrutura tecnolóxica?",
+      "back": "Monitorizan o estado físico ou virtual do contorno, incluído o uso de CPU, a memoria RAM, o largo de banda consumido e a temperatura do sistema."
+    },
+    {
+      "front": "Que prevé o art. 72.3, tras o Ómnibus Dixital, sobre o modelo de plan de vixilancia?",
+      "back": "Xa non prevé un acto de execución cun modelo (antes, como moi tarde o 2 de febreiro de 2026). A Comisión ofrecerá orientacións de contido mínimo, sen carácter vinculante en formato nin contido, e as entidades elixen o formato."
+    },
+    {
+      "front": "Que artigo do Regulamento de IA (AI Act) obriga a documentar e implantar o plan de vixilancia poscomercialización?",
+      "back": "O artigo 72 (e o anexo IV, referente á inclusión do devandito plan na documentación técnica)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Cal é o obxectivo principal do plan de vixilancia poscomercialización?",
+      "options": [
+        "Recoller e avaliar experiencia do uso do sistema no mercado para identificar riscos e tomar accións correctoras.",
+        "Xerar unicamente campañas de márketing baseadas no rendemento do software.",
+        "Automatizar as vendas dos sistemas de intelixencia artificial de baixo risco.",
+        "Substituír por completo a intervención humana na toma de decisións algorítmicas."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Tras o Ómnibus Dixital, que prevé o artigo 72.3 sobre o plan de vixilancia poscomercialización?",
+      "options": [
+        "Un acto de execución cun modelo obrigatorio, como moi tarde o 2 de febreiro de 2026",
+        "Un formulario simplificado obrigatorio só para pemes",
+        "Orientacións de contido mínimo da Comisión, sen carácter vinculante en formato nin contido",
+        "Que cada autoridade nacional aprobe previamente o plan"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cal é o primeiro paso metodolóxico para implantar un sistema de vixilancia poscomercialización?",
+      "options": [
+        "Selección de indicadores baseados nos riscos.",
+        "Contratación dun equipo externo de ciberseguridade.",
+        "Desenvolvemento das interfaces gráficas.",
+        "Probas e validación nun contorno simulado."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Que métrica se considera un indicador de rendemento propio do \"sistema intelixente\"?",
+      "options": [
+        "Consumo de memoria RAM.",
+        "Temperatura do sistema de servidores.",
+        "Intentos fallidos de inicio de sesión.",
+        "F1 Score do modelo e taxa de erros de predición."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Segundo a guía, que tipo de proba somete o sistema a condicións de carga extrema ou procesamento inusual?",
+      "options": [
+        "Probas de precisión.",
+        "Probas de nesgo demográfico.",
+        "Probas de estrés.",
+        "Probas unitarias de código."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "A que artigo do Regulamento de IA (AI Act) fai referencia principal a vixilancia poscomercialización?",
+      "options": [
+        "Artigo 9.",
+        "Artigo 72.",
+        "Artigo 15.",
+        "Artigo 12."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Dentro de que categoría de indicadores se sitúa o \"Número de intentos fallidos de inicio de sesión\"?",
+      "options": [
+        "Indicadores sobre a infraestrutura.",
+        "Indicadores sobre o rendemento do sistema intelixente.",
+        "Indicadores financeiros.",
+        "Indicadores de seguridade."
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "Con que guía está estreitamente relacionada a vixilancia para definir COMO almacenar de forma segura a información recadada?",
+      "options": [
+        "Guía de transparencia.",
+        "Guía de conservación de rexistros.",
+        "Guía de alfabetización en IA.",
+        "Guía de precisión."
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Segundo o artigo 72.4, ademais dos provedores do anexo I, sección A, que entidades poden integrar a vixilancia nos seus sistemas e plans xa existentes?",
+      "options": [
+        "As plataformas de streaming.",
+        "As universidades públicas.",
+        "As entidades financeiras.",
+        "As asociacións deportivas."
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Cal é a utilidade principal das \"interfaces de análise\" no plan de vixilancia?",
+      "options": [
+        "Procesar os cálculos das redes neuronais en tempo real.",
+        "Servir de punto de acceso para que os supervisores analicen os indicadores e xestionen as alertas.",
+        "Captar os datos brutos do hardware e dos sensores sen intervención humana.",
+        "Almacenar as copias de seguridade da infraestrutura a longo prazo."
+      ],
+      "correctAnswer": 1
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/13-guia-vigilancia-poscomercializacion.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Vixilancia poscomercialización",
+      "definition": "Conxunto de actividades levadas a cabo por provedores ou responsables para recoller e avaliar experiencia de sistemas de IA de alto risco tras a súa posta no mercado, identificando a necesidade de accións correctoras."
+    },
+    {
+      "term": "Sistema de captación de indicadores",
+      "definition": "Conxunto de procesos tecnolóxicos deseñados para recompilar sistematicamente datos de rendemento do sistema de IA, da infraestrutura e das accións dos usuarios para a súa posterior análise."
+    },
+    {
+      "term": "Indicador de vixilancia",
+      "definition": "Dato cuantitativo ou cualitativo avaliado dentro dunha escala ou rango de normalidade que permite medir un comportamento específico do sistema fronte a un risco identificado."
+    },
+    {
+      "term": "Sistema de alertas automatizadas",
+      "definition": "Mecanismo informático que monitoriza os indicadores en tempo real e envía notificacións cando os valores superan os limiares críticos de normalidade preestablecidos."
+    },
+    {
+      "term": "Probas de estrés",
+      "definition": "Avaliacións técnicas nas que se somete o sistema de IA a condicións extremas de carga ou volume de datos para comprobar a súa estabilidade, dispoñibilidade e resposta fronte a fallos."
+    },
+    {
+      "term": "Taxa de erros de predición",
+      "definition": "Porcentaxe de predicións ou resultados incorrectos xerados polo modelo de IA en relación co total de predicións realizadas nun período de tempo."
+    },
+    {
+      "term": "Recall (exhaustividade)",
+      "definition": "Métrica que indica a porcentaxe de casos positivos reais (verdadeiros positivos e falsos negativos) que o sistema de IA é capaz de identificar correctamente; é crucial en conxuntos de datos desequilibrados."
+    },
+    {
+      "term": "Probas de robustez",
+      "definition": "Procedementos de avaliación que buscan verificar a capacidade do sistema de IA para manter a súa precisión e rendemento ante entradas con ruído, datos imprevistos ou intentos de alteración."
+    },
+    {
+      "term": "Plan de continxencia",
+      "definition": "Conxunto de medidas e procedementos predefinidos que se deben executar inmediatamente en caso de producirse un incidente grave, un fallo crítico ou unha desviación inaceptable no sistema de IA."
+    },
+    {
+      "term": "Latencia do sistema",
+      "definition": "Tempo de resposta do sistema de intelixencia artificial, medido habitualmente desde que recibe unha petición ou dato de entrada ata que emite o resultado ou a predición."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Timer, Trophy, ShieldCheck, Cpu } from "lucide-react";
+import { Timer, Trophy, ShieldCheck, Cpu, CalendarClock } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -19,7 +19,7 @@ const TrainingCard = ({
     subtitle: string;
     icon: any;
     stats: string;
-    color: "cyan" | "purple" | "emerald";
+    color: "cyan" | "purple" | "emerald" | "amber";
     href: string;
     systemStatusLabel?: string;
 }) => {
@@ -62,6 +62,18 @@ const TrainingCard = ({
             darkIconColor: "dark:text-emerald-400",
             darkHoverBorder: "dark:hover:border-emerald-500/50",
             darkHoverShadow: "dark:hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.3)]",
+        },
+        amber: {
+            iconBg: "bg-amber-50 border-transparent shadow-sm",
+            iconColor: "text-amber-600",
+            dot: "bg-amber-500",
+            bar: "bg-amber-500",
+            hoverBorder: "hover:border-transparent",
+            hoverShadow: "hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.25)]",
+            darkIconBg: "dark:bg-amber-500/10 dark:border-white/10 dark:shadow-none",
+            darkIconColor: "dark:text-amber-400",
+            darkHoverBorder: "dark:hover:border-amber-500/50",
+            darkHoverShadow: "dark:hover:shadow-[0_0_30px_-5px_rgba(245,158,11,0.3)]",
         }
     };
 
@@ -156,7 +168,7 @@ export function TrainingZone() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                     <TrainingCard
                         title={t.gamification.adventureTitle}
                         subtitle={t.gamification.adventureDesc}
@@ -183,6 +195,15 @@ export function TrainingZone() {
                         stats={t.gamification.accessControlled}
                         systemStatusLabel={t.gamification.systemStatus}
                         href="/escape-room"
+                    />
+                    <TrainingCard
+                        title={t.gamification.calendarTitle}
+                        subtitle={t.gamification.calendarDesc}
+                        icon={CalendarClock}
+                        color="amber"
+                        stats={t.gamification.calendarStats}
+                        systemStatusLabel={t.gamification.systemStatus}
+                        href="/calendario"
                     />
                 </div>
             </div>

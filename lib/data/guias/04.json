@@ -1,0 +1,220 @@
+{
+  "id": "04",
+  "title": "Guía del sistema de gestión de la calidad",
+  "summary": "Ofrece, a título ilustrativo y no vinculante, pautas para implementar el sistema de gestión de calidad (SGC) que el artículo 17 exige a los proveedores de sistemas de IA de alto riesgo. El SGC documenta políticas, procedimientos e instrucciones sobre cumplimiento normativo y gestión de las modificaciones, diseño y desarrollo, pruebas, datos, riesgos, vigilancia poscomercialización e incidentes graves, comunicación, documentación, recursos y rendición de cuentas. Su aplicación es proporcional al tamaño del proveedor, en particular si es una pyme, incluidas las empresas emergentes y las pequeñas empresas de mediana capitalización, y puede integrarse en los sistemas que ya exige la legislación sectorial.",
+  "contentIndex": [
+    {
+      "title": "Introducción y obligaciones generales del sistema de gestión de la calidad (SGC)",
+      "content": "Un sistema de gestión de la calidad, en términos generales y según el estándar de referencia ISO 9001, es un conjunto de procesos diseñados para que una organización mejore continuamente su desempeño global y disponga de una base para un desarrollo sostenible.\n\nEn el contexto del Reglamento Europeo de IA, cuyo propósito es garantizar la salud, la seguridad y los derechos fundamentales de las personas, el SGC es el que contiene los elementos que enumera el artículo 17.\n\n### 📝 Qué exige el artículo 17\n\nLos proveedores de sistemas de IA de alto riesgo **establecerán** un SGC que garantice el cumplimiento del Reglamento.\n\n*   Se consigna de manera sistemática y ordenada en **documentación** con políticas, procedimientos e instrucciones.\n*   Incluye, al menos, los aspectos de las letras a) a m) del apartado 1: estrategia de cumplimiento, diseño, desarrollo, pruebas, especificaciones técnicas, datos, riesgos, vigilancia poscomercialización, incidentes graves, comunicación, documentación, recursos y rendición de cuentas.\n*   La guía no prescribe un formato concreto, y las medidas que propone para cumplir el artículo son **ilustrativas y no vinculantes**.\n\n### 🔄 Gestión de las modificaciones\n\nLa estrategia de cumplimiento del art. 17.1.a) incluye los procedimientos de evaluación de la conformidad y de gestión de las modificaciones. A modo de orientación, la guía propone:\n\n*   Indicar en el SGC el procedimiento de evaluación de la conformidad aplicable al sistema.\n*   Mantener un registro actualizado de versiones de software y firmware (librerías, componentes y elementos de terceros) y un histórico completo de cambios.\n*   Contemplar en el SGC los cambios predeterminados del ciclo de vida.\n*   Distinguir entre cambios sustanciales, no sustanciales y predefinidos: los sustanciales pueden requerir repetir todo o parte de la evaluación de la conformidad.\n*   Someter cada cambio a los mismos controles de calidad que el conjunto y conservar los registros de verificación y validación, para garantizar que se mantienen la precisión, la solidez y la ciberseguridad definidas.",
+      "componentId": "QualityCycle"
+    },
+    {
+      "title": "Diseño, desarrollo y control de calidad del sistema de IA",
+      "content": "El SGC incluye las técnicas, procedimientos y actuaciones sistemáticas del diseño y su verificación, del desarrollo y su aseguramiento de la calidad, y de examen, prueba y validación (art. 17.1, letras b, c y d). Se recomienda que el diseño se base en los requisitos técnicos y funcionales y en las medidas de mitigación del plan de gestión de riesgos.\n\nA modo de orientación, la guía propone articular el control de calidad en torno a **tres pilares**:\n\n### 🔒 1. Ciberseguridad\n\nSe recomienda aplicar la seguridad desde el diseño.\n*   Implicar al delegado de protección de datos (DPD) desde el diseño.\n*   Establecer controles de seguridad sobre el inventario de activos y amenazas.\n*   Durante el desarrollo: análisis SAST y DAST continuos, análisis de vulnerabilidades conocidas y pruebas como las de los equipos *red/blue team*.\n\n### 🎯 2. Precisión\n\nEstablecer durante el diseño las métricas pertinentes acordes a la finalidad prevista.\n*   Validar con pruebas automatizadas o manuales el preprocesamiento de datos y las métricas.\n*   Se recomienda evitar el sobreaprendizaje (*overfitting*) y contrastar los resultados con modelos de contraste (*baseline models*).\n*   En las pruebas, test de significancia estadística y *benchmarks* actualizados.\n\n### 🏗️ 3. Solidez\n\nSe recomienda identificar en el diseño características como fiabilidad, estabilidad, sensibilidad, relevancia y alcanzabilidad.\n\nSu control de calidad es un **procedimiento de dos pasos** durante todo el desarrollo:\n1.  **Verificación:** confirmar, con evidencias, que se cumplen los requisitos especificados en el diseño.\n2.  **Validación:** confirmar los requisitos establecidos sobre la finalidad prevista y los criterios de solidez fijados en el diseño.\n\nEstas acciones podrían integrarse en los procesos de *ML-Ops* para mantener la trazabilidad de versiones de datos, modelos y pruebas."
+    },
+    {
+      "title": "Gestión de datos, riesgos y vigilancia poscomercialización",
+      "content": "El artículo 17 exige que el SGC incluya los sistemas y procedimientos de gestión de datos, el sistema de gestión de riesgos, la vigilancia poscomercialización y la notificación de incidentes graves (letras f a i). La guía remite a las guías específicas de cada materia:\n\n### 📊 1. Gestión de datos (artículo 10)\n\nEl SGC recoge la adquisición, recopilación, análisis, etiquetado, almacenamiento, filtrado, prospección, agregación y conservación de los datos.\n*   El proveedor podrá documentar cómo detecta y corrige lagunas, errores o sesgos que puedan dar lugar a discriminaciones prohibidas, con responsables, herramientas, evidencias y criterios de revisión.\n*   Se recomienda aplicarlo sin perjuicio del RGPD (minimización, limitación de finalidad y evaluaciones de impacto cuando proceda).\n\n### ⚠️ 2. Sistema de gestión de riesgos (artículo 9)\n\n*   Proceso continuo e iterativo para identificar, analizar y evaluar los riesgos para la salud, la seguridad y los derechos fundamentales.\n*   Establece medidas de mitigación técnicas y organizativas durante todo el ciclo de vida.\n\n### 👁️ 3. Vigilancia poscomercialización (artículo 72)\n\nEl SGC incluye el establecimiento, aplicación y mantenimiento de un sistema de vigilancia poscomercialización que recopile datos sobre el funcionamiento del sistema una vez en el mercado.\n\n> 🚨 **Notificación de incidentes graves (artículo 73)**\n> El SGC incluye los procedimientos de notificación de incidentes graves. A modo de ejemplo, puede documentar la cadena de responsabilidad (incluido el DPD), el registro de incidentes y evidencias, y la cadena de resolución. El proveedor es el principal sujeto obligado ante las autoridades, y la notificación debe hacerse en los plazos del Reglamento. El responsable del despliegue debe informar inmediatamente, en primer lugar, al proveedor y, a continuación, al importador o distribuidor y a la autoridad de vigilancia del mercado pertinente."
+    },
+    {
+      "title": "Gobernanza, recursos, documentación y rendición de cuentas",
+      "content": "El SGC no solo abarca procesos técnicos, sino también la comunicación, la documentación, los recursos y la rendición de cuentas (art. 17.1, letras j a m).\n\n### 🏢 Gestión de los recursos (art. 17.1.l)\n\nA modo de ejemplo no vinculante, la guía la vincula a la ISO 9001, que no es el único estándar aplicable ni de cumplimiento obligatorio, y propone considerar:\n1.  **Personas:** perfiles necesarios para abordar todos los elementos del SGC.\n2.  **Infraestructura:** recursos de software, hardware y tecnología, incluida la necesaria para las pruebas.\n3.  **Ambiente para la operación de los procesos:** factores humanos, físicos, sociales o psicológicos.\n4.  **Recursos de seguimiento y medición:** para asegurar la validez y fiabilidad de los resultados.\n5.  **Conocimientos de la organización:** el saber necesario para el cumplimiento.\n\n### ⚖️ Rendición de cuentas (art. 17.1.m)\n\nEl SGC define las responsabilidades del personal directivo y de otra índole. Perfiles que propone la guía como ejemplo:\n*   **Perfil legal:** estrategia de cumplimiento normativo.\n*   **CDO o responsable del sistema de IA:** gestión de datos.\n*   **Miembros del *red/blue team* o del equipo de QA:** examen, prueba y validación.\n*   **CRO o responsable del sistema de IA:** gestión de riesgos.\n\nLa documentación se apoya en un **sistema de registro documental** (art. 17.1.k). Se recomienda que garantice su conservación y el acceso de los organismos notificados.\n\n### 🤝 Proporcionalidad y legislación sectorial (art. 17.2 a 17.4)\n\n*   La aplicación del SGC es proporcional al **tamaño del proveedor**, en particular si es una pyme, incluidas las empresas emergentes y las pequeñas empresas de mediana capitalización, sin rebajar el grado de rigor ni el nivel de protección. El considerando 146 prevé además un SGC simplificado para las microempresas.\n*   Los proveedores sujetos a obligaciones de gestión de la calidad por Derecho sectorial pueden incluir estos aspectos en sus sistemas existentes (art. 17.3).\n*   En las entidades financieras, se considera cumplida la obligación si respetan sus normas de gobernanza interna, salvo en lo relativo a las letras g), h) e i) del apartado 1 (art. 17.4)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué es un sistema de gestión de la calidad (SGC) en el contexto del Reglamento de IA?",
+      "back": "Es un conjunto de políticas, procedimientos e instrucciones documentadas para garantizar el cumplimiento normativo y proteger la salud, seguridad y derechos fundamentales."
+    },
+    {
+      "front": "¿Qué artículo del Reglamento Europeo de IA regula el sistema de gestión de la calidad?",
+      "back": "El Artículo 17."
+    },
+    {
+      "front": "¿Cómo debe formalizarse el sistema de gestión de la calidad?",
+      "back": "Deberá consignarse de manera sistemática y ordenada en documentación escrita que incluya políticas, procedimientos e instrucciones."
+    },
+    {
+      "front": "¿Qué debe incluir la estrategia para el cumplimiento normativo dentro del SGC?",
+      "back": "Debe incluir el cumplimiento de los procedimientos de evaluación de la conformidad y de la gestión de las modificaciones de los sistemas de IA."
+    },
+    {
+      "front": "¿Qué tres dimensiones técnicas propone la guía controlar durante el diseño y el desarrollo?",
+      "back": "La ciberseguridad, la precisión y la solidez."
+    },
+    {
+      "front": "¿Qué operaciones de gestión de datos debe recoger el SGC?",
+      "back": "Adquisición, recopilación, análisis, etiquetado, almacenamiento, filtrado, prospección, agregación, conservación y cualquier otra operación con los datos previa a la introducción en el mercado (art. 17.1.f)."
+    },
+    {
+      "front": "¿A qué obliga el SGC en relación con la vigilancia del sistema una vez comercializado?",
+      "back": "A establecer, aplicar y mantener un sistema de vigilancia poscomercialización de conformidad con el artículo 72."
+    },
+    {
+      "front": "¿Qué procedimiento reactivo crítico debe estar definido en el SGC ante fallos graves?",
+      "back": "Los procedimientos asociados a la notificación de un incidente grave con arreglo al artículo 73. El responsable del despliegue informa inmediatamente al proveedor y, después, al importador o distribuidor y a la autoridad de vigilancia del mercado."
+    },
+    {
+      "front": "¿En qué consiste la gestión de los recursos dentro del SGC?",
+      "back": "En determinar y proporcionar, a modo de ejemplo según la ISO 9001, las personas, la infraestructura, el ambiente de operación, los recursos de seguimiento y medición y los conocimientos necesarios. Incluye la seguridad del suministro (art. 17.1.l)."
+    },
+    {
+      "front": "¿Qué es el marco de rendición de cuentas del SGC?",
+      "back": "La definición de las responsabilidades del personal directivo y de otra índole en relación con todos los aspectos del art. 17.1 (letra m)."
+    },
+    {
+      "front": "¿Cómo se aplica el SGC a pymes, empresas emergentes y pequeñas empresas de mediana capitalización?",
+      "back": "De forma proporcional al tamaño de la organización (art. 17.2, modificado por el Ómnibus Digital), respetando en todo caso el grado de rigor y el nivel de protección exigidos."
+    },
+    {
+      "front": "¿Qué prevé el Reglamento para las entidades financieras respecto al SGC?",
+      "back": "Se considera cumplida su obligación si respetan las normas de gobernanza interna del Derecho de la Unión en materia de servicios financieros, salvo en lo relativo a la gestión de riesgos, la vigilancia poscomercialización y la notificación de incidentes graves (art. 17.1, letras g, h e i)."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué artículo del Reglamento de IA detalla las obligaciones relativas al sistema de gestión de la calidad?",
+      "options": [
+        "Artículo 9",
+        "Artículo 10",
+        "Artículo 17",
+        "Artículo 72"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Según el Reglamento, ¿cómo debe materializarse el sistema de gestión de la calidad (SGC)?",
+      "options": [
+        "A través de auditorías verbales anuales",
+        "De manera sistemática en documentación con políticas, procedimientos e instrucciones",
+        "Mediante un software de control financiero exclusivo",
+        "Exclusivamente mediante la contratación de una consultora externa"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Según la versión 2.0 de la guía, cuando un responsable del despliegue detecta un incidente grave, ¿a quién debe informar?",
+      "options": [
+        "Solo al proveedor, cuando lo considere oportuno",
+        "Únicamente a la Comisión Europea",
+        "Inmediatamente, en primer lugar al proveedor y, a continuación, al importador o distribuidor y a la autoridad de vigilancia del mercado pertinente",
+        "A los usuarios finales mediante un comunicado público"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿En qué tres áreas propone la guía articular los controles técnicos durante el diseño y el desarrollo?",
+      "options": [
+        "Privacidad, rentabilidad y velocidad",
+        "Estética, usabilidad y accesibilidad",
+        "Costes, beneficios y tiempos de entrega",
+        "Ciberseguridad, precisión y solidez"
+      ],
+      "correctAnswer": 3
+    },
+    {
+      "question": "¿Qué prácticas propone la guía para mantener la trazabilidad del control de calidad durante el desarrollo del modelo?",
+      "options": [
+        "Prácticas de ML-Ops (Machine Learning Operations)",
+        "Outsourcing total del código fuente",
+        "Desarrollo sin control de versiones para ahorrar recursos",
+        "Eliminar la fase de testeo si los datos son públicos"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "El SGC debe integrar un sistema para vigilar el funcionamiento del sistema de IA una vez introducido en el mercado. ¿Cómo se llama?",
+      "options": [
+        "Sistema de gestión de riesgos",
+        "Sistema de vigilancia poscomercialización",
+        "Sistema de auditoría contable",
+        "Sistema de recolección de leads"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué carácter tienen las medidas que propone la guía del sistema de gestión de la calidad en su versión 2.0?",
+      "options": [
+        "Son ilustrativas y no vinculantes; el SGC del artículo 17 sí es obligatorio",
+        "Son obligatorias y sustituyen al artículo 17",
+        "Solo son obligatorias para las grandes empresas",
+        "Equivalen a normas armonizadas"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "¿Qué debe definir el 'marco de rendición de cuentas' del SGC?",
+      "options": [
+        "El pago de impuestos trimestrales de la empresa",
+        "Las responsabilidades del personal directivo y de otra índole en los procesos de IA",
+        "Las cuentas bancarias utilizadas para el desarrollo",
+        "El balance de pérdidas y ganancias del software"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "¿Qué establece el art. 17.2 sobre el SGC de las pymes, incluidas las empresas emergentes y las pequeñas empresas de mediana capitalización?",
+      "options": [
+        "Están totalmente exentas de cumplir con el SGC",
+        "Deben implementar requisitos el doble de estrictos que las grandes empresas",
+        "Deben cumplirlo de forma proporcional a su tamaño sin rebajar el nivel de protección",
+        "Solo necesitan cumplir con la fase de diseño, ignorando el resto"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "¿Qué prevé el art. 17.4 para las entidades financieras sujetas a requisitos de gobernanza interna del Derecho de la Unión?",
+      "options": [
+        "Deben crear un SGC paralelo y aislado exclusivamente para el Reglamento de IA",
+        "Están prohibidas de utilizar sistemas de IA de alto riesgo",
+        "Se les exige subcontratar la gestión de calidad al Banco Central Europeo",
+        "Se considera cumplida la obligación si respetan sus normas de gobernanza interna, salvo las letras g), h) e i) del art. 17.1"
+      ],
+      "correctAnswer": 3
+    }
+  ],
+  "pdfUrl": "https://aesia.digital.gob.es/storage/media/04-guia-del-sistema-de-gestion-de-la-calidad.pdf",
+  "glossaryType": "didactic",
+  "glossary": [
+    {
+      "term": "Sistema de gestión de la calidad (SGC)",
+      "definition": "Conjunto documentado de políticas, procedimientos e instrucciones diseñado para garantizar que una organización y sus sistemas de IA cumplen con el Reglamento Europeo, asegurando la salud, seguridad y derechos fundamentales."
+    },
+    {
+      "term": "Evaluación de la conformidad",
+      "definition": "Procedimiento mediante el cual se demuestra y verifica que un sistema de IA cumple con los requisitos esenciales del Reglamento antes de su comercialización."
+    },
+    {
+      "term": "Vigilancia poscomercialización",
+      "definition": "Sistema continuo implementado por el proveedor para recabar y analizar datos sobre el rendimiento y uso del sistema de IA una vez que ya está en el mercado, con el fin de detectar riesgos ocultos."
+    },
+    {
+      "term": "ML-Ops (Machine Learning Operations)",
+      "definition": "Prácticas conjuntas de desarrollo y operaciones para el despliegue y mantenimiento de modelos de Machine Learning en producción de manera confiable y eficiente."
+    },
+    {
+      "term": "Gobernanza de datos",
+      "definition": "Conjunto de políticas y procesos que aseguran que los datos utilizados para entrenar, validar y probar los sistemas de IA son pertinentes, representativos, precisos y libres de sesgos dañinos."
+    },
+    {
+      "term": "Gestión de riesgos",
+      "definition": "Proceso sistemático e iterativo para identificar, analizar, evaluar y mitigar los peligros que el sistema de IA pueda representar para los usuarios o su entorno."
+    },
+    {
+      "term": "Incidente grave",
+      "definition": "Cualquier fallo o anomalía en un sistema de IA que cause o pueda causar lesiones, muerte, daños graves a la propiedad, al medio ambiente o vulneraciones de derechos fundamentales."
+    },
+    {
+      "term": "Rendición de cuentas (Accountability)",
+      "definition": "Marco organizativo que asigna de forma clara y documentada las responsabilidades y obligaciones de cada rol dentro del desarrollo y operación de la IA."
+    },
+    {
+      "term": "Proporcionalidad",
+      "definition": "Principio por el que la aplicación del SGC se adapta al tamaño de la organización del proveedor, en particular si es una pyme, incluidas las empresas emergentes y las pequeñas empresas de mediana capitalización, sin rebajar el grado de rigor ni el nivel de protección exigidos."
+    },
+    {
+      "term": "Sobreaprendizaje (Overfitting)",
+      "definition": "Problema de modelado donde la IA se ajusta demasiado a los datos de entrenamiento y pierde la capacidad de generalizar o mantener su precisión con datos nuevos y reales."
+    }
+  ]
+}
