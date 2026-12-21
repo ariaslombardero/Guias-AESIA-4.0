@@ -22,7 +22,7 @@ export function GuideQuiz({ id }: { id: string }) {
                 <div className="text-center">
                     <h1 className="text-2xl font-bold mb-4">{pick(language, { es: "Cuestionario no disponible", gl: "Cuestionario non dispoñible" })}</h1>
                     <p className="mb-6 text-slate-600 dark:text-slate-400">{pick(language, { es: "Esta guía aún no tiene preguntas definidas.", gl: "Esta guía aínda non ten preguntas definidas." })}</p>
-                    <Link href={`/guides/${id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <Link href={`/guides/${id}`} className="text-marca-600 dark:text-marca-400 hover:underline">
                         {pick(language, { es: "Volver a la guía", gl: "Volver á guía" })}
                     </Link>
                 </div>
@@ -32,11 +32,11 @@ export function GuideQuiz({ id }: { id: string }) {
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-24 pb-20 flex flex-col">
-            <div className="border-b border-slate-200 dark:border-indigo-500/10 bg-white/80 dark:bg-slate-900/50 backdrop-blur-md">
+            <div className="border-b border-slate-200 dark:border-marca-500/10 bg-white/80 dark:bg-slate-900/50 backdrop-blur-md">
                 <div className="container mx-auto px-4 py-4 max-w-5xl flex items-center justify-between">
                     <Link
                         href={`/guides/${guide.id}`}
-                        className="inline-flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                        className="inline-flex items-center text-sm font-medium text-marca-600 dark:text-marca-400 hover:text-marca-700 dark:hover:text-marca-300 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4 mr-2" />
                         {t.navbar.activeGuide} {guide.id}

@@ -67,7 +67,7 @@ export function QuizModule({ questions }: QuizModuleProps) {
 
         return (
             <div className="w-full max-w-2xl mx-auto">
-                <Card className="text-center p-8 bg-white dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] border-slate-200 dark:border-indigo-500/20 relative overflow-hidden">
+                <Card className="text-center p-8 bg-white dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)] border-slate-200 dark:border-marca-500/20 relative overflow-hidden">
                     {passed && <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-500 shadow-[0_0_20px_#10b981]" />}
                     {!passed && <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500 shadow-[0_0_20px_#ef4444]" />}
 
@@ -104,7 +104,7 @@ export function QuizModule({ questions }: QuizModuleProps) {
                             <RefreshCcw className="w-4 h-4 mr-2" />
                             {t.quiz.retry}
                         </Button>
-                        <Button size="lg" asChild className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] dark:shadow-[0_0_20px_rgba(99,102,241,0.4)] border-0 px-8">
+                        <Button size="lg" asChild className="bg-marca-600 hover:bg-marca-500 text-white shadow-[0_0_15px_rgba(var(--marca-brillo),0.3)] dark:shadow-[0_0_20px_rgba(var(--marca-brillo),0.4)] border-0 px-8">
                             <a href="/">{t.quiz.back}</a>
                         </Button>
                     </CardFooter>
@@ -117,7 +117,7 @@ export function QuizModule({ questions }: QuizModuleProps) {
         <div className="w-full max-w-2xl mx-auto">
             <div className="mb-6 flex justify-between items-center text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 <span>{t.quiz.question} {currentQuestionIndex + 1} / {questions.length}</span>
-                <span className="text-indigo-600 dark:text-indigo-400">{t.quiz.points}: {score}</span>
+                <span className="text-marca-600 dark:text-marca-400">{t.quiz.points}: {score}</span>
             </div>
 
             <Card className="bg-white dark:bg-slate-900/80 backdrop-blur-xl border-slate-200 dark:border-slate-800 shadow-[0_4px_20px_rgb(0,0,0,0.05)] dark:shadow-2xl">
@@ -128,7 +128,7 @@ export function QuizModule({ questions }: QuizModuleProps) {
                 </CardHeader>
                 <CardContent className="space-y-4 pt-6">
                     {currentQuestion.options.map((option, index) => {
-                        let stateStyle = "border-slate-300 shadow-sm bg-white text-slate-700 hover:bg-slate-50 hover:border-indigo-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:text-slate-300";
+                        let stateStyle = "border-slate-300 shadow-sm bg-white text-slate-700 hover:bg-slate-50 hover:border-marca-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-800/50 dark:hover:bg-slate-800 dark:text-slate-300";
 
                         if (isAnswered) {
                             if (index === currentQuestion.correctAnswer) {
@@ -139,7 +139,7 @@ export function QuizModule({ questions }: QuizModuleProps) {
                                 stateStyle = "opacity-50 border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-transparent text-slate-500";
                             }
                         } else if (selectedOption === index) {
-                            stateStyle = "border-indigo-500 bg-indigo-50 text-indigo-800 ring-2 ring-indigo-500 shadow-inner dark:border-indigo-500 dark:bg-indigo-950/30 dark:text-indigo-300 dark:ring-1 dark:shadow-[0_0_15px_rgba(99,102,241,0.2)]";
+                            stateStyle = "border-marca-500 bg-marca-50 text-marca-800 ring-2 ring-marca-500 shadow-inner dark:border-marca-500 dark:bg-marca-950/30 dark:text-marca-300 dark:ring-1 dark:shadow-[0_0_15px_rgba(var(--marca-brillo),0.2)]";
                         }
 
                         return (

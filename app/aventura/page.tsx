@@ -60,7 +60,7 @@ export default function AventuraPage() {
                     <motion.h1
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 text-slate-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-white dark:via-indigo-100 dark:to-indigo-400 dark:drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]"
+                        className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 pb-2 text-slate-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-br dark:from-white dark:via-indigo-100 dark:to-indigo-400 dark:drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]"
                     >
                         Sistemas AESIA
                     </motion.h1>

@@ -1,23 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Home } from "lucide-react";
-import { useLanguage } from "@/components/LanguageProvider";
+import { Logo } from "@/marca/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { useTheme } from "@/components/ThemeProvider";
 import { useEffect, useState } from "react";
 
 export function Navbar() {
-    const pathname = usePathname();
-    const { t } = useLanguage();
-    const { theme } = useTheme();
-    const isHome = pathname === "/";
-
     // Compact when scrolled past 60px
     const [scrolled, setScrolled] = useState(false);
     useEffect(() => {
@@ -45,25 +35,7 @@ export function Navbar() {
 
                 {/* ── LEFT: Logo ── */}
                 <div className="flex shrink-0 items-center">
-                    <div className={cn(
-                        "relative transition-all duration-300 hover:scale-105",
-                        scrolled ? "h-7 w-20" : "h-8 w-24 md:h-10 md:w-32 lg:h-12 lg:w-40"
-                    )}>
-                        <Link href="/" className="block w-full h-full relative">
-                            <Image
-                                src="/images/mencia.png"
-                                alt="MencIA"
-                                fill
-                                className={cn(
-                                    "object-contain object-left transition-all duration-300",
-                                    theme === "dark"
-                                        ? "brightness-0 invert drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
-                                        : "opacity-90"
-                                )}
-                                priority
-                            />
-                        </Link>
-                    </div>
+                    <Logo scrolled={scrolled} />
                 </div>
 
                 {/* ── CENTER: Desktop nav pill (md+) ── */}

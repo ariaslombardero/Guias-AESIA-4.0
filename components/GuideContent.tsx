@@ -115,7 +115,7 @@ export function GuideContent({ content }: GuideContentProps) {
     return (
         <div className="space-y-4 w-full max-w-4xl mx-auto mt-8">
             <div className="flex items-center space-x-2 mb-6">
-                <Layers className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
+                <Layers className="w-5 h-5 text-marca-500 dark:text-marca-400" />
                 <h2 className="text-xl font-bold text-slate-800 dark:text-white">{pick(language, { es: "Índice de contenidos", gl: "Índice de contidos" })}</h2>
             </div>
 
@@ -123,7 +123,7 @@ export function GuideContent({ content }: GuideContentProps) {
                 {content.map((section, index) => (
                     <div
                         key={index}
-                        className="bg-white dark:bg-slate-900/40 backdrop-blur-sm border-slate-200 dark:border-slate-800/60 border rounded-xl overflow-hidden hover:border-indigo-300 dark:hover:border-indigo-500/30 shadow-[0_4px_15px_rgb(0,0,0,0.03)] dark:shadow-none transition-colors"
+                        className="bg-white dark:bg-slate-900/40 backdrop-blur-sm border-slate-200 dark:border-slate-800/60 border rounded-xl overflow-hidden hover:border-marca-300 dark:hover:border-marca-500/30 shadow-[0_4px_15px_rgb(0,0,0,0.03)] dark:shadow-none transition-colors"
                     >
                         <button
                             onClick={() => toggleSection(index)}
@@ -133,7 +133,7 @@ export function GuideContent({ content }: GuideContentProps) {
                                 <span className={cn(
                                     "flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-colors",
                                     openSectionIndex === index
-                                        ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-400 ring-1 ring-indigo-300 dark:ring-indigo-500/50"
+                                        ? "bg-marca-100 text-marca-700 dark:bg-marca-500/20 dark:text-marca-400 ring-1 ring-marca-300 dark:ring-marca-500/50"
                                         : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-900 dark:group-hover:bg-slate-800/80 dark:group-hover:text-slate-300"
                                 )}>
                                     {index + 1}
@@ -141,14 +141,14 @@ export function GuideContent({ content }: GuideContentProps) {
                                 <span className={cn(
                                     "font-medium transition-colors",
                                     openSectionIndex === index
-                                        ? "text-indigo-700 dark:text-white"
+                                        ? "text-marca-700 dark:text-white"
                                         : "text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white"
                                 )}>
                                     {toSpanishSentenceCase(section.title)}
                                 </span>
                             </div>
                             {openSectionIndex === index ? (
-                                <ChevronUp className="w-5 h-5 text-indigo-400" />
+                                <ChevronUp className="w-5 h-5 text-marca-400" />
                             ) : (
                                 <ChevronDown className="w-5 h-5 text-slate-500 group-hover:text-slate-300" />
                             )}
@@ -174,17 +174,17 @@ export function GuideContent({ content }: GuideContentProps) {
                                                         ),
                                                         // Headings diferenciados
                                                         h2: ({ children }) => (
-                                                            <h2 className="text-indigo-600 dark:text-indigo-300 text-lg font-bold mt-7 mb-3 pb-1 border-b border-indigo-200 dark:border-indigo-500/20">{toSpanishSentenceCase(String(children))}</h2>
+                                                            <h2 className="text-marca-600 dark:text-marca-300 text-lg font-bold mt-7 mb-3 pb-1 border-b border-marca-200 dark:border-marca-500/20">{toSpanishSentenceCase(String(children))}</h2>
                                                         ),
                                                         h3: ({ children }) => (
                                                             <h3 className="text-slate-800 dark:text-slate-200 text-base font-semibold mt-5 mb-2">{toSpanishSentenceCase(String(children))}</h3>
                                                         ),
                                                         h4: ({ children }) => (
-                                                            <h4 className="text-indigo-600 dark:text-indigo-400/80 text-sm font-semibold uppercase tracking-wider mt-4 mb-2">{toSpanishSentenceCase(String(children))}</h4>
+                                                            <h4 className="text-marca-600 dark:text-marca-400/80 text-sm font-semibold uppercase tracking-wider mt-4 mb-2">{toSpanishSentenceCase(String(children))}</h4>
                                                         ),
                                                         // Blockquote estilizado
                                                         blockquote: ({ children }) => (
-                                                            <blockquote className="my-4 pl-4 py-2 border-l-4 border-indigo-500/50 bg-indigo-50/80 dark:bg-indigo-950/30 rounded-r-lg">
+                                                            <blockquote className="my-4 pl-4 py-2 border-l-4 border-marca-500/50 bg-marca-50/80 dark:bg-marca-950/30 rounded-r-lg">
                                                                 <div className="text-slate-700 dark:text-slate-300 text-sm italic leading-relaxed">{children}</div>
                                                             </blockquote>
                                                         ),
@@ -197,16 +197,16 @@ export function GuideContent({ content }: GuideContentProps) {
                                                         ),
                                                         li: ({ children }) => (
                                                             <li className="flex gap-3 text-slate-700 dark:text-slate-300 text-[0.95rem] leading-[1.85]">
-                                                                <span className="mt-[0.55rem] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400/60"></span>
+                                                                <span className="mt-[0.55rem] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-marca-500 dark:bg-marca-400/60"></span>
                                                                 <div className="flex-1 space-y-3">{children}</div>
                                                             </li>
                                                         ),
                                                         // Texto en negrita y cursiva
                                                         strong: ({ children }) => (
-                                                            <strong className="dark:text-indigo-200 light:text-indigo-700 font-medium">{children}</strong>
+                                                            <strong className="dark:text-marca-200 light:text-marca-700 font-medium">{children}</strong>
                                                         ),
                                                         em: ({ children }) => (
-                                                            <em className="dark:text-indigo-300/90 light:text-indigo-600 not-italic font-medium">{children}</em>
+                                                            <em className="dark:text-marca-300/90 light:text-marca-600 not-italic font-medium">{children}</em>
                                                         ),
                                                         // Código inline
                                                         code: ({ children }) => (
@@ -219,7 +219,7 @@ export function GuideContent({ content }: GuideContentProps) {
                                                             </div>
                                                         ),
                                                         thead: ({ children }) => (
-                                                            <thead className="bg-indigo-950/60 border-b border-indigo-500/30">{children}</thead>
+                                                            <thead className="bg-marca-950/60 border-b border-marca-500/30">{children}</thead>
                                                         ),
                                                         tbody: ({ children }) => (
                                                             <tbody className="divide-y divide-slate-800/60">{children}</tbody>
@@ -228,7 +228,7 @@ export function GuideContent({ content }: GuideContentProps) {
                                                             <tr className="hover:bg-slate-800/30 transition-colors">{children}</tr>
                                                         ),
                                                         th: ({ children }) => (
-                                                            <th className="px-4 py-3 text-left text-xs font-bold dark:text-indigo-300 light:text-indigo-700 uppercase tracking-wider">{children}</th>
+                                                            <th className="px-4 py-3 text-left text-xs font-bold dark:text-marca-300 light:text-marca-700 uppercase tracking-wider">{children}</th>
                                                         ),
                                                         td: ({ children }) => (
                                                             <td className="px-4 py-3 dark:text-slate-300 light:text-slate-700 text-[0.88rem] leading-relaxed">{children}</td>

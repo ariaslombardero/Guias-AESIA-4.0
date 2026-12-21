@@ -22,10 +22,8 @@ export const dictionaries: Record<Language, Dictionary> = {
             activeGuide: "Guía activa"
         },
         hero: {
-            badge: "Diputación de Lugo",
             title: "Guías AESIA 4.0",
             subtitle: "Regulación y uso de la IA",
-            menciaLegend: "Plan de alfabetización MencIA: impulsa tu IA local",
             description: "Domina la normativa europea de Inteligencia Artificial con nuestra plataforma interactiva.",
             highlight: "16 guías oficiales transformadas en una experiencia de aprendizaje moderna."
         },
@@ -50,7 +48,7 @@ export const dictionaries: Record<Language, Dictionary> = {
         guides: {
             title: "Guías técnicas",
             count: "guías",
-            description: "Biblioteca oficial de recursos. Domina el Reglamento europeo de IA desde los fundamentos hasta la implementación técnica.",
+            description: "Recursos para aprender con las guías de la AESIA. Domina el Reglamento europeo de IA desde los fundamentos hasta la implementación técnica.",
             viewAll: "Ver todas las guías",
             viewLess: "Mostrar menos",
             introTitle: "Sobre estas guías",
@@ -63,9 +61,6 @@ export const dictionaries: Record<Language, Dictionary> = {
             sectionIntro: "Guías introductorias",
             sectionTech: "Guías técnicas",
             sectionChecklist: "Aplicación práctica"
-        },
-        footer: {
-            rights: "© 2026 Diputación de Lugo - MencIA. Todos los derechos reservados."
         },
         quiz: {
             check: "Comprobar respuesta",
@@ -119,10 +114,8 @@ export const dictionaries: Record<Language, Dictionary> = {
             activeGuide: "Guía activa"
         },
         hero: {
-            badge: "Deputación de Lugo",
             title: "Guías AESIA 4.0",
             subtitle: "Regulación e uso da IA",
-            menciaLegend: "Plan de alfabetización MencIA: impulsa a túa IA local",
             description: "Domina a normativa europea de Intelixencia Artificial coa nosa plataforma interactiva.",
             highlight: "16 guías oficiais transformadas nunha experiencia de aprendizaxe moderna."
         },
@@ -147,7 +140,7 @@ export const dictionaries: Record<Language, Dictionary> = {
         guides: {
             title: "Guías técnicas",
             count: "guías",
-            description: "Biblioteca oficial de recursos. Domina o Regulamento europeo de IA desde os fundamentos ata a implementación técnica.",
+            description: "Recursos para aprender coas guías da AESIA. Domina o Regulamento europeo de IA desde os fundamentos ata a implementación técnica.",
             viewAll: "Ver todas as guías",
             viewLess: "Mostrar menos",
             introTitle: "Sobre estas guías",
@@ -160,9 +153,6 @@ export const dictionaries: Record<Language, Dictionary> = {
             sectionIntro: "Guías introdutorias",
             sectionTech: "Guías técnicas",
             sectionChecklist: "Aplicación práctica"
-        },
-        footer: {
-            rights: "© 2026 Deputación de Lugo - MencIA. Todos os dereitos reservados."
         },
         quiz: {
             check: "Comprobar resposta",
@@ -216,10 +206,8 @@ export const dictionaries: Record<Language, Dictionary> = {
             activeGuide: "Guia activa"
         },
         hero: {
-            badge: "Diputació de Lugo",
             title: "Guies AESIA 4.0",
             subtitle: "Regulació i ús de la IA",
-            menciaLegend: "Pla d'alfabetització MencIA: impulsa la teva IA local",
             description: "Domina la normativa europea d'Intel·ligència Artificial amb la nostra plataforma interactiva.",
             highlight: "16 guies oficials transformades en una experiència d'aprenentatge moderna."
         },
@@ -244,7 +232,7 @@ export const dictionaries: Record<Language, Dictionary> = {
         guides: {
             title: "Guies tècniques",
             count: "guies",
-            description: "Biblioteca oficial de recursos. Domina el RGPD i la Llei d'IA des dels fonaments fins a la implementació tècnica.",
+            description: "Recursos per aprendre amb les guies de l'AESIA. Domina el RGPD i la Llei d'IA des dels fonaments fins a la implementació tècnica.",
             viewAll: "Veure totes les guies",
             viewLess: "Mostrar menys",
             introTitle: "Sobre aquestes guies",
@@ -257,9 +245,6 @@ export const dictionaries: Record<Language, Dictionary> = {
             sectionIntro: "Guies introductòries",
             sectionTech: "Guies tècniques",
             sectionChecklist: "Aplicació pràctica"
-        },
-        footer: {
-            rights: "© 2026 Diputació de Lugo - MencIA. Tots els drets reservats."
         },
         quiz: {
             check: "Comprovar resposta",
@@ -313,10 +298,8 @@ export const dictionaries: Record<Language, Dictionary> = {
             activeGuide: "Gida aktiboa"
         },
         hero: {
-            badge: "Lugoko Aldundia",
             title: "AESIA Gidak",
             subtitle: "IAren araudia eta erabilera",
-            menciaLegend: "MencIA alfabetatze plana: bultzatu zure tokiko IA",
             description: "Menperatu Adimen Artifizialaren Europako araudia gure plataforma interaktiboarekin.",
             highlight: "16 gida ofizial, ikaskuntza-esperientzia moderno bihurtuta."
         },
@@ -341,7 +324,7 @@ export const dictionaries: Record<Language, Dictionary> = {
         guides: {
             title: "Gida teknikoak",
             count: "gidak",
-            description: "Baliabideen liburutegi ofiziala. Menderatu DBEO eta IA Legea oinarrietatik inplementazio teknikoaraino.",
+            description: "AESIAren gidekin ikasteko baliabideak. Menderatu DBEO eta IA Legea oinarrietatik inplementazio teknikoaraino.",
             viewAll: "Ikusi gida guztiak",
             viewLess: "Erakutsi gutxiago",
             introTitle: "Gida hauen inguruan",
@@ -354,9 +337,6 @@ export const dictionaries: Record<Language, Dictionary> = {
             sectionIntro: "Sarrera-gidak",
             sectionTech: "Gida teknikoak",
             sectionChecklist: "Aplikazio praktikoa"
-        },
-        footer: {
-            rights: "© 2026 Lugoko Aldundia - MencIA. Eskubide guztiak erreserbatuta."
         },
         quiz: {
             check: "Egiaztatu erantzuna",

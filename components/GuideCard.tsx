@@ -25,22 +25,22 @@ export function GuideCard({ guide, index }: GuideCardProps) {
         >
             <Card className="h-full flex flex-col overflow-hidden transition-all duration-500 group
                 border border-transparent bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)]
-                hover:shadow-[0_20px_40px_-15px_rgba(67,56,202,0.15)] hover:-translate-y-1.5
+                hover:shadow-[0_20px_40px_-15px_rgba(var(--marca-sombra),0.15)] hover:-translate-y-1.5
                 dark:border-slate-800 dark:bg-slate-900/40 dark:backdrop-blur-md dark:shadow-none
-                dark:hover:border-indigo-500/50 dark:hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]">
+                dark:hover:border-marca-500/50 dark:hover:shadow-[0_0_20px_rgba(var(--marca-brillo),0.15)]">
                 <CardHeader className="
                     bg-transparent border-b-0
                     dark:bg-slate-900/50 dark:border-b dark:border-slate-800
                     pb-4">
                     <div className="flex justify-between items-start gap-4">
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-bold ring-2 ring-white dark:ring-slate-900 shadow-sm">
+                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-marca-500 to-marca-alt-600 text-white text-xs font-bold ring-2 ring-white dark:ring-slate-900 shadow-sm">
                             {guide.id}
                         </div>
-                        <BookOpen className="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors dark:text-slate-500" />
+                        <BookOpen className="w-5 h-5 text-slate-400 group-hover:text-marca-400 transition-colors dark:text-slate-500" />
                     </div>
                     <CardTitle className="mt-4 text-xl line-clamp-2 leading-tight min-h-[3rem] transition-colors
-                        text-slate-800 group-hover:text-indigo-600
-                        dark:text-slate-100 dark:group-hover:text-indigo-300">
+                        text-slate-800 group-hover:text-marca-600
+                        dark:text-slate-100 dark:group-hover:text-marca-300">
                         {guide.title}
                     </CardTitle>
                 </CardHeader>
@@ -51,10 +51,10 @@ export function GuideCard({ guide, index }: GuideCardProps) {
                 </CardContent>
                 <CardFooter className="pt-2 pb-6">
                     <Button asChild className="w-full transition-all border
-                        bg-slate-50 text-indigo-700 border-transparent shadow-none hover:shadow-md
-                        hover:bg-indigo-600 hover:text-white
+                        bg-slate-50 text-marca-700 border-transparent shadow-none hover:shadow-md
+                        hover:bg-marca-600 hover:text-white
                         dark:bg-slate-800 dark:text-white dark:border-slate-700
-                        dark:hover:bg-indigo-600 dark:hover:border-indigo-500">
+                        dark:hover:bg-marca-600 dark:hover:border-marca-500">
                         <Link href={`/guides/${guide.id}`}>
                             {t.common.startGuide}
                             <ArrowRight className="ml-2 w-4 h-4 opacity-50 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />

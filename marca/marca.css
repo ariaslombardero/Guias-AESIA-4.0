@@ -1,0 +1,31 @@
+/* Colores de la marca en los elementos principales: clases text-marca-600, bg-marca-50, to-marca-alt-600…
+   Los juegos y los gráficos de cada guía usan sus propios colores. */
+@theme static {
+  --color-marca-50: #eff5fd;
+  --color-marca-100: #dce8fa;
+  --color-marca-200: #bed4f5;
+  --color-marca-300: #9abced;
+  --color-marca-400: #6d9ee8;
+  --color-marca-500: #3f78cb;
+  --color-marca-600: #2457a6;
+  --color-marca-700: #1e4989;
+  --color-marca-800: #1b3c6e;
+  --color-marca-900: #19335a;
+  --color-marca-950: #10203b;
+
+  /* Segundo color de los degradados */
+  --color-marca-alt-50: #eff5fd;
+  --color-marca-alt-400: #9abced;
+  --color-marca-alt-500: #6d9ee8;
+  --color-marca-alt-600: #1e4989;
+  --color-marca-alt-950: #10203b;
+
+  /* Final del degradado del título */
+  --color-marca-fin-400: #89d8cf;
+  --color-marca-fin-600: #087f73;
+}
+
+:root {
+  --marca-brillo: 109, 158, 232;
+  --marca-sombra: 36, 87, 166;
+}

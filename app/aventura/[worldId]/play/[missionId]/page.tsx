@@ -195,8 +195,6 @@ function GameEngine({ guide, world, missionId }: { guide: Guide, world: any, mis
                 </AnimatePresence>
             </main>
 
-            {/* Visual Noise Overlay */}
-            <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-[60] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         </div>
     );
 }
@@ -217,7 +215,7 @@ function IntroScreen({ guide, onStart }: { guide: Guide, onStart: () => void }) 
             </div>
 
             <div className="space-y-4 max-w-2xl">
-                <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-indigo-600 to-indigo-900 dark:from-indigo-300 dark:to-white tracking-tighter uppercase transition-colors">
+                <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-indigo-600 to-indigo-900 dark:from-indigo-300 dark:to-white tracking-tighter uppercase pb-2 transition-colors">
                     {tx.started}
                 </h1>
                 <p className="text-xl text-indigo-700 dark:text-indigo-200 transition-colors">

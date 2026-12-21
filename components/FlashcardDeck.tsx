@@ -50,12 +50,12 @@ export function FlashcardDeck({ flashcards }: FlashcardDeckProps) {
                 >
                     {/* Front */}
                     <div className="absolute inset-0 w-full h-full backface-hidden">
-                        <Card className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900/80 backdrop-blur-xl border-2 border-slate-200 dark:border-indigo-500/30 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_0_30px_rgba(99,102,241,0.1)] overflow-y-auto">
-                            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-6 border border-indigo-200 dark:border-indigo-500/20 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/50">{t.flashcards.concept}</span>
+                        <Card className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900/80 backdrop-blur-xl border-2 border-slate-200 dark:border-marca-500/30 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_0_30px_rgba(var(--marca-brillo),0.1)] overflow-y-auto">
+                            <span className="text-xs font-bold text-marca-600 dark:text-marca-400 uppercase tracking-widest mb-6 border border-marca-200 dark:border-marca-500/20 px-3 py-1 rounded-full bg-marca-50 dark:bg-marca-950/50">{t.flashcards.concept}</span>
                             <h3 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight">
                                 {currentCard.front}
                             </h3>
-                            <div className="absolute bottom-6 right-6 text-indigo-300 dark:text-indigo-500/50 animate-pulse">
+                            <div className="absolute bottom-6 right-6 text-marca-300 dark:text-marca-500/50 animate-pulse">
                                 <RotateCw className="w-6 h-6" />
                             </div>
                         </Card>

@@ -28,12 +28,10 @@ export interface Dictionary {
         activeGuide: string;
     };
     hero: {
-        badge: string;
         title: string;
         subtitle: string;
         description: string;
         highlight: string;
-        menciaLegend: string;
     };
     gamification: {
         title: string;
@@ -99,8 +97,5 @@ export interface Dictionary {
         explanation: string;
         previous: string;
         next: string;
-    };
-    footer: {
-        rights: string;
     };
 }

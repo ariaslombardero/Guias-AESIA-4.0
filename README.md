@@ -10,7 +10,7 @@
 ![Guías](https://img.shields.io/badge/Guías%20AESIA-v2.0-4F46E5?style=for-the-badge)
 ![Estado](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)
 
-**Plataforma de aprendizaje interactivo sobre las 16 guías de la AESIA para el Reglamento europeo de Inteligencia Artificial, actualizada a la versión 2.0 (Ómnibus Digital).**
+**Aprende el Reglamento europeo de IA con las guías oficiales: las 16 guías de la AESIA, actualizadas a la versión 2.0 (Ómnibus Digital), con resúmenes, tarjetas, cuestionarios y juegos.**
 
 <br/>
 
@@ -46,7 +46,7 @@ El contenido sigue la **versión 2.0 (17/07/2026)** de las guías 01 a 15, que l
 
 **Nota sobre el uso:** Es un recurso educativo para facilitar la comprensión de la normativa. Puede contener omisiones o errores de interpretación al trasladar el contenido de las guías a la aplicación. La información oficial está únicamente en los documentos publicados por la AESIA. Si detectas un error, te agradezco que me lo comuniques para corregirlo.
 
-> 🏛️ Esta aplicación forma parte del conjunto de herramientas tecnológicas de [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de Inteligencia Artificial de la Diputación de Lugo, como recurso formativo del plan de alfabetización en IA.
+> 🏛️ **Versión para la Administración.** Esta es la versión personal y pública. Existe una adaptación para [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de IA de la Diputación de Lugo, que se mantiene por separado. No es un servicio oficial de la Diputación ni una aplicación oficial de la AESIA.
 
 ---
 
@@ -110,6 +110,7 @@ Guias-AESIA-4.0/
 │   ├── escape-room/            # Sala de escape
 │   ├── pasapalabra/            # Rosco regulador
 │   └── calendario/             # Reto calendario RIA
+├── marca/                      # Logotipo, colores, frase de portada, pie y metadatos
 ├── components/                 # Interfaz, juegos y componentes visuales de cada guía
 ├── lib/
 │   ├── data/
@@ -124,6 +125,8 @@ Guias-AESIA-4.0/
 ├── scripts/validar-datos.mjs   # Comprobación del contenido (npm run validar)
 └── public/                     # Logotipos e imágenes
 ```
+
+**Tu marca:** El logotipo, los colores principales, la frase de portada, el pie y los metadatos están en `marca/`; el icono, en `app/icon.svg`. Con cambiar esa carpeta y las imágenes de `public/brand/` la aplicación queda adaptada a otra entidad.
 
 ---
 
@@ -145,8 +148,8 @@ Guias-AESIA-4.0/
 ## ⚡ Instalación y puesta en marcha
 
 ### Prerrequisitos
-- **Node.js** `>= 18.x`
-- **npm** `>= 9.x`
+- **Node.js** `>= 20.9`
+- **npm** `>= 10.x`
 
 ### Pasos
 

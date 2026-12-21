@@ -22,7 +22,7 @@ export function GuideGlossary({ id }: { id: string }) {
                     <div className="text-center">
                         <h1 className="text-2xl font-bold mb-4">{t.glossary.noResults}</h1>
                         <p className="mb-6 text-slate-600 dark:text-slate-400">{pick(language, { es: "Esta guía aún no tiene términos definidos.", gl: "Esta guía aínda non ten termos definidos." })}</p>
-                        <Link href={`/guides/${id}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                        <Link href={`/guides/${id}`} className="text-marca-600 dark:text-marca-400 hover:underline">
                             {t.glossary.backToGuide}
                         </Link>
                     </div>
@@ -49,15 +49,15 @@ export function GuideGlossary({ id }: { id: string }) {
     const sortedLetters = Object.keys(groupedTerms).sort();
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-200 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-200 font-sans selection:bg-marca-500/30">
             {/* Header Sticky */}
-            <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-indigo-500/10 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+            <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-marca-500/10 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
                 <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-5xl">
                     <Link
                         href={`/guides/${guide.id}`}
                         className="flex items-center text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors group"
                     >
-                        <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mr-3 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/20 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mr-3 group-hover:bg-marca-50 dark:group-hover:bg-marca-500/20 text-slate-500 dark:text-slate-400 group-hover:text-marca-600 dark:group-hover:text-marca-400 transition-colors">
                             <ArrowLeft className="w-4 h-4" />
                         </div>
                         <span className="hidden sm:inline">{t.glossary.backToGuide}</span>
@@ -65,7 +65,7 @@ export function GuideGlossary({ id }: { id: string }) {
 
                     <div className="flex items-center gap-3">
                         {guide.glossaryType === 'official' ? (
-                            <div className="hidden sm:flex items-center px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                            <div className="hidden sm:flex items-center px-3 py-1 rounded-full bg-marca-500/10 border border-marca-500/20 text-marca-300 text-xs font-bold uppercase tracking-wider">
                                 <Book className="w-3 h-3 mr-2" />
                                 {pick(language, { es: "Glosario oficial", gl: "Glosario oficial (tradución)" })}
                             </div>
@@ -83,7 +83,7 @@ export function GuideGlossary({ id }: { id: string }) {
             <main className="container mx-auto px-4 py-12 max-w-4xl">
                 {/* Title Section */}
                 <div className="text-center mb-12">
-                    <h1 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-400 mb-4 animate-gradient-text pb-2">
+                    <h1 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-marca-500 via-marca-alt-500 to-marca-500 dark:from-marca-400 dark:via-marca-alt-400 dark:to-marca-400 mb-4 animate-gradient-text pb-2">
                         {t.glossary.title}
                     </h1>
                     <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ export function GuideGlossary({ id }: { id: string }) {
 
                 {/* Aviso de tradución non oficial do glosario oficial */}
                 {guide.glossaryType === 'official' && language === 'gl' && (
-                    <div className="max-w-3xl mx-auto mb-10 rounded-xl border border-indigo-300 dark:border-indigo-600/40 bg-indigo-50 dark:bg-indigo-900/20 px-6 py-4 text-sm text-indigo-800 dark:text-indigo-200 leading-relaxed">
+                    <div className="max-w-3xl mx-auto mb-10 rounded-xl border border-marca-300 dark:border-marca-600/40 bg-marca-50 dark:bg-marca-900/20 px-6 py-4 text-sm text-marca-800 dark:text-marca-200 leading-relaxed">
                         Tradución non oficial ao galego do anexo de glosario da guía. O texto de referencia é a versión en castelán publicada pola AESIA.
                     </div>
                 )}
@@ -117,8 +117,8 @@ export function GuideGlossary({ id }: { id: string }) {
 
                 {/* Search Bar */}
                 <div className="relative max-w-xl mx-auto mb-16 group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full blur opacity-10 dark:opacity-20 group-hover:opacity-20 dark:group-hover:opacity-40 transition-opacity" />
-                    <div className="relative flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-indigo-400 dark:focus-within:border-indigo-500 rounded-full px-4 py-3 shadow-inner dark:shadow-xl transition-all">
+                    <div className="absolute inset-0 bg-gradient-to-r from-marca-500 to-marca-alt-600 rounded-full blur opacity-10 dark:opacity-20 group-hover:opacity-20 dark:group-hover:opacity-40 transition-opacity" />
+                    <div className="relative flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-marca-400 dark:focus-within:border-marca-500 rounded-full px-4 py-3 shadow-inner dark:shadow-xl transition-all">
                         <Search className="w-5 h-5 text-slate-400 dark:text-slate-500 mr-3" />
                         <input
                             type="text"
@@ -149,7 +149,7 @@ export function GuideGlossary({ id }: { id: string }) {
                         sortedLetters.map((letter) => (
                             <div key={letter} className="relative">
                                 <div className="sticky top-20 z-10 flex items-center mb-6">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg font-black text-2xl text-white border border-white/20">
+                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-marca-500 to-marca-alt-600 flex items-center justify-center shadow-lg font-black text-2xl text-white border border-white/20">
                                         {letter}
                                     </div>
                                     <div className="h-px bg-slate-200 dark:bg-slate-800 flex-grow ml-4" />
@@ -163,9 +163,9 @@ export function GuideGlossary({ id }: { id: string }) {
                                             viewport={{ once: true }}
                                             transition={{ delay: idx * 0.05 }}
                                             key={item.term}
-                                            className="bg-white dark:bg-slate-900/50 border border-transparent dark:border-slate-800/60 p-5 rounded-xl hover:border-indigo-100 dark:hover:border-indigo-500/30 hover:bg-slate-50 dark:hover:bg-slate-800/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all group"
+                                            className="bg-white dark:bg-slate-900/50 border border-transparent dark:border-slate-800/60 p-5 rounded-xl hover:border-marca-100 dark:hover:border-marca-500/30 hover:bg-slate-50 dark:hover:bg-slate-800/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all group"
                                         >
-                                            <h3 className="text-lg font-bold text-indigo-600 dark:text-indigo-300 mb-2 group-hover:text-indigo-700 dark:group-hover:text-indigo-200 transition-colors">
+                                            <h3 className="text-lg font-bold text-marca-600 dark:text-marca-300 mb-2 group-hover:text-marca-700 dark:group-hover:text-marca-200 transition-colors">
                                                 {item.term}
                                             </h3>
                                             <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">

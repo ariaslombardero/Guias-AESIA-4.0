@@ -63,7 +63,7 @@ export function LanguageSwitcher() {
                                 }}
                                 className={cn(
                                     "flex items-center justify-between w-full px-4 py-2 text-xs text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-800",
-                                    language === lang.code ? "text-indigo-600 dark:text-indigo-400 font-medium" : "text-slate-600 dark:text-slate-400"
+                                    language === lang.code ? "text-marca-600 dark:text-marca-400 font-medium" : "text-slate-600 dark:text-slate-400"
                                 )}
                             >
                                 {lang.label}

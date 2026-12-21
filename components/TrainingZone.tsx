@@ -148,13 +148,13 @@ export function TrainingZone() {
     return (
         <section className="py-20 relative overflow-hidden">
             {/* Soft Ambient Light for light mode */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-slate-100 dark:bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-slate-100 dark:bg-marca-500/10 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="flex items-end justify-between mb-12 border-b border-transparent dark:border-indigo-500/20 pb-4">
+                <div className="flex items-end justify-between mb-12 border-b border-transparent dark:border-marca-500/20 pb-4">
                     <div>
                         <h2 className="text-sm font-bold uppercase tracking-[0.2em] mb-2 flex items-center gap-2
-                            text-indigo-600 dark:text-indigo-400">
+                            text-marca-600 dark:text-marca-400">
                             <Cpu className="w-4 h-4" />
                             {t.gamification.title}
                         </h2>
@@ -162,7 +162,7 @@ export function TrainingZone() {
                             {t.gamification.simulators}
                         </h3>
                     </div>
-                    <div className="hidden md:flex items-center gap-2 text-xs font-mono text-indigo-400/60 dark:text-indigo-400/60">
+                    <div className="hidden md:flex items-center gap-2 text-xs font-mono text-marca-400/60 dark:text-marca-400/60">
                         <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                         SYSTEM_READY
                     </div>

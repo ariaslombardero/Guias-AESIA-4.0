@@ -47,8 +47,8 @@ export default function Home() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <span className="text-sm font-bold uppercase tracking-widest px-3 py-1 rounded-full border mb-3 inline-block
-              dark:text-indigo-400 dark:bg-indigo-950/50 dark:border-indigo-500/20
-              light:text-indigo-600 light:bg-indigo-50 light:border-indigo-200">
+              dark:text-marca-400 dark:bg-marca-950/50 dark:border-marca-500/20
+              light:text-marca-600 light:bg-marca-50 light:border-marca-200">
               16 {t.common.guides}
             </span>
             <h2 className="text-3xl md:text-5xl font-black dark:text-white light:text-slate-900 mb-4">
@@ -66,14 +66,14 @@ export default function Home() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-10 rounded-2xl border border-indigo-500/20 dark:bg-gradient-to-r dark:from-indigo-950/40 dark:via-slate-900/60 dark:to-purple-950/40 light:bg-gradient-to-r light:from-indigo-50 light:via-white light:to-purple-50 backdrop-blur-xl p-6 shadow-[0_4px_30px_-10px_rgba(99,102,241,0.2)] hover:shadow-[0_8px_40px_-10px_rgba(99,102,241,0.3)] transition-shadow duration-500"
+          className="mb-10 rounded-2xl border border-marca-500/20 dark:bg-gradient-to-r dark:from-marca-950/40 dark:via-slate-900/60 dark:to-marca-alt-950/40 light:bg-gradient-to-r light:from-marca-50 light:via-white light:to-marca-alt-50 backdrop-blur-xl p-6 shadow-[0_4px_30px_-10px_rgba(var(--marca-brillo),0.2)] hover:shadow-[0_8px_40px_-10px_rgba(var(--marca-brillo),0.3)] transition-shadow duration-500"
         >
           <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-              <Info className="w-5 h-5 text-indigo-400" />
+            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-marca-500/10 border border-marca-500/20 flex items-center justify-center">
+              <Info className="w-5 h-5 text-marca-400" />
             </div>
             <div className="flex-1">
-              <h3 className="text-lg font-semibold dark:text-indigo-300 light:text-indigo-700 mb-2">
+              <h3 className="text-lg font-semibold dark:text-marca-300 light:text-marca-700 mb-2">
                 {t.guides.introTitle}
               </h3>
               <p className="dark:text-slate-400 light:text-slate-600 text-sm leading-relaxed">
@@ -97,7 +97,7 @@ export default function Home() {
                         href="https://aesia.digital.gob.es/es/guias"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-white bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 hover:border-indigo-500/40 px-3 py-1.5 rounded-lg transition-all duration-200"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-marca-400 hover:text-white bg-marca-500/10 hover:bg-marca-500/20 border border-marca-500/20 hover:border-marca-500/40 px-3 py-1.5 rounded-lg transition-all duration-200"
                       >
                         <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                         {t.guides.introLinkLabel}
@@ -108,7 +108,7 @@ export default function Home() {
               </AnimatePresence>
               <button
                 onClick={() => setShowIntroDetails(!showIntroDetails)}
-                className="mt-3 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+                className="mt-3 text-xs font-medium text-marca-400 hover:text-marca-300 transition-colors flex items-center gap-1"
               >
                 {showIntroDetails ? t.guides.introLess : t.guides.introMore}
                 <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${showIntroDetails ? "rotate-180" : ""}`} />
@@ -154,12 +154,12 @@ export default function Home() {
           transition={{ duration: 0.6 }}
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-              <Wrench className="w-4 h-4 text-indigo-400" />
+            <div className="w-8 h-8 rounded-lg bg-marca-500/10 border border-marca-500/20 flex items-center justify-center">
+              <Wrench className="w-4 h-4 text-marca-400" />
             </div>
             <h3 className="text-xl font-bold dark:text-white light:text-slate-800">{t.guides.sectionTech}</h3>
             <span className="text-xs text-slate-500 font-mono">03 — 15</span>
-            <div className="flex-1 h-px bg-gradient-to-r from-indigo-500/30 to-transparent ml-3" />
+            <div className="flex-1 h-px bg-gradient-to-r from-marca-500/30 to-transparent ml-3" />
           </div>
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
@@ -176,7 +176,7 @@ export default function Home() {
             <div className="flex justify-center mt-10">
               <Button
                 onClick={() => setShowAllGuides(!showAllGuides)}
-                className="dark:bg-slate-900 light:bg-white border dark:border-indigo-500/30 light:border-indigo-300 dark:text-indigo-300 light:text-indigo-600 hover:bg-indigo-950 hover:text-white hover:border-indigo-500 px-8 py-6 rounded-full text-base font-semibold group transition-all duration-300 shadow-[0_0_20px_-5px_rgba(99,102,241,0.2)]"
+                className="dark:bg-slate-900 light:bg-white border dark:border-marca-500/30 light:border-marca-300 dark:text-marca-300 light:text-marca-600 hover:bg-marca-950 hover:text-white hover:border-marca-500 px-8 py-6 rounded-full text-base font-semibold group transition-all duration-300 shadow-[0_0_20px_-5px_rgba(var(--marca-brillo),0.2)]"
               >
                 {showAllGuides ? (
                   <>
