@@ -1,9 +1,8 @@
-export type Language = 'es' | 'gl' | 'ca' | 'eu';
+export type Language = 'es' | 'gl';
 
 /**
  * Idiomas disponibles en el selector. El gallego está traducido a partir de la
- * versión 2.0 de las guías. Las traducciones de ca y eu corresponden a la
- * versión 1.0 y están incompletas: para reactivarlas, añádelas aquí.
+ * versión 2.0 de las guías.
  */
 export const ENABLED_LANGUAGES: Language[] = ['es', 'gl'];
 

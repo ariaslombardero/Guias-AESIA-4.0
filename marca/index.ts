@@ -8,8 +8,6 @@ import type { Language } from "@/lib/i18n/types";
 export const FRASE: Record<Language, string> = {
     es: "Aprende el Reglamento europeo de IA con las guías oficiales",
     gl: "Aprende o Regulamento europeo de IA coas guías oficiais",
-    ca: "Aprèn el Reglament europeu d'IA amb les guies oficials",
-    eu: "Ikasi IAren Europako Erregelamendua gida ofizialekin",
 };
 
 const titulo = "Guías AESIA 4.0 | Arias Lombardero";

@@ -10,8 +10,6 @@ import { cn } from "@/lib/utils";
 const allLanguages: { code: Language; label: string }[] = [
     { code: "es", label: "Español" },
     { code: "gl", label: "Galego" },
-    { code: "ca", label: "Català" },
-    { code: "eu", label: "Euskera" },
 ];
 
 const languages = allLanguages.filter((lang) => ENABLED_LANGUAGES.includes(lang.code));

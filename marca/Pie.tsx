@@ -15,18 +15,6 @@ const TEXTOS: Record<Language, { proyecto: string; aviso: string; codigo: string
         codigo: "Código aberto en GitHub",
         licencia: "Licenza MIT",
     },
-    ca: {
-        proyecto: "Projecte personal de",
-        aviso: "Recurs educatiu. No és una aplicació oficial de l'AESIA: la informació oficial és als documents que publica l'agència.",
-        codigo: "Codi obert a GitHub",
-        licencia: "Llicència MIT",
-    },
-    eu: {
-        proyecto: "Proiektu pertsonala:",
-        aviso: "Hezkuntza-baliabidea. Ez da AESIAren aplikazio ofiziala: informazio ofiziala agentziak argitaratzen dituen dokumentuetan dago.",
-        codigo: "Kode irekia GitHuben",
-        licencia: "MIT lizentzia",
-    },
 };
 
 /** Pie de página: de quién es la aplicación, dónde está su código y el aviso de que no es oficial. */
