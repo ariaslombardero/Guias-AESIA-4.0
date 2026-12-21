@@ -22,7 +22,7 @@
 <a href="https://vimeo.com/1257142860"><img src="demo.webp" width="98%" alt="Demostración: las 16 guías, el clasificador de riesgos, los cuatro juegos, el rosco y la sala de escape" /></a>
 </p>
 <p align="center">
-<img src="thumbnail2.png" width="49%" alt="Guía 14: circuito de notificación de un incidente grave y plazos máximos de 2, 10 y 15 días" />
+<img src="thumbnail2.png" width="49%" alt="Guía 1: clasificador de riesgos, con un caso para decidir si es prohibido, de alto riesgo, de transparencia o del resto" />
 <img src="thumbnail3.png" width="49%" alt="El rosco regulador: una definición del Reglamento por cada letra de la A a la Z" />
 </p>
 <p align="center">
